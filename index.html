@@ -649,6 +649,208 @@ button:disabled { filter:grayscale(.7); }
 .kokrow .kok { pointer-events:auto; min-width:160px; }
 
 </style>
+<style>
+/* 宮闕夜變 · 角色圖鑑（沿用 court.css 的金邊、錦紋與字型，不另外加美術） */
+#gallery { position:absolute; inset:0; z-index:47; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(ellipse,#10132669,#030510d9); backdrop-filter:blur(4px); }
+#gallery.hide { display:none; }
+.gbox { position:relative; width:1640px; height:960px; display:flex; flex-direction:column; padding:24px 36px 26px; border:2px solid #edc178; border-radius:18px;
+  background:radial-gradient(ellipse at top,#57402a40,transparent 50%),var(--brocade),linear-gradient(#121929f2,#0b101efa),var(--silk) center / cover;
+  box-shadow:0 25px 65px #02050bcd,inset 0 0 40px #0009; color:var(--text); }
+.ghead { display:flex; align-items:center; justify-content:center; position:relative; }
+.ghead .ktitle { margin:0; }
+.ghead .gclose { position:absolute; right:0; top:4px; }
+.gtabs { display:flex; justify-content:center; gap:10px; margin:12px 0 14px; }
+.gtabs .seg { padding:8px 26px; font-size:20px; }
+.gbody { flex:1; display:flex; gap:24px; min-height:0; }
+.glist { width:396px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; align-content:start; overflow-y:auto; padding:4px; }
+.glist:empty { display:none; }
+.gitem { display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 4px; border:1px solid transparent; border-radius:10px; cursor:pointer; font-size:17px; color:#e8d7b8; }
+.gitem:hover { border-color:#ba8a4c99; background:#ffffff0d; }
+.gitem.on { border-color:#f3d193; background:#f3d19322; color:#ffe2a3; }
+.card.gthumb { --h:150px; pointer-events:none; }
+.gdetail { flex:1; display:flex; gap:34px; overflow-y:auto; padding:6px 10px 10px 4px; }
+.gcard { flex:none; display:flex; flex-direction:column; align-items:center; gap:10px; }
+.card.gbig { --h:470px; border-radius:16px; }
+.gcount { font-size:17px; color:var(--dim); }
+.gtext { flex:1; min-width:0; font-size:21px; line-height:1.62; }
+.gtext h2 { margin:0 0 6px; font:700 40px var(--kai); color:#ffdc94; letter-spacing:4px; }
+.gmeta { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.gpos { padding:2px 14px; border:1px solid #d4a865; border-radius:999px; font-size:17px; color:#ffe2a3; background:#3a2a1466; }
+.gdiff { font-size:17px; color:var(--dim); margin-left:6px; }
+.gdiff i { font-style:normal; color:#5c5344; margin-left:1px; }
+.gdiff i.on { color:#f3c766; }
+.gwhen { margin-top:8px; font-size:17px; color:#9fc2e6; }
+.gone { margin:10px 0 4px; font-size:23px; color:#ffe9bd; font-weight:700; }
+.gsec { margin:16px 0 4px; font:700 22px var(--kai); color:#e8c27c; letter-spacing:2px; border-bottom:1px solid #ba8a4c55; padding-bottom:2px; }
+.gtext p { margin:4px 0; }
+.gex { color:#e9e2d2; padding:6px 12px; border-left:3px solid #b08a3e; background:#ffffff08; }
+.gorig { color:#d8ccb6; font-family:var(--kai); }
+.gtext ul,.gfx ul { margin:4px 0; padding-left:26px; }
+.gtext li,.gfx li { margin:3px 0; }
+.gfeel { color:#c9bdab; font-style:italic; }
+.gfacs,.gpower { flex:1; font-size:21px; line-height:1.6; }
+.gfac { display:flex; gap:26px; align-items:flex-start; margin-bottom:18px; }
+.fac.gfacimg { --h:230px; flex:none; }
+.gfx h3 { margin:0; font:700 32px var(--kai); color:#ffdc94; }
+.gtable { border-collapse:collapse; font-size:19px; margin-top:6px; }
+.gtable th,.gtable td { padding:6px 22px; border-bottom:1px solid #ba8a4c44; text-align:center; }
+.gtable th { color:#e8c27c; }
+.gtokens { display:flex; gap:46px; justify-content:center; margin:8px 0 16px; }
+.gtokens > div { display:flex; flex-direction:column; align-items:center; gap:10px; font-size:19px; color:#e8d7b8; }
+.gterms { display:grid; grid-template-columns:170px 1fr; gap:6px 18px; margin:6px 0; }
+.gterms dt { color:#ffe2a3; font-weight:700; }
+.gterms dd { margin:0; }
+/* 黃色「！」攻略鈕 */
+.gbang { position:absolute; z-index:6; width:34px; height:34px; padding:0; border-radius:50%; border:2px solid #fff2c4; cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#fff1a8,#f2c230 55%,#c58a12); color:#3a2300; font:900 21px/30px "Microsoft JhengHei",sans-serif;
+  box-shadow:0 2px 6px #000a; pointer-events:auto; }
+.gbang:hover { filter:brightness(1.12); transform:scale(1.08); }
+.card > .gbang { right:5px; bottom:5px; width:30px; height:30px; font-size:18px; line-height:26px; }
+.card.big > .gbang,.card.pick > .gbang { width:38px; height:38px; font-size:23px; line-height:34px; right:8px; bottom:8px; }
+.pkc { position:relative; }
+.pkc > .gbang { right:-6px; top:-6px; }
+
+/* 千面階段第一次開始：六張千面一起說明 */
+.pkbox.six .pkcards { gap:10px; }
+.pkbox.six .pkc.six { width:236px; padding:4px; }
+.pkbox.six .card.pick { --h:176px; }
+.pkbox.six .pkt b { font-size:18px; }
+.pkbox.six .pkt p { font-size:15px; line-height:1.35; }
+
+</style>
+<style>
+/* 宮闕夜變 — 新手教學（暗幕、金框、箭頭、主持人對話框、章節列表）。只加教學自己的元件，不改原本的美術。 */
+#tut { position:absolute; left:0; top:0; width:1920px; height:1080px; z-index:30; pointer-events:none; }
+#tut.hide { display:none; }
+#tutsvg { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+#tutsvg .tdim { fill:rgba(3,4,12,.66); pointer-events:visiblePainted; cursor:not-allowed; }
+#tutsvg .tframes rect { fill:none; stroke:#f3d58c; stroke-width:3; filter:drop-shadow(0 0 8px #f3d58ccc); animation:tutglow 1.6s ease-in-out infinite; }
+#tutsvg .tframes rect.flash { animation:tutflash .5s ease-in-out 2; }
+#tutsvg .tarrow line { stroke:#f3d58c; stroke-width:4; stroke-linecap:round; filter:drop-shadow(0 0 6px #000); stroke-dasharray:12 8; animation:tutdash 1s linear infinite; }
+@keyframes tutglow { 50% { stroke:#fff1c4; stroke-width:4.5; } }
+@keyframes tutflash { 50% { stroke:#ff8a6a; stroke-width:7; } }
+@keyframes tutdash { to { stroke-dashoffset:-40; } }
+#tutblock { position:absolute; inset:0; pointer-events:none; }
+#tutblock.on { pointer-events:auto; }
+
+#tutbox { position:absolute; left:660px; top:330px; width:600px; box-sizing:border-box; padding:16px 22px 16px; pointer-events:auto;
+  border:2px solid #edc178; border-radius:14px; color:var(--text); font-size:22px; line-height:1.6;
+  background:var(--brocade),linear-gradient(#141b2cf7,#0c111ef9); box-shadow:0 14px 40px #000c, 0 0 0 1px #00000080 inset; }
+#tutbox.hide { display:none; }
+#tutbox.wide { width:860px; }
+#tutbox.xwide { width:1180px; }
+#tutbox .twho { display:flex; align-items:center; gap:10px; margin:-2px 0 8px; font-size:19px; color:var(--gold); }
+#tutbox .twho b { font-family:var(--kai); font-size:24px; letter-spacing:2px; }
+#tutbox .twho span:not(.tface) { color:var(--dim); font-size:16px; }
+#tutbox .tface { width:46px; height:46px; border-radius:50%; overflow:hidden; border:2px solid #c89a55; flex:none; display:flex; align-items:center; justify-content:center; background:#1b2233; }
+#tutbox .tface svg, #tutbox .tface img { width:100%; height:100%; }
+#tutbox .tface.host svg { width:30px; height:30px; }
+#tutbox .ttext { white-space:normal; }
+#tutbox .ttext p { margin:0 0 6px; }
+#tutbox .ttext b { color:#ffe09a; }
+#tutbox .tmiss { min-height:0; color:#ffb08f; font-size:18px; margin-top:4px; }
+#tutbox .tmiss:empty { display:none; }
+#tutbox .tmiss.on { animation:tutshake .35s; }
+#tutbox .tmiss.ok { color:#9fe0a8; }
+@keyframes tutshake { 25% { transform:translateX(-6px); } 75% { transform:translateX(6px); } }
+#tutbox .tbtns { display:flex; justify-content:flex-end; gap:12px; margin-top:12px; }
+#tutbox .tbtns .btn { font-size:20px; padding:8px 22px; }
+#tutbox .tgo.pulse { animation:tutpulse .5s; }
+@keyframes tutpulse { 50% { transform:scale(1.08); box-shadow:0 0 16px #f3d58c; } }
+#tutbox.act { border-color:#f3d58c; }
+#tutbox.act::after { content:"請照指示操作"; position:absolute; right:16px; bottom:8px; font-size:14px; color:#9d927c; }
+#tutbox.act .ttext { padding-bottom:12px; }
+#tutbox .tquiz { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+#tutbox .tquiz .btn { text-align:left; font-size:19px; padding:8px 14px; }
+#tutbox .tquiz .btn.wrong { border-color:#e0614a; color:#ffc0b0; }
+#tutbox .tquiz .btn.right { border-color:#7fd39a; background:#1f3a2a; }
+
+/* 教學裡的牌、表格、流程 */
+#tutbox .trow { display:flex; gap:16px; justify-content:center; align-items:flex-end; margin:10px 0 4px; flex-wrap:wrap; }
+#tutbox .tcap { display:flex; flex-direction:column; align-items:center; gap:6px; }
+#tutbox .tcap b { font-size:17px; color:var(--gold); font-weight:600; }
+#tutbox .tcap .dim, #tutbox .dim { color:var(--dim); font-size:16px; }
+#tutbox .card.pick { --h:190px; }
+#tutbox .card.tsm { --h:120px; }
+#tutbox .fac.pk { --h:170px; height:170px; }
+#tutbox .fac.pk img { height:100%; }
+#tutbox .fac.tsm { --h:96px; height:96px; }
+#tutbox .fac.tsm img { height:100%; }
+#tutbox .token.big { --th:120px; }
+#tutbox .token.sm { --th:62px; }
+#tutbox .ttab { width:100%; border-collapse:collapse; margin:10px 0 2px; font-size:19px; }
+#tutbox .ttab th { color:var(--gold); font-weight:600; border-bottom:1px solid #6b5a3a; padding:4px 8px; text-align:left; }
+#tutbox .ttab td { border-bottom:1px solid #2d3445; padding:5px 8px; }
+#tutbox .ttab tr.me td { color:#ffe09a; }
+#tutbox .tintro { display:flex; gap:18px; align-items:center; margin:4px 0 6px; }
+#tutbox .tintro .card.pick { --h:200px; flex:none; }
+#tutbox .tintro b { font-family:var(--kai); font-size:30px; color:var(--gold); letter-spacing:2px; display:block; }
+#tutbox .tintro span { color:var(--dim); font-size:17px; display:block; margin-bottom:6px; }
+#tutbox .tintro p { margin:0; }
+#tutbox .torder { margin:8px 0 4px; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px; }
+#tutbox .torder li { display:flex; gap:12px; align-items:center; font-size:20px; }
+#tutbox .torder li i { font-style:normal; width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:#2c3447; border:1px solid #c89a55; color:var(--gold); font-size:17px; flex:none; }
+#tutbox .torder li b { width:84px; color:#ffe09a; }
+#tutbox .tex { margin-top:8px; }
+#tutbox .tex .ttabs { display:flex; gap:6px; margin-bottom:8px; }
+#tutbox .tex .ttabs button { font-size:17px; padding:4px 14px; }
+#tutbox .tex .tsides { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+#tutbox .tex .tside { border:1px solid #3c4458; border-radius:10px; padding:8px 12px; background:#0e1320; }
+#tutbox .tex .tside > span { font-size:16px; color:var(--dim); display:block; margin-bottom:6px; }
+#tutbox .tex .tside .trow { justify-content:flex-start; margin:0; gap:8px; }
+#tutbox .tex .tverdict { margin-top:10px; padding:8px 12px; border-radius:10px; background:#1d2433; border:1px solid #c89a55; }
+#tutbox .tex .tverdict b { font-size:22px; color:#ffe09a; }
+#tutbox .tdiag { display:flex; align-items:center; justify-content:center; gap:16px; margin:10px 0; font-size:19px; }
+#tutbox .tdiag .tdx { color:#ff9a7f; font-size:26px; }
+#tutbox .tdiag .tdead { opacity:.55; text-decoration:line-through; }
+
+/* 上方的教學標籤、完成提示 */
+#tutbar { position:absolute; left:50%; top:72px; transform:translateX(-50%); padding:4px 18px; border-radius:16px; font-size:17px; color:var(--dim);
+  background:#0c111ee6; border:1px solid #8a6a3a; white-space:nowrap; pointer-events:none; }
+#tutbar:empty { display:none; }
+#tutbar b { color:var(--gold); margin-right:10px; }
+#tuttoast { position:absolute; right:40px; top:140px; padding:10px 18px; border-radius:12px; font-size:20px; color:#d9ffe0;
+  background:#16301ff2; border:1px solid #7fd39a; opacity:0; transform:translateY(-10px); transition:opacity .3s, transform .3s; pointer-events:none; }
+#tuttoast.on { opacity:1; transform:none; }
+
+/* 序章的封面（使用者給的封面圖） */
+#tutcover { position:absolute; inset:0; z-index:29; background:#000 center / cover no-repeat; }
+#tutcover::after { content:""; position:absolute; inset:0; background:linear-gradient(#0000 40%,#000a); }
+
+/* 章節列表 */
+#tutmenu { position:absolute; inset:0; display:flex; flex-direction:column; padding:40px 70px 34px; box-sizing:border-box;
+  background:radial-gradient(ellipse at top,#57402a40,transparent 55%),var(--brocade),linear-gradient(#0f1526f5,#070a14fb); }
+#tutmenu .tmhead { display:flex; align-items:baseline; gap:20px; border-bottom:1px solid #6b5a3a; padding-bottom:12px; }
+#tutmenu .tmhead b { font-family:var(--kai); font-size:46px; color:var(--gold); letter-spacing:6px; }
+#tutmenu .tmhead span { font-size:22px; color:var(--dim); letter-spacing:4px; }
+#tutmenu .tmbody { flex:1; display:flex; gap:30px; margin-top:22px; min-height:0; }
+#tutmenu .tmlist { flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-content:start; }
+#tutmenu .tmch { position:relative; text-align:left; padding:14px 18px; border-radius:12px; border:1.5px solid #5c5240; cursor:pointer;
+  background:linear-gradient(#1c2333,#121826); color:var(--text); font-family:inherit; }
+#tutmenu .tmch:hover { border-color:#e3b871; background:linear-gradient(#252e42,#161d2d); }
+#tutmenu .tmch .tmno { display:block; font-size:16px; color:var(--dim); }
+#tutmenu .tmch b { display:block; font-family:var(--kai); font-size:28px; color:var(--gold); margin:2px 0 4px; letter-spacing:2px; }
+#tutmenu .tmch .tmdesc { display:block; font-size:17px; color:#cfc4ae; line-height:1.4; }
+#tutmenu .tmch i { position:absolute; right:14px; top:12px; font-style:normal; font-size:16px; color:#9fe0a8; }
+#tutmenu .tmch.done { border-color:#5f8a66; }
+#tutmenu .tmcheck { width:420px; padding:16px 20px; border-radius:12px; border:1.5px solid #5c5240; background:#0d121ef0; display:flex; flex-direction:column; }
+#tutmenu .tmct { font-size:21px; color:var(--gold); display:flex; justify-content:space-between; border-bottom:1px solid #3f4552; padding-bottom:8px; }
+#tutmenu .tmcheck ul { list-style:none; margin:8px 0; padding:0; flex:1; font-size:18px; line-height:1.75; color:#bdb19a; }
+#tutmenu .tmcheck li.ok { color:#bff0c8; }
+#tutmenu .tmcheck .btn { align-self:flex-start; font-size:17px; padding:6px 16px; }
+#tutmenu .tmcheck .btn.confirm { border-color:#e0614a; color:#ffc0b0; }
+#tutmenu .tmfoot { display:flex; justify-content:flex-end; margin-top:16px; }
+
+/* 序章標題、教學完成 */
+#tutbox.titlecard { background:transparent; border:none; box-shadow:none; text-align:center; width:900px; }
+#tutbox.titlecard .ttitle { font-family:var(--kai); font-size:96px; color:#f3d193; letter-spacing:24px; text-shadow:0 0 24px #000, 0 0 50px #d9a24a88; }
+#tutbox.titlecard .ttitle.small { font-size:60px; letter-spacing:12px; }
+#tutbox.titlecard .tsub { font-size:28px; color:#fff5df; letter-spacing:6px; text-shadow:0 0 12px #000; margin-top:6px; }
+#tutbox.titlecard .ttext { font-size:24px; text-shadow:0 0 10px #000; }
+#tutbox.titlecard .tbtns { justify-content:center; }
+
+</style>
 </head>
 <body>
 <script>
@@ -661,8 +863,8 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
 (function (root) {
   'use strict';
   var GQ = root.GQ = root.GQ || {};
-  GQ.VERSION = '0.2.8';
-  GQ.SAVE_COMPAT = ['0.2.4', '0.2.5', '0.2.6', '0.2.7'];
+  GQ.VERSION = '0.2.9';
+  GQ.SAVE_COMPAT = ['0.2.4', '0.2.5', '0.2.6', '0.2.7', '0.2.8'];
   GQ.NAME = '宮闕夜變';
 
   /* ---------- 亂數（Mulberry32；洗牌用 Fisher-Yates） ---------- */
@@ -956,7 +1158,13 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     var ans;
     if (g.replayQ) {
       ans = g.replayQ.shift();
-      if (!g.replayQ.length) { g.replayQ = null; g._replayEnded = true; }
+      if (!g.replayQ.length) {
+        g.replayQ = null;
+        if (g.opts.liveAfterReplay) {   // 教學：重播到指定的決定後，接下來的事件馬上照常演出
+          g.replaying = false;
+          if (g.opts.onReplayEnd) await g.opts.onReplayEnd(g);
+        } else g._replayEnded = true;
+      }
     } else {
       if (g._replayEnded) {
         g._replayEnded = false; g.replaying = false;
@@ -1048,6 +1256,15 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     });
     /* 測試與教學用的指定牌局：rig[輪] = { factions, deal:[[3 張]...], discardTop:[...], power:[[...]...] } */
     var rig = g.opts.rig && g.opts.rig[g.round];
+    g.curRig = rig || null;
+    if (rig && rig.bagTop) {   // 接下來抽到的權力牌依序是 bagTop[0]、bagTop[1]…（從袋子裡找同分數的牌移到最上面）
+      var moved = 0;
+      rig.bagTop.slice().reverse().forEach(function (val) {
+        var lim = g.bag.length - moved, k = -1;
+        for (var q = lim - 1; q >= 0; q--) if (g.bag[q] === val) { k = q; break; }
+        if (k >= 0) { g.bag.splice(k, 1); g.bag.push(val); moved++; }
+      });
+    }
     if (rig && rig.power) {
       rig.power.forEach(function (a, i) { if (a) { g.players[i].power = g.players[i].power.concat(a); g.issued += a.length; } });
     }
@@ -1216,6 +1433,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
         if (hid.length) {
           var ia = await g.ask(s, { type: 'index', why: 'eye', target: t, n: hid.length });
           pick = hid[ia.index];
+          if (g.curRig && g.curRig.eyeShow && hid.indexOf(g.curRig.eyeShow) >= 0) pick = g.curRig.eyeShow;   // 教學的固定結果
           secA.card = pick;
         }
         await g.ev('look', { seat: s, target: t, card: id, what: 'eye', n: hid.length }, mk(s, secA));
@@ -1423,133 +1641,427 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
 
 </script>
 <script>
-/* 宮闕夜變 — 電腦。只吃 Firewall.view() 給的資料；每次決定都從公開事件與自己的私人情報重算推理。
-   每個電腦有自己的亂數（建立時給的種子＋第幾個決定），讀檔重播後也會做出相同的決定。
-   難度：easy（簡單）＝有雜訊、不看別人的行為；normal（普通）＝完整推理。 */
+/* 宮闕夜變 — 電腦。
+   ── 各自的知識庫（使用者要求：嚴禁電腦互通身分、互通角色、知道全局）──
+   每個電腦的知識庫（AI.KB）只從「自己的視野」（Firewall.view：自己的勢力牌與身分牌、自己查到的、公開的事件）建出來，
+   每次做決定都重建一次。電腦之間不共用任何資料，同一邊的人也互相不認識。
+   ── 不亂猜（使用者：「只知道自己已經知道的與該知道的，未知的不能胡亂判定，除非已經確認了所有隊友」）──
+   擊殺（刺客、死士、錦衣衛）與公開別人的勢力牌，只能對「確認的對象」：
+     1. 自己親眼查到的；2. 已經公開的；3. 刪去法：自己這一邊的隊友全都確認了，剩下的人一定不是隊友。
+   被六扇門選過的人，原本知道的就變成「可能被換」，不算確認。行為推理（誰殺誰、誰放過誰）只拿來決定要查誰。
+   ── 難度 ──
+   easy   簡單：只用親眼看到、已公開的；挑牌和查人有雜訊。
+   normal 普通：加上刪去法（隊友全確認時剩下的人）與行為推理（決定先查誰）。
+   hard   困難：再記得輪抽傳給左手邊的牌、算每張特殊牌（大內高手、皇后…）在誰手上的機率；
+                出手前算被大內高手反殺的風險；拿皇后、自己是 1 號時不輕易公開自己；六扇門會掩護曝光的隊友。
+   expert 專家：再用抽樣推算「每個選擇讓自己抽到權力牌的機率」來決定殺誰、要不要出手、要不要公開自己。
+   每個電腦有自己的亂數（建立時給的種子＋第幾個決定），讀檔重播後也會做出相同的決定。 */
 (function (root) {
   'use strict';
   var GQ = root.GQ;
   var AI = GQ.AI = {};
 
+  AI.LEVELS = ['easy', 'normal', 'hard', 'expert'];
+  AI.LEVEL_NAME = { easy: '簡單', normal: '普通', hard: '困難', expert: '專家' };
+  function lvOf(level) { var i = AI.LEVELS.indexOf(level); return i < 0 ? 1 : i; }
+
   var W = { 1: 3, 2: 2, 3: 1.4, 4: 1 };          // 號碼越小越重要
   function w(r) { return W[r] || 1; }
   function enemyOf(side) { return side === 'loyal' ? 'traitor' : side === 'traitor' ? 'loyal' : null; }
   function same(a, b) { return a && b && a.side === b.side && a.rank === b.rank; }
+  function idx(list, f) { for (var i = 0; i < list.length; i++) if (same(list[i], f)) return i; return -1; }
 
-  /* ---------- 推理 ----------
-     回傳 { mine, mineUnsure, dist: {座位: [{f, p}]}, sideP: {座位: {loyal, traitor, idle}}, known: {座位: f} } */
-  AI.analyze = function (v, level) {
-    var me = v.seat, R = v.round;
+  /* ================= 知識庫 =================
+     每個座位記「可能是哪幾張勢力牌」（候選，用位元表示），而且所有人合起來必須剛好一人一張。
+     開局：自己＝自己的牌；其他人＝其餘每一張。查到或公開 → 只剩那一張。
+     別人的六扇門選了 x、y → 兩人的候選合併（可能被換過）；自己用的六扇門 → 換了就對調。
+     再用「一人一張」算出每個人實際上還可能是哪幾張（feas）與機率（行為推理當權重）。 */
+  AI.KB = function (v, level) {
+    var L = lvOf(level), me = v.seat, n = v.n, R = v.round;
     var evs = v.events.filter(function (e) { return e.round === R; });
-    var facs = GQ.factionsFor(v.n);
-    var mine = v.me.faction, mineUnsure = v.me.unsure;
-    var sure = {}, maybe = {}, spotted = {};
+    var F = GQ.factionsFor(n), ALL = (1 << n) - 1;
+    var kb = { level: level, L: L, me: me, n: n, round: R, F: F, cand: [], ev: {}, spotted: {},
+      deal: null, kept: null, received: null, passed: [], hand: v.me.hand.map(function (h) { return h.id; }), myDiscard: null };
+    function bit(f) { var k = idx(F, f); return k < 0 ? 0 : 1 << k; }
+    // 自己的勢力牌：這一輪發牌時拿到的
+    var start = null;
+    evs.forEach(function (e) { if (e.type === 'roundStart' && e.mine && e.mine.faction) start = e.mine.faction; });
+    if (!start) start = v.me.faction;
+    for (var q = 0; q < n; q++) kb.cand[q] = q === me ? bit(start) : (ALL & ~bit(start));
+    function learn(t, f) { var b = bit(f); if (b) kb.cand[t] = b; }
+    function spot(t, id) { (kb.spotted[t] = kb.spotted[t] || []).push(id); }
     evs.forEach(function (e) {
-      if (e.type === 'look' && e.seat === me && e.mine && e.mine.faction) {
-        sure[e.mine.target] = e.mine.faction; delete maybe[e.mine.target];
-        if (e.mine.card) spotted[e.mine.target] = e.mine.card;
-      } else if (e.type === 'look2' && e.seat === me && e.mine) {
-        sure[e.mine.targets[0]] = e.mine.factions[0]; sure[e.mine.targets[1]] = e.mine.factions[1];
-        delete maybe[e.mine.targets[0]]; delete maybe[e.mine.targets[1]];
-      } else if (e.type === 'swapDone') {
-        var x = e.targets[0], y = e.targets[1];
-        if (e.seat === me) {
-          if (e.mine && e.mine.swapped) { var t = sure[x]; sure[x] = sure[y]; sure[y] = t; }
-        } else {
-          var fx = sure[x] || (x === me ? mine : null), fy = sure[y] || (y === me ? mine : null);
-          [[x, fx, fy], [y, fy, fx]].forEach(function (z) {
-            if (z[0] === me) return;
-            var c = [z[1], z[2]].filter(Boolean);
-            delete sure[z[0]];
-            if (c.length) maybe[z[0]] = c;
-          });
+      switch (e.type) {
+        case 'deal': if (e.mine) kb.deal = e.mine.cards.slice(); break;
+        case 'pass': if (e.mine) { kb.kept = e.mine.kept; kb.received = e.mine.received.slice(); } break;
+        case 'draftDone':
+          if (e.mine && kb.received) kb.myDiscard = kb.received.filter(function (id) { return e.mine.hand.indexOf(id) < 0; })[0] || null;
+          break;
+        case 'look':
+          if (e.seat === me && e.mine) {
+            if (e.mine.faction) learn(e.mine.target, e.mine.faction);
+            if (e.mine.card) spot(e.mine.target, e.mine.card);
+          }
+          break;
+        case 'look2':
+          if (e.seat === me && e.mine) { learn(e.mine.targets[0], e.mine.factions[0]); learn(e.mine.targets[1], e.mine.factions[1]); }
+          break;
+        case 'swapDone': {
+          var x = e.targets[0], y = e.targets[1];
+          if (e.seat === me) {
+            // 自己用的六扇門：換了沒自己知道
+            if (e.mine && e.mine.swapped) { var t = kb.cand[x]; kb.cand[x] = kb.cand[y]; kb.cand[y] = t; }
+          } else {
+            // 先把每個人的候選收緊成「一人一張」下真的可能的牌，再合併 x、y（沒被選的人知道的不會變）
+            var f0 = AI.solve(kb, null).feas; if (f0) for (var z = 0; z < n; z++) kb.cand[z] = f0[z];
+            var u = kb.cand[x] | kb.cand[y]; kb.cand[x] = u; kb.cand[y] = u;
+          }
+          break;
         }
-      } else if (e.type === 'factionShown') {
-        if (e.seat !== me) { sure[e.seat] = e.faction; delete maybe[e.seat]; }
+        case 'factionShown': learn(e.seat, e.faction); break;
       }
     });
-    // 牌池：還不知道在誰手上的勢力牌
-    var pool = facs.slice();
-    function take(f) { for (var i = 0; i < pool.length; i++) if (same(pool[i], f)) { pool.splice(i, 1); return; } }
-    if (!mineUnsure) take(mine);
-    Object.keys(sure).forEach(function (s) { take(sure[s]); });
-    var count = { loyal: 0, traitor: 0, idle: 0 };
-    pool.forEach(function (f) { count[f.side]++; });
-    // 行為證據（普通以上）
-    var ev = {};
-    function mul(s, side, k) { if (s === me) return; ev[s] = ev[s] || { loyal: 1, traitor: 1, idle: 1 }; ev[s][side] *= k; }
-    function factOf(s) { return s === me ? (mineUnsure ? null : mine) : (sure[s] || null); }
-    if (level !== 'easy') {
-      evs.forEach(function (e) {
-        if (e.type === 'attack' && e.card !== 'mask6') {
-          var ft = factOf(e.target), fa = factOf(e.seat);
-          if (ft && ft.side !== 'idle') mul(e.seat, ft.side, 0.3);
-          if (fa && fa.side !== 'idle') mul(e.target, fa.side, 0.5);
-        } else if (e.type === 'attack') {
-          var ft2 = factOf(e.target);
-          if (ft2 && ft2.side !== 'idle') mul(e.seat, ft2.side, 0.4);
-        } else if (e.type === 'spare') {
-          var fs = factOf(e.target);
-          if (fs && fs.side !== 'idle') mul(e.seat, fs.side, 2);
-        } else if (e.type === 'factionShown' && e.by !== e.seat) {
-          var fr = e.faction;
-          if (fr && fr.side !== 'idle') mul(e.by, fr.side, 0.5);
-        }
+    if (kb.deal && kb.kept) kb.passed = kb.deal.filter(function (id) { return id !== kb.kept; });
+    kb.start = start;
+    AI.finish(kb, evs);
+    return kb;
+  };
+  /* 從候選算出：每個人實際還可能的牌、自己這一邊、行為推理、機率 */
+  AI.finish = function (kb, evs) {
+    var me = kb.me;
+    var sol0 = AI.solve(kb, null);
+    kb.feas = sol0.feas;
+    var ms = sidesOf(kb, kb.feas[me]);
+    kb.mySide = ms.length === 1 ? ms[0] : null;               // 被六扇門選過又不確定時可能是 null
+    kb.mineSure = popc(kb.feas[me]) === 1;
+    kb.mine = kb.mineSure ? kb.F[lowIdx(kb.feas[me])] : kb.start;
+    kb.myRank = kb.mineSure ? kb.mine.rank : null;
+    kb.enemy = enemyOf(kb.mySide);
+    kb.ev = {};
+    if (evs) AI.evidence(kb, evs);   // 行為推理：只影響機率，不算確認（簡單也看，但信得比較少）
+    kb.sol = AI.solve(kb, function (k, j) { var e = kb.ev[k]; return e ? e[kb.F[j].side] : 1; });
+    if (!(kb.sol.Z > 0)) kb.sol = sol0;
+  };
+  function popc(m) { var c = 0; while (m) { m &= m - 1; c++; } return c; }
+  function lowIdx(m) { return 31 - Math.clz32(m & -m); }
+  function sidesOf(kb, mask) {
+    var d = {}, out = [];
+    for (var j = 0; j < kb.n; j++) if (mask & (1 << j)) d[kb.F[j].side] = 1;
+    for (var k in d) out.push(k);
+    return out;
+  }
+  /* 一人一張的指派：前後兩段動態規劃，算每個人是每張牌的機率；wt＝權重（null＝都一樣） */
+  AI.solve = function (kb, wt) {
+    var n = kb.n, cand = kb.cand, S = 1 << n, k, m;
+    var fw = [], bw = [];
+    for (k = 0; k <= n; k++) { fw.push(new Float64Array(S)); bw.push(new Float64Array(S)); }
+    function W(a, j) { return wt ? wt(a, j) : 1; }
+    fw[0][0] = 1;
+    for (k = 0; k < n; k++) {
+      var fk = fw[k], fn = fw[k + 1], c = cand[k];
+      for (m = 0; m < S; m++) {
+        var x = fk[m]; if (!x) continue;
+        var free = c & ~m;
+        while (free) { var b = free & -free; free ^= b; fn[m | b] += x * W(k, 31 - Math.clz32(b)); }
+      }
+    }
+    bw[n][S - 1] = 1;
+    for (k = n - 1; k >= 0; k--) {
+      var bk = bw[k], bn = bw[k + 1], c2 = cand[k];
+      for (m = 0; m < S; m++) {
+        var free2 = c2 & ~m, sum = 0;
+        while (free2) { var b2 = free2 & -free2; free2 ^= b2; sum += W(k, 31 - Math.clz32(b2)) * bn[m | b2]; }
+        bk[m] = sum;
+      }
+    }
+    var Z = fw[n][S - 1], marg = [], feas = [];
+    for (k = 0; k < n; k++) {
+      var row = new Float64Array(n), fe = 0;
+      for (m = 0; m < S; m++) {
+        var a = fw[k][m]; if (!a) continue;
+        var fr = cand[k] & ~m;
+        while (fr) { var b3 = fr & -fr; fr ^= b3; var j3 = 31 - Math.clz32(b3); row[j3] += a * W(k, j3) * bw[k + 1][m | b3]; }
+      }
+      for (var j = 0; j < n; j++) { row[j] = Z > 0 ? row[j] / Z : 0; if (row[j] > 1e-12) fe |= 1 << j; }
+      marg.push(row); feas.push(Z > 0 ? fe : cand[k]);
+    }
+    return { marg: marg, feas: feas, Z: Z, bw: bw, wt: wt };
+  };
+
+  /* 行為推理：只用公開事件與自己已經確認的勢力。 */
+  AI.evidence = function (kb, evs) {
+    var me = kb.me;
+    // 簡單：一樣看人的行為，但信得比較少（k 開根號，往 1 靠）
+    function mul(s, side, k) { if (s === me || !side || side === 'idle') return; if (kb.L === 0) k = Math.sqrt(k); var o = kb.ev[s] = kb.ev[s] || { loyal: 1, traitor: 1, idle: 1 }; o[side] *= k; }
+    function sureSide(s) { var d = sidesOf(kb, kb.feas[s]); return d.length === 1 ? d[0] : null; }
+    function rankOf(s) { var f = AI.known(kb, s); return f ? f.rank : 0; }
+    var looked = {}, knows = {}, pub = {}, dead = {};
+    function know(a, t) { (knows[a] = knows[a] || {})[t] = 1; }
+    // 他手上有能殺人的牌（刺客、死士、錦衣衛），卻沒有對「他知道勢力的人」出手，而是對別人出手或去查別人
+    function passOver(a, t) {
+      var seen = {};
+      Object.keys(pub).concat(Object.keys(knows[a] || {})).forEach(function (y) {
+        y = +y;
+        if (seen[y] || y === t || y === a || dead[y]) return;
+        seen[y] = 1;
+        var sy = y === me ? kb.mySide : sureSide(y);
+        if (!sy || sy === 'idle') return;
+        mul(a, enemyOf(sy), (y === me ? (kb.mine && kb.mine.rank) : rankOf(y)) === 1 ? 0.35 : 0.5);
       });
     }
-    var dist = {}, sideP = {};
+    evs.forEach(function (e) {
+      if (e.type === 'look' && e.what !== 'power' && e.card && e.card.indexOf('guard') === 0 && e.target !== e.seat) passOver(e.seat, e.target);
+      if (e.type === 'look' && e.what !== 'power') { looked[e.seat + ':' + e.target] = 1; know(e.seat, e.target); }
+      if (e.type === 'look2' && e.targets) e.targets.forEach(function (t) { know(e.seat, t); });
+      if (e.type === 'kill') dead[e.seat] = 1;
+      if (e.type === 'attack') {
+        var st = sureSide(e.target), sa = sureSide(e.seat);
+        var strong = e.card && e.card.indexOf('guard') === 0 && looked[e.seat + ':' + e.target];
+        if (e.card === 'mask6' || strong) { mul(e.seat, st, strong ? 0.15 : 0.4); mul(e.target, sa, strong ? 0.15 : 0.4); }
+        else { mul(e.seat, st, 0.3); mul(e.target, sa, 0.5); }
+        // 放過不殺：他手上有殺人的牌、而且知道某人的勢力（公開的、或他自己查過的），卻去殺別人
+        // → 他多半不是那個人的敵人（使用者回報：公開的忠1沒被砍，電腦還把錦衣衛浪費在那個人身上）
+        if (!(e.card && e.card.indexOf('guard') === 0)) passOver(e.seat, e.target);   // 錦衣衛在查看時已經算過
+      } else if (e.type === 'spare') {
+        // 錦衣衛看完勢力還放過：真正的敵人很少會放過（尤其是 1 號）
+        var t1 = sureSide(e.target), a1 = sureSide(e.seat);
+        var top = (e.target === me ? (kb.mine && kb.mine.rank) : rankOf(e.target)) === 1;
+        mul(e.seat, enemyOf(t1), top ? 0.2 : 0.3); mul(e.target, enemyOf(a1), 0.4);
+      } else if (e.type === 'factionShown' && e.by !== e.seat) {
+        // 把別人的勢力公開：可能是在害他、也可能是失手或另有打算，只當弱證據
+        mul(e.by, e.faction.side, 0.7);
+      } else if (e.type === 'noReveal') {
+        var t2 = sureSide(e.target);
+        mul(e.seat, enemyOf(t2), 0.6);
+      }
+      if (e.type === 'factionShown') pub[e.seat] = 1;
+    });
+  };
+
+  /* ---------- 從知識庫算出來的東西 ---------- */
+  /* 只剩一張可能（親眼看過、公開、或一人一張推出來的） */
+  AI.known = function (kb, s) { return popc(kb.feas[s]) === 1 ? kb.F[lowIdx(kb.feas[s])] : null; };
+  /* 確認是敵人：簡單只認親眼看到、公開的；普通以上也用一人一張推出來的 */
+  AI.isEnemy = function (kb, s) {
+    if (!kb.enemy || s === kb.me) return false;
+    var m = kb.L === 0 ? kb.cand[s] : kb.feas[s];
+    if (kb.L === 0 && popc(m) !== 1) return false;
+    var d = sidesOf(kb, m);
+    return d.length === 1 && d[0] === kb.enemy;
+  };
+  /* 確認不是隊友（隊友都確認了以後剩下的人；可能是敵人或閑臣）：普通以上 */
+  AI.notTeammate = function (kb, s) {
+    if (kb.L < 1 || !kb.mySide || kb.mySide === 'idle' || s === kb.me) return false;
+    return sidesOf(kb, kb.feas[s]).indexOf(kb.mySide) < 0;
+  };
+  AI.isTeammate = function (kb, s) {
+    if (!kb.mySide || s === kb.me) return false;
+    var d = sidesOf(kb, kb.feas[s]);
+    return d.length === 1 && d[0] === kb.mySide;
+  };
+  /* 某人可能是哪張勢力牌與機率（一人一張＋行為推理的權重） */
+  AI.dist = function (kb, s) {
+    var out = [], row = kb.sol.marg[s];
+    for (var j = 0; j < kb.n; j++) if (row[j] > 1e-12) out.push({ f: kb.F[j], p: row[j] });
+    if (!out.length) for (j = 0; j < kb.n; j++) if (kb.feas[s] & (1 << j)) out.push({ f: kb.F[j], p: 1 / popc(kb.feas[s]) });
+    return out;
+  };
+  AI.sideP = function (kb, s) {
+    var o = { loyal: 0, traitor: 0, idle: 0 };
+    AI.dist(kb, s).forEach(function (it) { o[it.f.side] += it.p; });
+    return o;
+  };
+  function entropy(o) { var h = 0; ['loyal', 'traitor', 'idle'].forEach(function (k) { if (o[k] > 1e-9) h -= o[k] * Math.log(o[k]); }); return h; }
+
+  /* ---------- 牌在誰手上（困難以上）----------
+     只用：自己的手牌、自己傳出去／丟掉的牌、懸眼看到的牌、公開翻開的牌、每個人的手牌張數。
+     回傳 {座位: 機率}，加總可能小於 1（其他在棄牌堆或沒發出）。 */
+  AI.cardLoc = function (kb, v, id) {
+    var key = id;
+    kb._loc = kb._loc || {};
+    if (kb._loc[key]) return kb._loc[key];
+    var out = kb._loc[key] = {}, me = kb.me, n = kb.n;
+    var played = {};
+    v.players.forEach(function (p) { p.played.forEach(function (c) { played[c] = p.seat; }); });
+    if (played[id] != null) return out;
+    if (kb.hand.indexOf(id) >= 0) { out[me] = 1; return out; }
+    for (var s in kb.spotted) if (kb.spotted[s].indexOf(id) >= 0) { out[s] = 1; return out; }
+    if (kb.myDiscard === id) return out;
+    var left = (me + 1) % n;
+    if (kb.passed.indexOf(id) >= 0) {
+      var other = kb.passed[0] === id ? kb.passed[1] : kb.passed[0];
+      if (played[other] === left) return out;                 // 左手邊留的是另一張 → 這張在棄牌堆
+      if (played[other] != null) { out[left] = 1; return out; }  // 另一張從棄牌堆被拿走用掉 → 左手邊留的是這張
+      out[left] = 0.5; return out;
+    }
+    if (kb.received && kb.received.indexOf(id) >= 0) return out;   // 自己收到又丟掉的
+    if (kb.deal && kb.deal.indexOf(id) >= 0) return out;           // 自己留下又用掉的（上面已處理還在手上的）
+    // 其他：平均分到所有看不到的位置
+    var slots = {}, total = 0;
+    v.players.forEach(function (p) {
+      if (p.seat === me) return;
+      var k = p.handCount - (kb.spotted[p.seat] ? kb.spotted[p.seat].filter(function (c) { return played[c] == null; }).length : 0);
+      if (p.seat === left && kb.passed.length === 2) {
+        var lp = kb.passed.filter(function (c) { return played[c] == null; });
+        if (lp.length === 2 || (lp.length === 1 && played[kb.passed[0] === lp[0] ? kb.passed[1] : kb.passed[0]] !== left)) k -= 1;
+      }
+      k = Math.max(0, k);
+      slots[p.seat] = k; total += k;
+    });
+    var pile = Math.max(0, v.discardCount - (kb.myDiscard ? 1 : 0) - (kb.passed.length === 2 ? 1 : 0));
+    total += pile + Math.max(0, 33 - 3 * n);
+    if (total <= 0) return out;
+    Object.keys(slots).forEach(function (s) { if (slots[s] > 0) out[s] = slots[s] / total; });
+    return out;
+  };
+
+  /* 還沒叫到的擊殺牌（可能拿來殺我的）：之後的號碼 */
+  function laterKills(v) {
+    var ph = v.phase, num = v.call ? v.call.num : 0, list = [];
+    for (var n = 1; n <= 6; n++) {
+      if (ph < 3 || (ph === 3 && n > num)) list.push('assassin' + n);
+      if (ph < 4 || (ph === 4 && n > num)) list.push('guard' + n);
+    }
+    if (ph < 2 || (ph === 2 && num < 6)) list.push('mask6');
+    return list;
+  }
+  /* 公開自己以後被殺的風險（困難以上） */
+  AI.exposeRisk = function (kb, v) {
+    var lam = 0;
+    laterKills(v).forEach(function (id) {
+      var loc = AI.cardLoc(kb, v, id);
+      Object.keys(loc).forEach(function (s) {
+        if (+s === kb.me || !v.players[s].alive) return;
+        var sp = AI.sideP(kb, +s);
+        var foe = kb.mySide === 'idle' ? 0.25 : (sp[kb.enemy] || 0);
+        lam += loc[s] * foe * 0.8;
+      });
+    });
+    return 1 - Math.exp(-lam);
+  };
+
+  /* ---------- 抽樣（專家）：依知識庫抽一種可能的局面 ---------- */
+  function sampleWorld(kb, v, r) {
+    var fac = {}, m = 0, sol = kb.sol, n = kb.n;
+    for (var k = 0; k < n; k++) {
+      var fr = kb.cand[k] & ~m, opts = [], tot = 0;
+      while (fr) {
+        var b = fr & -fr; fr ^= b;
+        var j = 31 - Math.clz32(b), wv = (sol.wt ? sol.wt(k, j) : 1) * sol.bw[k + 1][m | b];
+        if (wv > 0) { opts.push([b, j, wv]); tot += wv; }
+      }
+      if (!opts.length) { fac[k] = kb.F[0]; continue; }
+      var x = r.next() * tot, pick = opts[opts.length - 1];
+      for (var q = 0; q < opts.length; q++) { x -= opts[q][2]; if (x <= 0) { pick = opts[q]; break; } }
+      m |= pick[0]; fac[k] = kb.F[pick[1]];
+    }
+    function holder(id) {
+      var loc = AI.cardLoc(kb, v, id), x = r.next();
+      for (var s in loc) { x -= loc[s]; if (x < 0) return +s; }
+      return -1;
+    }
+    return { fac: fac, empress: holder('empress'), master: holder('master') };
+  }
+  /* 在某個局面下，照目前存活（加上這次的變化）直接揭示：我會不會抽到權力牌 */
+  function drawIn(kb, v, wd, dead) {
+    var emp = wd.empress >= 0 && v.players[wd.empress].alive && !dead[wd.empress] ? wd.empress : -1;
+    var ps = v.players.map(function (p) { return { seat: p.seat, alive: p.alive && !dead[p.seat], faction: wd.fac[p.seat], empress: p.seat === emp }; });
+    var vd = GQ.Rules.judge(ps);
+    return GQ.Rules.drawers(ps, vd).indexOf(kb.me) >= 0 ? 1 : 0;
+  }
+  /* 專家：每個選項（殺某人／不出手／公開自己被殺的風險）抽樣比較，回傳 {選項: 期望} */
+  /* 之後的階段還可能死人：用還沒叫到的擊殺牌估一個「每個活人之後被殺」的機率（每個選項用同一組隨機，比較才公平） */
+  function attrition(kb, v) {
+    var lam = 0, alive = 0;
+    v.players.forEach(function (p) { if (p.alive) alive++; });
+    laterKills(v).forEach(function (id) {
+      var loc = AI.cardLoc(kb, v, id);
+      Object.keys(loc).forEach(function (s) { if (+s !== kb.me && v.players[s].alive) lam += loc[s] * 0.55; });
+    });
+    return Math.min(0.45, lam / Math.max(1, alive));
+  }
+  AI.simulate = function (kb, v, r, options, N) {
+    N = N || 160;
+    var sum = {}, q = attrition(kb, v);
+    options.forEach(function (o) { sum[o.key] = 0; });
+    for (var i = 0; i < N; i++) {
+      var wd = sampleWorld(kb, v, r), fut = {};
+      v.players.forEach(function (p) { if (p.alive && r.next() < q) fut[p.seat] = 1; });
+      options.forEach(function (o) {
+        var dead = {}, val;
+        for (var f in fut) dead[f] = 1;
+        if (o.kill != null) {
+          if (o.counterable && wd.master === o.kill) dead[kb.me] = 1;   // 大內高手反殺
+          else dead[o.kill] = 1;
+        }
+        val = drawIn(kb, v, wd, dead);
+        if (o.risk) { var d2 = {}; for (var k in dead) d2[k] = 1; d2[kb.me] = 1; val = (1 - o.risk) * val + o.risk * drawIn(kb, v, wd, d2); }
+        sum[o.key] += val + (o.bonus || 0);
+      });
+    }
+    var out = {};
+    for (var k in sum) out[k] = sum[k] / N;
+    return out;
+  };
+
+  /* ---------- 查看的價值（困難以上）----------
+     確認可以出手的對象有多少（敵人照號碼加權）；查看某人＝把他每一種可能都試一次，看確認的對象平均多了多少。 */
+  AI.TUNE = { look: 1, base: { spy: 1.4, eye: 1.6 } };
+  AI.confirmScore = function (kb, v) {
+    var sc = 0;
+    v.players.forEach(function (p) {
+      if (p.seat === kb.me || !p.alive) return;
+      if (!(AI.isEnemy(kb, p.seat) || AI.notTeammate(kb, p.seat))) return;
+      AI.dist(kb, p.seat).forEach(function (it) { sc += it.p * (it.f.side === kb.enemy ? w(it.f.rank) : 0.15); });
+    });
+    return sc;
+  };
+  AI.infoGain = function (kb, v, s) {
+    if (!kb.mySide || kb.mySide === 'idle' || s === kb.me) return 0;
+    if (AI.known(kb, s)) return 0;
+    var base = AI.confirmScore(kb, v), save = kb.cand.slice(), sf = kb.feas, ss = kb.sol, gain = 0, d = AI.dist(kb, s);
+    d.forEach(function (it) {
+      kb.cand = save.slice(); kb.cand[s] = 1 << idx(kb.F, it.f);
+      var s0 = AI.solve(kb, null); kb.feas = s0.feas;
+      kb.sol = AI.solve(kb, ss.wt); if (!(kb.sol.Z > 0)) kb.sol = s0;
+      gain += it.p * (AI.confirmScore(kb, v) - base);
+    });
+    kb.cand = save; kb.feas = sf; kb.sol = ss;
+    return gain;
+  };
+
+  /* ---------- 擊殺候選：只有確認的對象 ---------- */
+  AI.killTargets = function (kb, v, unblockable) {
+    var list = [];
     v.players.forEach(function (p) {
       var s = p.seat;
-      if (s === me) return;
-      if (sure[s]) { dist[s] = [{ f: sure[s], p: 1 }]; }
-      else {
-        var sp = { loyal: count.loyal, traitor: count.traitor, idle: count.idle };
-        var e2 = ev[s];
-        if (e2) { sp.loyal *= e2.loyal; sp.traitor *= e2.traitor; sp.idle *= e2.idle; }
-        var tot = sp.loyal + sp.traitor + sp.idle;
-        var list = [];
-        if (tot > 0) pool.forEach(function (f) { if (sp[f.side] > 0) list.push({ f: f, p: (sp[f.side] / tot) / count[f.side] }); });
-        if (maybe[s]) {
-          var m = maybe[s], k = 0.7 / m.length;
-          list.forEach(function (it) { it.p *= 0.3; });
-          m.forEach(function (f) { list.push({ f: f, p: k }); });
+      if (s === kb.me || !p.alive) return;
+      if (!(AI.isEnemy(kb, s) || (kb.L >= 1 && AI.notTeammate(kb, s)))) return;
+      var val = 0;
+      AI.dist(kb, s).forEach(function (it) { val += it.p * (it.f.side === kb.enemy ? w(it.f.rank) : 0.15); });
+      if (kb.L >= 2) {
+        val += (AI.cardLoc(kb, v, 'empress')[s] || 0) * 4;
+        if (!unblockable) {
+          var ms = AI.cardLoc(kb, v, 'master')[s] || 0;
+          var mine = kb.myRank ? w(kb.myRank) : 1.5;
+          if (AI.cardLoc(kb, v, 'empress')[kb.me]) mine += 4;
+          val -= ms * (val + mine);
         }
-        dist[s] = list;
-      }
-      var o = { loyal: 0, traitor: 0, idle: 0 };
-      dist[s].forEach(function (it) { o[it.f.side] += it.p; });
-      sideP[s] = o;
+      } else if (!unblockable && kb.spotted[s] && kb.spotted[s].indexOf('master') >= 0 && v.players[s].played.indexOf('master') < 0) val = -5;
+      list.push({ seat: s, val: val });
     });
-    return { mine: mine, mineUnsure: mineUnsure, dist: dist, sideP: sideP, known: sure, spotted: spotted };
+    list.sort(function (a, b) { return b.val - a.val || a.seat - b.seat; });
+    return list;
   };
 
-  /* 殺某人對我方的價值（期望值）。 */
-  function killValue(B, s) {
-    var my = B.mine.side, en = enemyOf(my), val = 0;
-    (B.dist[s] || []).forEach(function (it) {
-      var f = it.f;
-      if (my === 'idle') val += it.p * -0.1;
-      else if (f.side === en) val += it.p * w(f.rank);
-      else if (f.side === my) val -= it.p * 1.3 * w(f.rank);
-      else val -= it.p * 0.2;
-    });
-    if (B.mineUnsure) val *= 0.6;
-    return val;
-  }
-  /* 對某人還有多不確定（越大越值得查）。 */
-  function unknownness(B, s) {
-    var sp = B.sideP[s]; if (!sp) return 0;
-    var h = 0;
-    ['loyal', 'traitor', 'idle'].forEach(function (k) { if (sp[k] > 1e-9) h -= sp[k] * Math.log(sp[k]); });
-    return h;
-  }
-
+  /* ---------- 牌的價值（輪抽）---------- */
   var BASE = {
-    spy: 1.75, eye: 2.08, mask1: 2.44, mask2: 2.35, mask3: 2.25, mask4: 2.1, mask5: 1.4, mask6: 2.48,
-    assassin: 2.18, guard: 2.85, empress: 3.9, master: 3.0, monk: 1.8
+    spy: 1.9, eye: 2.15, mask1: 2.3, mask2: 2.3, mask3: 2.35, mask4: 2.0, mask5: 1.5, mask6: 2.3,
+    assassin: 1.95, guard: 2.95, empress: 3.9, master: 3.0, monk: 1.8
   };
-  AI.cardValue = function (id, fac) {
+  AI.cardValue = function (id, fac, L) {
     var c = GQ.card(id), v = BASE[c.key] || 1;
+    if (L >= 2 && AI.TUNE.base && AI.TUNE.base[c.key] != null) v = AI.TUNE.base[c.key];
     if (c.phase >= 0) v += (7 - c.num) * (c.type === 'assassin' || c.type === 'guard' ? 0.15 : 0.08);
     if (fac && fac.side === 'idle') {
       if (c.key === 'empress') v += 1.2;
@@ -1564,50 +2076,86 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
   };
 
   AI.make = function (level, seed) {
-    level = level || 'normal';
-    var easy = level === 'easy';
-    return {
+    level = AI.LEVELS.indexOf(level) >= 0 ? level : 'normal';
+    var bot = {
       level: level,
+      kb: null,           // 上一次決定時的知識庫（只給觀戰、測試看；下一次決定會重建，不會沿用）
       decide: function (v, req) {
         var r = GQ.rng(GQ.mix(seed, req.no || 0, 7));
-        var B = AI.analyze(v, level);
-        return AI.answer(v, req, B, r, easy);
+        var kb = AI.KB(v, level);
+        bot.kb = kb;
+        return AI.answer(v, req, kb, r);
       }
     };
+    return bot;
   };
 
-  AI.answer = function (v, req, B, r, easy) {
-    var me = v.seat, my = B.mine;
-    function noise(x) { return easy ? x + (r.next() - 0.5) * 1.6 : x + (r.next() - 0.5) * 0.15; }
-    function best(list, score) {
-      var b = null, bs = -1e9;
-      list.forEach(function (s) { var sc = noise(score(s)); if (sc > bs) { bs = sc; b = s; } });
-      return { seat: b, score: bs };
-    }
+  AI.answer = function (v, req, kb, r) {
+    var me = v.seat, L = kb.L, easy = L === 0, my = kb.mine;
+    function noise(x) { return easy ? x + (r.next() - 0.5) * 1.6 : L === 1 ? x + (r.next() - 0.5) * 0.15 : x + (r.next() - 0.5) * 0.05; }
     function alive(s) { return v.players[s].alive; }
     function richer() { return v.players.some(function (p) { return p.powerCount > v.me.power.length; }); }
     function strike(c) { return c.type === 'assassin' || c.key === 'mask6'; }
     function scout(c) { return c.type === 'spy' || c.type === 'eye' || ['mask1', 'mask3', 'mask4'].indexOf(c.key) >= 0; }
-    function threat(s, unblockable) {
-      // 只用懸眼自己看過的牌，未知的手牌不作假設。
-      var score = killValue(B, s), seen = B.spotted[s], f = B.known[s];
-      if (f && f.side === my.side) return -10;
-      if (seen === 'master' && !unblockable) return -9;
-      if (seen === 'empress' && f && f.side !== my.side) return 8;
-      if (score > 0 && f && f.side === enemyOf(my.side)) score += v.players[s].handCount * .12;
-      return score;
-    }
-    // 第二次輪抽只考慮已留下的牌，不能把同時傳來的兩張也算成已有。
+    var holdEmpress = kb.hand.indexOf('empress') >= 0;
     function synergy(c, other) {
       if (!other) return 0;
+      var k = L >= 2 ? 1.25 : 1;
       if (strike(c) && strike(other)) return -2.8;
-      if (strike(c) && scout(other) || strike(other) && scout(c)) return 1.75;
+      if (strike(c) && scout(other) || strike(other) && scout(c)) return 1.75 * k;
       if (c.key === 'empress' && other.key === 'master' || other.key === 'empress' && c.key === 'master') return 2.2;
       if (c.key === 'master' && other.key === 'monk' || other.key === 'master' && c.key === 'monk') return -1.4;
       if (scout(c) && scout(other)) return -.55;
       if (c.type === 'guard' && other.type === 'guard') return -.25;
+      if (L >= 2 && (c.key === 'empress' && (other.key === 'mask5' || other.key === 'mask6') || other.key === 'empress' && (c.key === 'mask5' || c.key === 'mask6'))) return -1.2;
       return 0;
     }
+    /* 想不想找人查：越不確定、越可能是敵方高號碼的越想查 */
+    function lookValue(s, why) {
+      if (s === me) return -9;
+      var known = !!AI.known(kb, s);
+      if (L >= 2 && kb.mySide && kb.mySide !== 'idle') {
+        // 困難以上：挑「查完以後最能確認出手對象」的人
+        var vg = AI.infoGain(kb, v, s) * AI.TUNE.look + 0.25 * entropy(AI.sideP(kb, s)) + (known ? -1.5 : 0);
+        if (!alive(s)) vg -= 0.6;
+        return vg;
+      }
+      var val = entropy(AI.sideP(kb, s)) + (known ? -1.5 : 0.4);
+      if (L >= 1 && kb.enemy) {
+        var hi = 0; AI.dist(kb, s).forEach(function (it) { if (it.f.side === kb.enemy) hi += it.p * w(it.f.rank) * 0.18; });
+        val += hi;
+      }
+      if (!alive(s)) val -= why === 'spy' && L >= 2 ? 0.5 : 1.2;
+      return val;
+    }
+    function pickBest(list, score) {
+      var b = null, bs = -1e9;
+      list.forEach(function (s) { var sc = noise(score(s)); if (sc > bs) { bs = sc; b = s; } });
+      return { seat: b, score: bs };
+    }
+    /* 這次要不要出手、殺誰（刺客、死士都走這裡）。只會挑「確認的對象」。 */
+    function killPlan(unblockable, selfReveal) {
+      if (!kb.mySide || kb.mySide === 'idle') return null;
+      var tg = AI.killTargets(kb, v, unblockable);
+      if (!tg.length) return null;
+      if (L >= 3) {
+        var risk = selfReveal ? AI.exposeRisk(kb, v) : 0;
+        var top = tg.slice(0, 4);
+        var opts = [{ key: 'none' }].concat(top.map(function (t) { return { key: 'k' + t.seat, kill: t.seat, counterable: !unblockable, risk: risk }; }));
+        var ex = AI.simulate(kb, v, r, opts, 160);
+        var bk = null, bv = ex.none - 0.005;   // 殺確認的敵人通常有好處，只有明顯吃虧（例如可能被大內高手反殺）才不出手
+        top.forEach(function (t) { if (ex['k' + t.seat] > bv) { bv = ex['k' + t.seat]; bk = t.seat; } });
+        return bk == null ? null : { seat: bk, score: bv };
+      }
+      var t0 = tg[0];
+      var need = easy ? 0.2 : 0.3;
+      if (selfReveal && L >= 2) {
+        var cost = AI.exposeRisk(kb, v) * ((kb.myRank ? w(kb.myRank) : 1.5) + (holdEmpress ? 4 : 0));
+        if (t0.val - cost < need) return null;
+      }
+      return t0.val >= need ? t0 : null;
+    }
+
     switch (req.type) {
       case 'draft': case 'pickcard': {
         var cs = req.cards.slice(), bc = cs[0], bv = -1e9;
@@ -1618,13 +2166,13 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
         }
         cs.forEach(function (id) {
           var c = GQ.card(id);
-          var val = AI.cardValue(id, my) + synergy(c, held);
+          var val = AI.cardValue(id, my, L) + synergy(c, held);
           if (c.key === 'mask5') val += richer() ? 1.9 : -2;
           if (c.key === 'mask4' && v.me.power.length && Math.min.apply(null, v.me.power) === 2) val += .6;
           if (my.side === 'idle' && strike(c)) val -= 1.3;
           if (req.type === 'pickcard') {
             if (c.type === 'guard') val += .6;
-            if (strike(c) && v.players.some(function (p) { return p.seat !== me && p.alive && threat(p.seat, c.key === 'mask6') >= 1; })) val += 1;
+            if (strike(c) && killPlan(c.key === 'mask6', c.key === 'mask6')) val += 1.2;
           }
           val = noise(val);
           if (val > bv) { bv = val; bc = id; }
@@ -1634,46 +2182,81 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       case 'flip': {
         var c = GQ.card(req.card);
         if (c.type === 'spy' || c.type === 'eye' || c.type === 'guard' || c.key === 'mask1' || c.key === 'mask2' || c.key === 'mask3' || c.key === 'mask4') return { use: easy ? r.next() < 0.9 : true };
-        if (c.key === 'mask5') return { use: richer() || B.mineUnsure };
-        var targets = v.players.filter(function (p) { return p.seat !== me && p.alive; }).map(function (p) { return p.seat; });
-        if (!targets.length) return { use: false };
-        if (my.side === 'idle') return { use: false };
-        var bk = best(targets, function (s) { return threat(s, c.key === 'mask6'); });
-        var need = B.mineUnsure ? 1 : .55;
-        if (c.key === 'mask6' && my.rank === 1 && !v.players[me].pubFaction) need = 1;
-        if (easy) need = .3;
-        return { use: bk.score >= need };
+        if (c.key === 'mask5') {
+          if (!richer()) return { use: !kb.mineSure && L >= 1 };   // 沒人比你多：只有想確認自己勢力時才翻
+          if (L < 2) return { use: true };
+          var risk = AI.exposeRisk(kb, v);
+          if (L >= 3) {
+            var ex = AI.simulate(kb, v, r, [{ key: 'no' }, { key: 'yes', risk: risk, bonus: 1 }], 120);
+            return { use: ex.yes > ex.no };
+          }
+          var cost = risk * ((kb.myRank ? w(kb.myRank) : 1.5) * 0.45 + (holdEmpress ? 3 : 0));
+          return { use: cost < 0.9 };
+        }
+        if (c.key === 'mask6') return { use: !!killPlan(true, true) };
+        if (c.type === 'assassin') return { use: !!killPlan(false, false) };
+        return { use: false };
       }
       case 'target': {
         var opts = req.options.slice();
         var why = req.why;
         if (why === 'mask5') {
           if (!opts.length) return { seats: [] };
-          var richest = best(opts, function (s) { return v.players[s].powerCount - (B.known[s] && B.known[s].side === my.side ? 1.5 : 0); });
+          var richest = pickBest(opts, function (s) { return v.players[s].powerCount - (AI.isTeammate(kb, s) ? 1.5 : 0); });
           return { seats: [richest.seat] };
         }
         if (why === 'mask6' || why === 'assassin') {
-          return { seats: [best(opts, function (s) { return threat(s, why === 'mask6'); }).seat] };
+          var kp = killPlan(why === 'mask6', false);
+          if (kp) return { seats: [kp.seat] };
+          // 沒有確認的對象（例如刑部拿到後當場用）：挑最不可能是隊友的人
+          var al0 = opts.filter(alive).length ? opts.filter(alive) : opts;
+          return { seats: [pickBest(al0, function (s) {
+            var sp = AI.sideP(kb, s); return kb.mySide ? 1 - (sp[kb.mySide] || 0) : 0;
+          }).seat] };
         }
         if (why === 'guard') {
-          var al = opts.filter(function (s) { return s !== me && alive(s); });
-          if (B.mineUnsure && (!easy || r.next() < 0.5)) return { seats: [me] };
-          if (!al.length) return { seats: [opts[0]] };
-          return { seats: [best(al, function (s) { return Math.max(0, threat(s, false)) + 0.4 * unknownness(B, s); }).seat] };
+          // 自己這一邊不確定（被六扇門選過）→ 先看自己
+          if (!kb.mySide && opts.indexOf(me) >= 0 && (!easy || r.next() < 0.6)) return { seats: [me] };
+          if (kb.mySide === 'idle') {
+            var li = opts.filter(function (s) { return s !== me && alive(s); });
+            return { seats: [li.length ? pickBest(li, function (s) { return lookValue(s, why); }).seat : opts[0]] };
+          }
+          var al = opts.filter(function (s) { return s !== me && alive(s) && !AI.isTeammate(kb, s); });
+          if (!al.length) al = opts.filter(function (s) { return s !== me && alive(s); });
+          if (!al.length) return { seats: [opts.indexOf(me) >= 0 ? me : opts[0]] };
+          return { seats: [pickBest(al, function (s) {
+            var sp = AI.sideP(kb, s), val = 0;
+            AI.dist(kb, s).forEach(function (it) { if (it.f.side === kb.enemy) val += it.p * w(it.f.rank); });
+            if (L >= 2) {
+              val -= (AI.cardLoc(kb, v, 'master')[s] || 0) * 2.5;
+              val += (AI.cardLoc(kb, v, 'empress')[s] || 0) * 2;
+              return val + 0.5 * AI.infoGain(kb, v, s) * AI.TUNE.look + 0.15 * entropy(sp);
+            }
+            return val + 0.3 * entropy(sp);
+          }).seat] };
         }
         if (why === 'mask1') {
           var pref = opts.filter(alive);
           if (pref.length < 2) pref = opts.slice();
-          var sc = pref.map(function (s) { return { s: s, k: noise(unknownness(B, s) + (B.known[s] ? 0 : .6)) }; });
+          var sc = pref.map(function (s) {
+            var k = entropy(AI.sideP(kb, s)) + (AI.known(kb, s) ? 0 : .6);
+            if (L >= 2) {
+              // 掩護：已經被公開的隊友優先選（別人原本確認他的勢力，被選過就不確定了）；被公開的敵人不要選
+              var pub = v.players[s].pubFaction;
+              if (pub && kb.mySide && pub.side === kb.mySide) k += 3;
+              if (pub && kb.enemy && pub.side === kb.enemy) k -= 3;
+            }
+            return { s: s, k: noise(k) };
+          });
           sc.sort(function (a, b) { return b.k - a.k; });
           return { seats: [sc[0].s, sc[1].s] };
         }
-        // 查看類（密探、懸眼、內行廠、東廠）：挑最不確定、活著的人
-        var live = opts.filter(alive);
+        // 查看類（密探、懸眼、內行廠、東廠）
+        var live = opts.filter(function (s) { return s !== me; });
         if (!live.length) live = opts;
-        return { seats: [best(live, function (s) {
-          var value = unknownness(B, s) + (B.known[s] ? 0 : .4);
-          if (why === 'mask3') value += .3 * Math.max(0, killValue(B, s));
+        return { seats: [pickBest(live, function (s) {
+          var value = lookValue(s, why);
+          if (why === 'mask3') { value += alive(s) ? 0.4 : -1.5; if (kb.enemy) value += 0.6 * (AI.sideP(kb, s)[kb.enemy] || 0); }
           if (why === 'eye') value += v.players[s].handCount ? .25 : -.45;
           if (why === 'mask4' && v.me.power.length) value += Math.min(3, v.players[s].powerCount) * .25;
           return value;
@@ -1695,29 +2278,38 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
         switch (req.why) {
           case 'counter': return { choice: o.indexOf('master') >= 0 ? 'master' : o.indexOf('monk') >= 0 ? 'monk' : 'none' };
           case 'guardKill': {
-            if (my.side === 'idle') return { choice: 'spare' };
-            var kv = threat(req.target, false);
-            return { choice: kv > (easy ? 0 : 0.3) ? 'kill' : 'spare' };
+            // 錦衣衛剛看完：只殺確認的敵人（自己這一邊不確定時不殺）
+            var t = req.target;
+            if (!AI.isEnemy(kb, t)) return { choice: 'spare' };
+            if (L >= 3) {
+              var ex2 = AI.simulate(kb, v, r, [{ key: 'none' }, { key: 'kill', kill: t, counterable: true }], 160);
+              return { choice: ex2.kill >= ex2.none - 0.005 ? 'kill' : 'spare' };
+            }
+            var spotM = kb.spotted[t] && kb.spotted[t].indexOf('master') >= 0 && v.players[t].played.indexOf('master') < 0;
+            if (spotM) return { choice: 'spare' };
+            if (L >= 2) {
+              var pm = AI.cardLoc(kb, v, 'master')[t] || 0;
+              var gain = w((AI.known(kb, t) || { rank: 3 }).rank) + (AI.cardLoc(kb, v, 'empress')[t] || 0) * 4;
+              var loss = (kb.myRank ? w(kb.myRank) : 1.5) + (holdEmpress ? 4 : 0);
+              return { choice: gain * (1 - pm) - pm * loss > 0.2 ? 'kill' : 'spare' };
+            }
+            return { choice: 'kill' };
           }
           case 'mask3': {
-            var f = B.known[req.target];
-            if (!f || my.side === 'idle') return { choice: r.next() < 0.3 ? 'reveal' : 'hide' };
-            return { choice: f.side === enemyOf(my.side) ? 'reveal' : 'hide' };
+            // 只公開確認的敵人（讓隊友能放心出手）；隊友、閑臣、自己不確定時都不公開
+            var tt = req.target;
+            return { choice: AI.isEnemy(kb, tt) && alive(tt) ? 'reveal' : 'hide' };
           }
-          case 'mask1': return { choice: AI.swapChoice(v, req, B, r) };
+          case 'mask1': return { choice: AI.swapChoice(v, req, kb, r) };
           case 'mask2now': {
             var cc = GQ.card(req.card);
-            if (!strike(cc) && cc.phase >= 0) return { choice: cc.key === 'mask5' && !richer() && !B.mineUnsure ? 'keep' : 'use' };
-            if (cc.type === 'assassin' || cc.key === 'mask6') {
-              var tg = v.players.filter(function (p) { return p.seat !== me && p.alive; }).map(function (p) { return p.seat; });
-              var b2 = tg.length ? best(tg, function (s) { return threat(s, cc.key === 'mask6'); }) : { score: -1 };
-              return { choice: b2.score >= .8 && my.side !== 'idle' ? 'use' : 'keep' };
-            }
+            if (!strike(cc) && cc.phase >= 0) return { choice: cc.key === 'mask5' && !richer() && kb.mineSure ? 'keep' : 'use' };
+            if (strike(cc)) return { choice: killPlan(cc.key === 'mask6', cc.key === 'mask6') ? 'use' : 'keep' };
             return { choice: 'keep' };
           }
           case 'mask4what': {
             var tp = v.players[req.target];
-            if (v.me.hand.some(function (h) { return strike(GQ.card(h.id)); }) && !B.known[req.target]) return { choice: 'faction' };
+            if (v.me.hand.some(function (h) { return strike(GQ.card(h.id)); }) && !AI.known(kb, req.target)) return { choice: 'faction' };
             if (tp.powerCount && v.me.power.length && Math.min.apply(null, v.me.power) < 4) return { choice: 'power' };
             return { choice: 'faction' };
           }
@@ -1735,10 +2327,10 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     return GQ.Rules.fallback(req);
   };
 
-  /* 六扇門要不要換：我方的牌不要留在被很多人看過、公開過的人身上；敵方的牌放到那裡更好。 */
-  AI.swapChoice = function (v, req, B, r) {
-    var my = B.mine.side, me = v.seat;
-    if (my === 'idle') return r.next() < 0.4 ? 'swap' : 'keep';
+  /* 六扇門要不要換：我方的牌不要留在曝光、很多人看過的人身上；敵方的牌放到那裡更好。 */
+  AI.swapChoice = function (v, req, kb, r) {
+    var my = kb.mySide, me = v.seat;
+    if (!my || my === 'idle') return r.next() < 0.4 ? 'swap' : 'keep';
     var look = null;
     v.events.forEach(function (e) { if (e.type === 'look2' && e.seat === me && e.round === v.round && e.mine) look = e.mine; });
     if (!look) return 'keep';
@@ -1753,6 +2345,15 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       return k;
     }
     function val(f) { if (f.side === my) return -w(f.rank); if (f.side === 'idle') return 0; return 0.8 * w(f.rank); }
+    // 困難以上：一個活著、一個已出局 → 我方的牌放活人身上、敵方的牌放出局的人身上（揭示只算活著的）
+    if (kb.L >= 2) {
+      var ax = v.players[x].alive, ay = v.players[y].alive;
+      if (ax !== ay) {
+        var deadS = ax ? y : x, fd = deadS === x ? fx : fy, fl = deadS === x ? fy : fx;
+        var lossOnDead = function (f) { return f.side === my ? w(f.rank) : f.side === 'idle' ? 0 : -w(f.rank); };
+        return lossOnDead(fl) < lossOnDead(fd) ? 'swap' : 'keep';
+      }
+    }
     var rx = risk(x), ry = risk(y);
     var now = rx * val(fx) + ry * val(fy), sw = rx * val(fy) + ry * val(fx);
     return sw > now + 0.2 ? 'swap' : 'keep';
@@ -1764,15 +2365,11 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       level: 'cheat',
       decide: function (v, req) {
         var g = getGame();
-        var B = AI.analyze(v, 'normal');
+        var kb = AI.KB(v, 'normal');
         // 偷看：把所有人真實的勢力牌當成確定
-        g.players.forEach(function (p) {
-          if (p.seat === v.seat) return;
-          B.dist[p.seat] = [{ f: p.faction, p: 1 }];
-          var o = { loyal: 0, traitor: 0, idle: 0 }; o[p.faction.side] = 1; B.sideP[p.seat] = o;
-          B.known[p.seat] = p.faction;
-        });
-        return AI.answer(v, req, B, GQ.rng(GQ.mix(seed, req.no || 0, 7)), false);
+        g.players.forEach(function (p) { var k = idx(kb.F, p.faction); kb.cand[p.seat] = 1 << k; });
+        AI.finish(kb, null);
+        return AI.answer(v, req, kb, GQ.rng(GQ.mix(seed, req.no || 0, 7)));
       }
     };
   };
@@ -1816,7 +2413,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     identity: 1500,
     call: 700, callIn: 300, callSkip: 300, phaseSkip: 1300,   // 叫號：跳出 0.3 秒＋停 0.7 秒＝每號約 1 秒
     flyCard: 1400, flip: 1300, cardHold: 1500, cardDock: 1300,
-    arrow: 1300, look: 1400, swap: 2200, swapIn: 1300, swapMix: 1300, swapOut: 1300, grave: 1300,
+    arrow: 1300, look: 1400, swap: 2200, swapIn: 1300, swapMix: 560, swapOut: 1300, grave: 1300,
     attack: 1400, counter: 1500, kill: 1500, factionShow: 1500,
     token: 1300, tokenGap: 180,
     reveal: 2000, revealCard: 1300, revealGap: 500, verdict: 2600,
@@ -2382,7 +2979,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     st.innerHTML =
       '<div id="tablebg">' + Court.rim() + '</div>' +
       '<div id="top"><div id="title">' + Court.icon('palace') + '宮闕夜變</div><div id="roundinfo"></div>' +
-      '<div id="topbtn"><button id="b-rules" class="tbtn">' + Court.icon('book') + '規則</button><button id="b-log" class="tbtn">' + Court.icon('scroll') + '紀錄</button><button id="b-menu" class="tbtn">' + Court.icon('menu') + '選單</button></div></div>' +
+      '<div id="topbtn"><button id="b-guide" class="tbtn">' + Court.icon('book') + '圖鑑</button><button id="b-rules" class="tbtn">' + Court.icon('book') + '規則</button><button id="b-log" class="tbtn">' + Court.icon('scroll') + '紀錄</button><button id="b-menu" class="tbtn">' + Court.icon('menu') + '選單</button></div></div>' +
       '<div id="track"></div><div id="roster"></div>' +
       '<div id="seats"></div>' +
       '<div id="center">' +
@@ -2406,6 +3003,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     $('#b-log').onclick = function () { $('#logbox').classList.toggle('hide'); U.scrollLog(); };
     $('#b-logx').onclick = function () { $('#logbox').classList.add('hide'); };
     $('#b-rules').onclick = function () { if (U.onRules) U.onRules(); };
+    $('#b-guide').onclick = function () { if (GQ.Guide) GQ.Guide.open(); };
     $('#b-menu').onclick = function () { if (U.onMenu) U.onMenu(); };
     U.bindTip();
     U.bindKeys();
@@ -2618,6 +3216,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       if (call && call.card === h.id) cls.push('called');
       var extra = (h.acquired ? '<span class="ctag2">刑部拿到</span>' : '') + (h.declined ? '<span class="cstate">沒翻・作廢</span>' : passed ? '<span class="cstate">已叫過</span>' : '');
       cls.push('veil');   // 手上的牌別人看不到：黑色半透明；翻出來後才正常顯示
+      if (GQ.Guide) extra += GQ.Guide.bang(h.id);   // 黃色「！」：看這張牌的攻略
       return U.cardHTML(h.id, { cls: 'hand ' + cls.join(' '), extra: extra });
     }).join('') || '<div class="emptyhand">' + (v.round ? '手上沒有身分牌' : '') + '</div>';
     $('#me-notes').innerHTML = '<div class="nh">' + Court.icon('scroll') + '私人情報筆記<span>只有你看得到</span></div><ul>' + U.knowledge(v).join('') + '</ul>';
@@ -2764,13 +3363,14 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     var wrap = await U.turnAtCenter(start, to, U.backHTML('big'), U.cardHTML(id, { cls: 'big' }), 'identity');
     if (open) await open();
     wrap.insertAdjacentHTML('beforeend', '<div class="bigcap"><b>' + esc(nm(s)) + '</b>　翻開【' + esc(c.label) + '】' + (sub ? '<div class="bsub">' + esc(sub) + '</div>' : '') + '</div>');
-    var first = !U.explained[c.key];
-    U.explained[c.key] = true;
-    if (first && U.explainFirst && U.mode !== 'fast') {
-      wrap.querySelector('.bigcap').insertAdjacentHTML('beforeend', '<div class="btext">' + esc(c.text) + '</div>');
-      await U.ack(wrap.querySelector('.bigcap'));
-    }
     await A.wait('cardHold');
+    // 第一次出現的牌（千面、大內高手、護國法師、皇后、刑部提前用的牌）：和密探階段一樣跳出能力視窗，按「知道了」才繼續
+    if (!U.explained[c.key] && U.canExplain()) {
+      wrap.style.visibility = 'hidden';
+      await U.explainCard(id);
+      wrap.style.visibility = '';
+    }
+    U.explained[c.key] = true;
     var dst = $('.played[data-for="' + s + '"]');
     var dr = dst ? U.rect(dst) : (s === U.seat ? U.rect($('#me-hand')) : from);
     await U.flyBase(wrap, to, { x: dr.x + (dst ? dst.children.length * 44 : 0), y: dr.y, w: 41, h: 56 }, to, 'cardDock', { fadeOut: true });
@@ -2891,7 +3491,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     var type = GQ.PHASES[e.phase];
     GQ.Voice.play(type, A.dur('entrance'));
     // 千面叫號不能代替翻牌。只顯示階段名，待公開出牌才顯示該名角色（千面階段開始不播角色台詞）。
-    if (type === 'mask') { await U.banner('千面階段', '六名角色依序叫號', 'entrance', 'mask'); await GQ.Voice.finishPhase(); return; }
+    if (type === 'mask') { await U.banner('千面階段', '六名角色依序叫號', 'entrance', 'mask'); await GQ.Voice.finishPhase(); await U.explainMasks(); return; }
     // 密探、懸眼、刺客、錦衣衛（3 號台詞）：主持人念完階段名接著念角色台詞，登場動畫和台詞取較長的才往下
     var vk = type === 'guard' ? 'guard_phase' : type, vms = GQ.Voice.roleMs(vk), at = vms ? GQ.Voice.hostLeft() + 150 : 0;
     await Promise.all([Court.entrance(type, PHC[type], vms ? { ms: at + vms, line: vk, at: at } : null), vms ? GQ.Voice.say(vk, at) : null]);
@@ -2900,11 +3500,40 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
   };
   /* 第一次遇到這個階段：說明這張牌的能力，按「知道了」才繼續（遊戲設定「牌第一次出現」可關） */
   U.explainPhase = async function (type) {
-    if (!U.explainFirst || U.mode !== 'play' || A.fast() || U.explained[type]) return;
+    if (U.explained[type]) return;
+    if (U.canExplain()) await U.explainCard(type + '1');
     U.explained[type] = true;
-    var id = type + '1', c = GQ.card(id);
-    await U.showPanel('【' + c.name + '】的能力', [U.plainBox(U.cardHTML(id, { cls: 'pick' }), c.name + ' 1～6 號')],
-      esc(c.text) + '<span class="dim">主持人會從 1 號叫到 6 號，叫到你手上那張時再決定翻不翻。</span>');
+  };
+  /* 千面階段第一次開始：六張千面的能力一次列出來（使用者：千面的技能提示每一個都要看得到）。
+     之後每一張千面第一次被翻開時，還是會再跳出那一張的能力視窗、按「知道了」才繼續（使用者：千面的翻牌時也顯示技能確認）。 */
+  U.explainMasks = async function () {
+    if (U.explained.mask) return;
+    if (U.canExplain()) {
+      var boxes = [1, 2, 3, 4, 5, 6].map(function (k) {
+        var id = 'mask' + k, c = GQ.card(id);
+        return '<div class="pkc six">' + U.cardHTML(id, { cls: 'pick', extra: GQ.Guide ? GQ.Guide.bang(id) : '' }) +
+          '<div class="pkt"><b>' + k + ' 號・' + esc(c.short) + '</b><p>' + esc(c.text) + '</p></div></div>';
+      });
+      await U.showPanel('千面階段：六張千面各有不同的能力', boxes,
+        esc(U.WHEN.mask) + '<span class="dim">點牌上的「！」可以看訣竅。</span>', { cls: 'six' });
+    }
+    U.explained.mask = true;
+  };
+  /* 所有牌第一次出現都用同一個能力視窗（卡圖＋能力＋什麼時候用），按「知道了」才繼續 */
+  U.canExplain = function () { return U.explainFirst && U.mode === 'play' && !A.fast(); };
+  U.WHEN = {
+    phase: '主持人會從 1 號叫到 6 號，叫到你手上那張時再決定翻不翻。',
+    mask: '千面 1～6 號是六張不同的牌；主持人在千面階段叫到幾號，拿那一張的人才能翻開。',
+    counter: '不會被主持人叫到。有人用刺客或錦衣衛擊殺你時，才可以亮出來。',
+    empress: '不會被主持人叫到。天亮揭示時你還活著，就自動生效。'
+  };
+  U.explainCard = async function (id) {
+    var c = GQ.card(id);
+    var label = c.type === 'mask' ? '千面 ' + c.num + ' 號' : c.phase >= 0 ? c.name + ' 1～6 號' : c.name;
+    var when = c.type === 'mask' ? U.WHEN.mask : c.phase >= 0 ? U.WHEN.phase : c.tag === 'counter' ? U.WHEN.counter : U.WHEN.empress;
+    var bang = GQ.Guide ? GQ.Guide.bang(id) : '';
+    await U.showPanel('【' + c.name + '】的能力', [U.plainBox(U.cardHTML(c.phase >= 0 && c.type !== 'mask' ? c.type + '1' : id, { cls: 'pick', extra: bang }), label)],
+      esc(c.text) + '<span class="dim">' + esc(when) + '　點牌上的「！」可以看訣竅。</span>');
   };
   /* 角色台詞＋登場（響應型：千面翻開、反制、皇后） */
   U.entranceSay = function (key, color, vk) {
@@ -2948,6 +3577,8 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       var ct = GQ.card(e.card).type;
       if (ct === 'mask') return U.entranceSay(e.card, PHC.mask, e.card);   // 千面：有人翻開才播（內行廠是 1 號）
       if (ct === 'guard') return U.sayAt(e.seat, 'guard');                // 錦衣衛翻開查看：1 號
+      // 刑部從棄牌堆拿到後當場使用：這張牌再播一次自己的台詞（使用者要求；只留著不用就不播）
+      if (e.via === 'mask2' && (ct === 'spy' || ct === 'eye' || ct === 'assassin')) return U.sayAt(e.seat, ct);
     });
   };
   H.look = async function (e) {
@@ -2982,7 +3613,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
   U.sideLabels = function (n) { return n === 1 ? ['這一張'] : n === 2 ? ['左邊', '右邊'] : n === 3 ? ['左邊', '中間', '右邊'] : null; };
   U.showPanel = async function (title, boxes, text, opts) {
     var pk = $('#picker'), hold = opts && opts.hold;
-    pk.innerHTML = '<div class="pkbox result"><div class="pktitle">' + esc(title) + '</div><div class="pkcards">' + boxes.join('') + '</div>' +
+    pk.innerHTML = '<div class="pkbox result' + (opts && opts.cls ? ' ' + opts.cls : '') + '"><div class="pktitle">' + esc(title) + '</div><div class="pkcards">' + boxes.join('') + '</div>' +
       (text ? '<div class="pkres">' + text + '</div>' : '') + '<div class="pkbtns">' + (hold ? '' : '<button class="btn main pkok">知道了</button>') + '</div></div>';
     pk.classList.remove('hide', 'busy'); pk.classList.add('result');
     if (hold) pk.classList.add('hold');
@@ -3026,13 +3657,22 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     var dl = Object.assign({}, dc, { x: dc.x - 40 }), dr = Object.assign({}, dc, { x: dc.x + 40 });
     // ① 兩張交到六扇門手上
     await Promise.all([A.fly(fx, n1, R(a), dl, 'swapIn', { keep: true }), A.fly(fx, n2, R(b), dr, 'swapIn', { keep: true })]);
-    // ② 在手上洗一下（疊在一起再分開）
-    await Promise.all([A.fly(fx, n1, dl, dr, 'swapMix', { keep: true, via: [Object.assign({ at: 0.5 }, dc, { rot: -6 })] }),
-                       A.fly(fx, n2, dr, dl, 'swapMix', { keep: true, via: [Object.assign({ at: 0.5 }, dc, { rot: 6 })] })]);
-    // ③ 發回去：洗過之後 n1（原本 A 的牌）在右、n2 在左。
+    // ② 在手上多洗幾次（使用者：交換身分的時候洗牌洗多一點）：兩張來回交錯 5 次，一上一下錯開，最後 n1 在右、n2 在左
+    var p1 = dl, p2 = dr;
+    for (var k = 0; k < 5; k++) {
+      var up = k % 2 ? 26 : -26, q1 = p1 === dl ? dr : dl, q2 = p2 === dl ? dr : dl;
+      await Promise.all([A.fly(fx, n1, p1, q1, 'swapMix', { keep: true, via: [Object.assign({ at: 0.5 }, dc, { y: dc.y + up, rot: -9 })] }),
+                         A.fly(fx, n2, p2, q2, 'swapMix', { keep: true, via: [Object.assign({ at: 0.5 }, dc, { y: dc.y - up, rot: 9 })] })]);
+      p1 = q1; p2 = q2;
+    }
+    // ④ 發回去：洗過之後 n1（原本 A 的牌）在右、n2 在左。
     //    六扇門自己的畫面照實際的結果發（換了就 A 的牌到 B）；其他人一律照原樣發回（牌背一樣，看不出換沒換）
     var to1 = sf && sw ? R(b) : R(a), to2 = sf && sw ? R(a) : R(b);
-    await Promise.all([A.fly(fx, n1, dr, to1, 'swapOut', { keep: true }), A.fly(fx, n2, dl, to2, 'swapOut', { keep: true })]);
+    // ③ 最後疊成一疊（重合），停一下，再分開發給兩人（使用者：最後重合後，再分散給兩人）
+    var st1 = Object.assign({}, dc, { x: dc.x - 3, y: dc.y - 2 }), st2 = Object.assign({}, dc, { x: dc.x + 3, y: dc.y + 2 });
+    await Promise.all([A.fly(fx, n1, p1, st1, 'swapMix', { keep: true }), A.fly(fx, n2, p2, st2, 'swapMix', { keep: true })]);
+    await A.wait(380);
+    await Promise.all([A.fly(fx, n1, st1, to1, 'swapOut', { keep: true }), A.fly(fx, n2, st2, to2, 'swapOut', { keep: true })]);
     [n1, n2].forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
     U._swapF = null;
     if (e.mine && e.seat === U.seat) await A.wait('note');
@@ -3356,8 +3996,17 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     }[req.why] || '請選擇';
     U.prompt(esc(t));
     U.hint(req.why === 'counter' ? '你被擊殺了！' : '');
+    // 刑部拿到「已經叫過」的牌：留著也不會再叫到，按鈕照實寫（使用者附錄：修正按鈕與說明）
+    var passedCard = false;
+    if (req.why === 'mask2now') {
+      var pc = GQ.card(req.card), vv = U.v;
+      passedCard = pc.phase >= 0 && vv && (pc.phase < vv.phase || (pc.phase === vv.phase && vv.call && pc.num <= vv.call.num));
+      if (passedCard) U.prompt(esc('【' + lab(req.card) + '】已經叫過了，之後不會再叫到：要用就只能現在用。'));
+    }
     var list = req.options.map(function (o, i) {
-      return { t: L[o] || o, main: i === req.options.length - 1, danger: o === 'kill', f: function () { answer({ choice: o }); } };
+      var t = L[o] || o;
+      if (passedCard && o === 'keep') t = '不用（這一輪不會再叫到）';
+      return { t: t, main: i === req.options.length - 1, danger: o === 'kill', f: function () { answer({ choice: o }); } };
     });
     if (req.why === 'counter') { list.reverse(); list.forEach(function (b, i) { b.main = i === 0; }); }
     buttons(list);
@@ -3406,6 +4055,1518 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       }
     });
   };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* 宮闕夜變 — 角色圖鑑（「！」攻略）。
+   每張牌：卡圖、定位、難度、張數 → 一句話 → 白話說明 → 舉例 → 卡面原文 → 訣竅 → 感想。
+   卡圖、勢力牌、權力牌都用遊戲裡原本的美術（U.cardHTML／facHTML／tokenHTML），不另外畫。
+   入口：主選單「角色圖鑑」、牌桌上方「圖鑑」、手牌與能力視窗上的黃色「！」。 */
+(function (root) {
+  'use strict';
+  var GQ = root.GQ, A = GQ.Anim, U = GQ.UI;
+  var G = GQ.Guide = {};
+  var $ = function (q, el) { return (el || document).querySelector(q); };
+  var $$ = function (q, el) { return Array.prototype.slice.call((el || document).querySelectorAll(q)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- 內容 ---------- */
+  G.ROLES = {
+    spy: {
+      pos: ['情報'], diff: 1, count: '1～6 號各 1 張，共 6 張',
+      one: '偷看一個人的勢力牌。',
+      plain: '密探階段主持人叫到你手上的號碼時，翻開這張牌，選一位其他玩家，偷看他的勢力牌（忠臣、奸臣或閑臣，以及號碼）。結果只有你知道；其他人只看得到「你查看了誰」。',
+      example: '你是忠臣 2 號，翻開密探查看沈硯，看到他是奸臣 1 號。之後你手上的刺客就知道該殺誰；就算你沒有刺客，也知道沈硯不是隊友。',
+      tips: ['密探是夜晚第一個階段，查到的情報整晚都用得上，最適合和刺客、死士一起拿：先查再殺。',
+        '優先查還沒人查過、也還沒公開的人。',
+        '小心六扇門：千面在密探之後，你查過的人如果被六扇門選中，勢力可能已經換了。',
+        '號碼只決定同一個階段裡誰先翻，和勢力牌的高低無關。'],
+      feel: '最簡單、也最常用的一張牌。知道誰是敵人，後面的擊殺才不會誤傷隊友。'
+    },
+    eye: {
+      pos: ['進階情報'], diff: 2, count: '1～6 號各 1 張，共 6 張',
+      one: '偷看一個人的勢力牌，再偷看他 1 張蓋著的身分牌。',
+      plain: '翻開後選一位其他玩家：先看他的勢力牌，再從他還蓋著的身分牌裡挑一張查看（牌的左右順序是亂的，挑哪一張看運氣）。他已經沒有蓋著的牌時，只能看勢力牌。',
+      example: '你查看柳青，看到他是忠臣 2 號，手上有【錦衣衛 3 號】。你知道他是隊友，而且等一下他可能會用錦衣衛查人、殺人。',
+      tips: ['看到【大內高手】：別用刺客或錦衣衛殺他，會被反殺；死士可以。',
+        '看到【皇后】：他是敵人就該優先除掉；是隊友就要保護他。',
+        '挑手牌多的人看，比較容易看到有用的牌。',
+        '你看到的那張牌，對方之後翻出來用掉，筆記也會跟著更新。'],
+      feel: '比密探多一層：不只知道他是誰，還知道他今晚可能做什麼。'
+    },
+    mask1: {
+      pos: ['操控'], diff: 4, count: '千面 1 號，只有 1 張',
+      one: '看兩個人的勢力牌，可以偷偷把兩張互換。',
+      plain: '選兩位其他玩家，看他們的勢力牌，再決定要不要把兩張互換。不管換不換，被選中的兩人都不知道自己有沒有被換，之後也不能自己翻開確認（只有錦衣衛可以查自己）。其他人只知道你選了這兩個人。',
+      example: '沈硯是奸臣 1 號、柳青是忠臣 2 號，沈硯已經被大家盯上。你把兩張互換：現在沈硯拿著忠臣 2 號、柳青拿著奸臣 1 號。原本要殺沈硯的人，殺到的其實是忠臣。',
+      tips: ['千面在密探、懸眼之後：只要你選了某個人，別人先前查到他的情報就變得不確定。',
+        '隊友的勢力被公開、快要被殺時，選他（換不換都可以），大家就不能確定他是誰了。',
+        '敵人的勢力被公開了，就別選他，免得幫他解圍。',
+        '一個活著、一個已出局：把我方的牌換到活人身上、敵方的牌換到出局的人身上（揭示只比活著的人）。'],
+      feel: '最燒腦的一張牌。它不殺人，卻能讓全場的情報一起失準。'
+    },
+    mask2: {
+      pos: ['資源'], diff: 3, count: '千面 2 號，只有 1 張',
+      one: '從棄牌堆最上面 2 張挑 1 張拿走。',
+      plain: '輪抽時每個人丟掉的牌都在棄牌堆。翻開刑部，看最上面 2 張，拿走其中 1 張加進手牌。還沒叫到的牌（例如刺客）可以現在就用，也可以留著等主持人叫到再用；已經叫過的牌（例如密探）只能現在用，不然這一輪就用不到了。拿到皇后、大內高手、護國法師就留在手上，等它們自己的時機。',
+      example: '棄牌堆最上面是【密探 3 號】和【刺客 2 號】。你拿刺客 2 號先留著，等刺客階段叫到 2 號時再出手。',
+      tips: ['拿到還沒叫到的擊殺牌最划算：多一次出手機會。',
+        '拿了牌，手牌會變多，別人看得到你的手牌張數。',
+        '棄牌堆沒有牌時，刑部沒有效果。'],
+      feel: '撿別人不要的牌，有時候撿到寶。'
+    },
+    mask3: {
+      pos: ['情報', '控場'], diff: 2, count: '千面 3 號，只有 1 張',
+      one: '看一個人的勢力牌，可以公開給所有人。',
+      plain: '選一位其他玩家看他的勢力牌，再決定要不要把這張勢力牌翻開給全場看。公開以後，所有人都確定他是誰。',
+      example: '你查到沈硯是奸臣 1 號，選擇公開。手上有刺客、錦衣衛的忠臣隊友不用再猜，可以放心對他出手。',
+      tips: ['公開敵人＝叫隊友集中火力：你不知道隊友是誰，但隊友知道敵人是誰就夠了。',
+        '查到隊友時別公開，公開等於把他送給敵人。',
+        '被公開的人之後如果被六扇門選中，大家又不確定他是誰了。'],
+      feel: '一個人的情報，變成全場的情報。'
+    },
+    mask4: {
+      pos: ['搶分'], diff: 3, count: '千面 4 號，只有 1 張',
+      one: '看一個人的勢力牌或權力牌，可以和他交換 1 張權力牌。',
+      plain: '選一位其他玩家，二選一：看他的勢力牌，或看他的權力牌分數。之後（兩個人都有權力牌時）可以交換 1 張：你挑一張自己的給他；看的是權力牌就能挑他哪一張，看的是勢力牌則隨機拿到他的一張。也可以不換。',
+      example: '你有 2、2 分，柳青有 4、3 分。你看他的權力牌，用你的 2 分換他的 4 分：你從 4 分變 6 分，他從 7 分變 5 分。',
+      tips: ['想搶分就選看權力牌，才能挑他最大的那張。',
+        '拿你最小的那張去換。',
+        '快結束時，對分數最高的人用，一來一回差很多。'],
+      feel: '不用打贏這一輪，也能直接動到總分。'
+    },
+    mask5: {
+      pos: ['搶分'], diff: 2, count: '千面 5 號，只有 1 張',
+      one: '公開自己的勢力牌，從權力牌比你多的人那裡隨機拿 1 張。',
+      plain: '翻開太師，一定要先把自己的勢力牌公開給所有人。然後可以選一位權力牌「張數」比你多的人，隨機拿走他 1 張權力牌（比張數，不是比分數）。沒有人比你多，就只是公開了自己。',
+      example: '你有 2 張權力牌，沈硯有 3 張、柳青有 2 張：只能拿沈硯的。',
+      tips: ['公開自己等於告訴所有人「我在這」：之後的死士、刺客、錦衣衛可能會來殺你。',
+        '你是自己這邊的 1 號、或手上有皇后時要特別小心。',
+        '張數落後的時候最好用。'],
+      feel: '用曝光換分數，划不划算要自己算。'
+    },
+    mask6: {
+      pos: ['擊殺'], diff: 3, count: '千面 6 號，只有 1 張',
+      one: '公開自己的勢力牌，擊殺 1 個人；大內高手、護國法師都擋不住。',
+      plain: '翻開死士，先公開自己的勢力牌，再選一位活著的其他玩家擊殺。這次擊殺不能被反制。千面階段比刺客、錦衣衛早，所以死士可以搶先出手。',
+      example: '懸眼看到韓霜手上有大內高手，而且他是奸臣 1 號。刺客殺他會被反殺，但死士可以直接殺掉他。',
+      tips: ['擋不住，最適合殺手上有大內高手的人。',
+        '一定要確定對方是敵人：殺錯人沒有辦法挽回。',
+        '公開自己後也會變成別人的目標。'],
+      feel: '一命換一命的決心。'
+    },
+    assassin: {
+      pos: ['擊殺'], diff: 2, count: '1～6 號各 1 張，共 6 張',
+      one: '擊殺 1 位活著的其他玩家。',
+      plain: '翻開後選一位活著的其他玩家，讓他出局。出局的人之後不能再翻牌，揭示時也不算在比較裡（他那一邊贏了，他照樣能抽權力牌）。刺客殺人前不會告訴你對方是誰，所以最好先查過。可以被大內高手、護國法師反制。',
+      example: '你用密探查到沈硯是奸臣 1 號，刺客階段叫到你的刺客 5 號時，選沈硯擊殺。',
+      tips: ['先查再殺：自己查過的、被公開的、或自己隊友都確認了以後剩下的人。',
+        '號碼小的刺客先動手，可以在別人出手前就除掉他。',
+        '對方可能有大內高手：被反制時出局的是你。',
+        '不確定時寧可不翻，殺錯隊友比不殺更糟。'],
+      feel: '簡單直接，但沒有情報的刺客就是在賭。'
+    },
+    guard: {
+      pos: ['情報', '擊殺'], diff: 2, count: '1～6 號各 1 張，共 6 張',
+      one: '看一個人的勢力牌，再決定要不要殺他。',
+      plain: '夜晚最後一個階段。翻開後選一位玩家看他的勢力牌（可以選自己，也可以選已出局的人）；如果他活著、又不是你自己，再決定放過或擊殺。擊殺可以被反制。',
+      example: '你查看柳青，是忠臣 2 號，和你同一邊，放過他；另一張錦衣衛查到韓霜是奸臣 1 號，擊殺。',
+      tips: ['先看後殺，不會殺錯人。',
+        '被六扇門選過、不知道自己現在是哪一邊時，查自己。',
+        '揭示前的最後一擊：殺掉敵方號碼最小的活人最有用。'],
+      feel: '最穩的殺手，看清楚才動手。'
+    },
+    empress: {
+      pos: ['揭示'], diff: 3, count: '只有 1 張',
+      one: '天亮時你還活著，你這一邊直接贏；閑臣拿到則一個人獨贏。',
+      plain: '不會被主持人叫到，也不用自己翻。天亮揭示時，只要拿著皇后的人還活著，就不比號碼了：他是忠臣，忠臣贏；是奸臣，奸臣贏；是閑臣，只有他一個人贏（只有他抽權力牌）。持有人出局，皇后就沒有效果。看的是天亮時真正的勢力（被六扇門換過就以換過的為準）。',
+      example: '你是忠臣 2 號、拿著皇后。忠臣 1 號已出局、奸臣 1 號還活著，照號碼本來是奸臣贏；但你活著，所以忠臣贏，所有忠臣（包括出局的）都抽權力牌。',
+      tips: ['活下去就好：低調，別用太師、死士公開自己。',
+        '同時有大內高手更安心。',
+        '被六扇門選過時，可以用錦衣衛確認自己現在是哪一邊。'],
+      feel: '一張牌推翻整個棋局。'
+    },
+    master: {
+      pos: ['反制'], diff: 2, count: '只有 1 張',
+      one: '被刺客或錦衣衛擊殺時亮出，改由出手的人出局。',
+      plain: '不會被主持人叫到。有人用刺客或錦衣衛擊殺你時，可以亮出來：你活下來，出手的人出局。擋不住死士。這次反殺不會再被反制。',
+      example: '韓霜用刺客殺你，你亮出大內高手：韓霜出局，你存活。',
+      tips: ['拿著它就不怕刺客和錦衣衛；但被懸眼看到的話，別人會改用死士，或乾脆不殺你。',
+        '和皇后一起拿最強。'],
+      feel: '最好的防守，是讓對手不敢出手。'
+    },
+    monk: {
+      pos: ['反制'], diff: 1, count: '只有 1 張',
+      one: '被刺客或錦衣衛擊殺時亮出，仍然出局，但抽 1 張權力牌。',
+      plain: '不會被主持人叫到。有人用刺客或錦衣衛擊殺你時可以亮出：你還是出局，但立刻抽 1 張權力牌；你那一邊最後贏了，揭示時還能再抽 1 張。擋不住死士。同時有大內高手時，一次只能選一種。',
+      example: '錦衣衛要殺你，你亮出護國法師：出局，但抽到 3 分。',
+      tips: ['至少不會白死。', '同時有大內高手時，通常選大內高手：活下來更重要。'],
+      feel: '死也要死得有價值。'
+    }
+  };
+  G.ORDER = ['spy', 'eye', 'mask1', 'mask2', 'mask3', 'mask4', 'mask5', 'mask6', 'assassin', 'guard', 'empress', 'master', 'monk'];
+  G.TERMS = [
+    ['勢力牌', '決定你這一輪為誰而戰：忠臣、奸臣，人數是單數時多 1 張閑臣。每一輪重新發。'],
+    ['身分牌', '決定你今晚能做什麼。輪抽後每人 2 張，主持人叫到才能翻。'],
+    ['號碼（勢力）', '勢力牌上的數字，越小地位越高。天亮時比兩邊活著的人的最小號碼。'],
+    ['號碼（身分）', '身分牌上的 1～6 號，只決定同一階段裡誰先翻；千面 1～6 號是六張不同的牌。'],
+    ['反制', '大內高手、護國法師：不會被叫到，被刺客或錦衣衛擊殺時才能亮出。'],
+    ['揭示', '天亮翻開所有勢力牌判定勝負。皇后在這時生效。'],
+    ['出局', '被擊殺的人不能再翻牌，揭示時不算；但他那邊贏了照樣抽權力牌。下一輪恢復。'],
+    ['權力牌', '2 分 14 張、3 分 14 張、4 分 2 張，蓋著抽。一輪結束時有人累積 10 分以上，最高分的人獲勝。']
+  ];
+  G.FACTIONS = [
+    { f: { side: 'loyal', rank: 1 }, name: '忠臣', one: '和奸臣對抗，維護朝廷。', text: '號碼越小地位越高（1 號最高）。同一邊的人彼此不認識。天亮時比兩邊活著的人：最小號碼較小的那一邊贏，同號就比下一個。贏的那一邊每個人（包括出局的）各抽 1 張權力牌。', tips: ['保護自己這邊號碼最小的人，找出敵方號碼最小的人。', '你不知道隊友是誰：查清楚再出手。'] },
+    { f: { side: 'traitor', rank: 1 }, name: '奸臣', one: '和忠臣對抗，奪取權勢。', text: '規則和忠臣一樣，只是站在另一邊。奸臣之間同樣互相不認識。', tips: ['你的目標和忠臣一樣：讓自己這一邊活著的號碼比較小。'] },
+    { f: { side: 'idle', rank: 0 }, name: '閑臣', one: '不屬於任何一邊，活到天亮就抽 1 張。', text: '只在 5、7 人局出現。忠臣、奸臣誰贏都和你無關：只要活到天亮，你就能抽 1 張權力牌（打平時活著的人也都抽）。拿著皇后活到天亮，就只有你一個人贏。', tips: ['低調活下去，不要捲入擊殺。', '拿到皇后時，你就是全場最想活下去的人。'] }
+  ];
+
+  /* ---------- 畫面 ---------- */
+  function stars(n) { var s = ''; for (var i = 1; i <= 5; i++) s += '<i class="' + (i <= n ? 'on' : '') + '">★</i>'; return s; }
+  function phaseLine(key) {
+    var c = GQ.card(cardId(key));
+    if (c.type === 'mask') return '千面階段・主持人叫到 ' + c.num + ' 號時翻開';
+    if (c.phase >= 0) return GQ.PHASE_NAME[c.type] + '階段（第 ' + (c.phase + 1) + ' 個夜晚階段）・叫到你的號碼時翻開';
+    if (c.tag === 'counter') return '不會被叫到・被刺客或錦衣衛擊殺時亮出';
+    return '不會被叫到・天亮揭示時生效';
+  }
+  function cardId(key) { return GQ.PHASES.indexOf(key) >= 0 ? key + '1' : key; }
+  G.mount = function () {
+    if ($('#gallery')) return;
+    var d = document.createElement('div');
+    d.id = 'gallery'; d.className = 'hide';
+    $('#stage').appendChild(d);
+    d.addEventListener('click', function (ev) {
+      var it = ev.target.closest('[data-gk]');
+      if (it) { G.show(it.getAttribute('data-gk')); return; }
+      var tb = ev.target.closest('[data-gtab]');
+      if (tb) { G.tab(tb.getAttribute('data-gtab')); return; }
+      if (ev.target.closest('.gclose')) G.close();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if ($('#gallery').classList.contains('hide')) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); G.close(); }
+    }, true);
+  };
+  /* 「！」按鈕的 HTML（key＝spy、mask3、empress…；也接受 spy3 這種牌號） */
+  G.bang = function (idOrKey) {
+    var k = G.ROLES[idOrKey] ? idOrKey : GQ.card(idOrKey).key;
+    return '<button class="gbang" data-g="' + k + '" title="看【' + esc(GQ.card(cardId(k)).name) + '】的攻略">！</button>';
+  };
+  G.open = function (key) {
+    G.mount();
+    var g = $('#gallery');
+    G._paused = !!(GQ.Main && GQ.Main.g && !GQ.Main.g.over);
+    if (G._paused) A.setPaused(true);
+    g.classList.remove('hide');
+    g.innerHTML = '<div class="gbox"><div class="ghead"><div class="ktitle">角色圖鑑</div><button class="btn gclose">關閉</button></div>' +
+      '<div class="gtabs"><button class="seg" data-gtab="roles">身分牌</button><button class="seg" data-gtab="facs">勢力牌</button><button class="seg" data-gtab="power">權力牌與名詞</button></div>' +
+      '<div class="gbody"><div class="glist"></div><div class="gdetail"></div></div></div>';
+    if (key && G.ROLES[key]) { G.tab('roles'); G.show(key); }
+    else if (key === 'facs' || key === 'power') G.tab(key);
+    else { G.tab('roles'); G.show('spy'); }
+  };
+  G.close = function () {
+    var g = $('#gallery'); if (!g) return;
+    g.classList.add('hide'); g.innerHTML = '';
+    if (G._paused) A.setPaused(false);
+    G._paused = false;
+  };
+  G.tab = function (t) {
+    var g = $('#gallery');
+    $$('.gtabs .seg', g).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-gtab') === t); });
+    var list = $('.glist', g), det = $('.gdetail', g);
+    if (t === 'roles') {
+      list.innerHTML = G.ORDER.map(function (k) {
+        var c = GQ.card(cardId(k));
+        return '<div class="gitem" data-gk="' + k + '">' + U.cardHTML(cardId(k), { cls: 'gthumb' }) + '<span>' + esc(c.type === 'mask' ? GQ.MASK[c.num] : c.name) + '</span></div>';
+      }).join('');
+      G.show(G._cur || 'spy');
+    } else if (t === 'facs') {
+      list.innerHTML = '';
+      det.innerHTML = '<div class="gfacs">' + G.FACTIONS.map(function (x) {
+        return '<div class="gfac">' + U.facHTML(x.f, 'gfacimg') + '<div class="gfx"><h3>' + esc(x.name) + '</h3><p class="gone">' + esc(x.one) + '</p><p>' + esc(x.text) + '</p><ul>' +
+          x.tips.map(function (t2) { return '<li>' + esc(t2) + '</li>'; }).join('') + '</ul></div></div>';
+      }).join('') + '<h3 class="gsec">各人數的勢力牌</h3><table class="gtable"><tr><th>人數</th><th>忠臣</th><th>奸臣</th><th>閑臣</th></tr>' +
+        [4, 5, 6, 7, 8].map(function (n) { var k = Math.floor(n / 2); return '<tr><td>' + n + ' 人</td><td>1～' + k + ' 號</td><td>1～' + k + ' 號</td><td>' + (n % 2 ? '1 張' : '無') + '</td></tr>'; }).join('') + '</table></div>';
+    } else {
+      list.innerHTML = '';
+      det.innerHTML = '<div class="gpower"><div class="gtokens">' + [2, 3, 4].map(function (v) { return '<div>' + U.tokenHTML(v, 'big') + '<span>' + v + ' 分・' + (v === 4 ? 2 : 14) + ' 張</span></div>'; }).join('') + '</div>' +
+        '<p>每一輪結束時，贏的一方抽權力牌（蓋著抽，抽之前不知道幾分）。一輪結束時有人累積 ' + GQ.WIN_SCORE + ' 分以上，分數最高的人獲勝；最高分相同就一起獲勝。權力牌抽完會補一整袋（30 張）。別人只看得到你有幾張，看不到分數。</p>' +
+        '<p class="gone">勢力決定這一輪為誰而戰，身分決定你能做什麼，權力牌才決定誰是整場的勝利者。</p>' +
+        '<h3 class="gsec">名詞</h3><dl class="gterms">' + G.TERMS.map(function (t2) { return '<dt>' + esc(t2[0]) + '</dt><dd>' + esc(t2[1]) + '</dd>'; }).join('') + '</dl></div>';
+    }
+  };
+  G.show = function (k) {
+    var g = $('#gallery'); if (!g || !G.ROLES[k]) return;
+    if (!$('.gtabs .seg.on[data-gtab="roles"]', g)) { G._cur = k; G.tab('roles'); return; }
+    G._cur = k;
+    $$('.gitem', g).forEach(function (it) { it.classList.toggle('on', it.getAttribute('data-gk') === k); });
+    var r = G.ROLES[k], c = GQ.card(cardId(k));
+    $('.gdetail', g).innerHTML =
+      '<div class="gcard">' + U.cardHTML(cardId(k), { cls: 'gbig' }) + '<div class="gcount">' + esc(r.count) + '</div></div>' +
+      '<div class="gtext">' +
+      '<h2>' + esc(c.name) + '</h2>' +
+      '<div class="gmeta">' + r.pos.map(function (p) { return '<span class="gpos">' + esc(p) + '</span>'; }).join('') + '<span class="gdiff">難度 ' + stars(r.diff) + '</span></div>' +
+      '<div class="gwhen">' + esc(phaseLine(k)) + '</div>' +
+      '<p class="gone">' + esc(r.one) + '</p>' +
+      '<h3 class="gsec">白話說明</h3><p>' + esc(r.plain) + '</p>' +
+      '<h3 class="gsec">舉例</h3><p class="gex">' + esc(r.example) + '</p>' +
+      '<h3 class="gsec">卡面原文</h3><p class="gorig">' + esc(c.text) + '</p>' +
+      '<h3 class="gsec">訣竅</h3><ul>' + r.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+      '<h3 class="gsec">感想</h3><p class="gfeel">' + esc(r.feel) + '</p></div>';
+    $('.gdetail', g).scrollTop = 0;
+  };
+  // 黃色「！」：手牌、能力視窗上都可以點（一載入就掛上，不等圖鑑第一次打開）
+  if (typeof document !== 'undefined') document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.gbang');
+    if (!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    G.open(b.getAttribute('data-g'));
+  }, true);
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* 宮闕夜變 — 新手教學的骨架（劇本：使用者的〈宮門初入・暗夜權謀〉，各章在 tut_lessons.js）。
+   做法：照常用遊戲引擎跑指定的牌局（rig：固定勢力、發牌、棄牌堆、權力牌）。每個事件、每個要你決定的地方都先停下來，
+   等劇本說完話、等你照指示操作，才往下走（使用者附錄：玩家必須完成指定操作，主持人才繼續下一段；要等語音、翻牌、擊殺動畫播完）。
+   只用原本的美術（牌、勢力牌、權力牌、牌桌、封面圖）；教學自己的東西只有暗幕、金框、箭頭和主持人對話框。
+   教學存檔（完成度清單）另外放 gq-tutorial，不碰一般牌局的自動存檔。 */
+(function (root) {
+  'use strict';
+  var GQ = root.GQ, A = GQ.Anim, U = GQ.UI;
+  var T = GQ.Tut = {};
+  var $ = function (q, r) { return (r || document).querySelector(q); };
+  var $$ = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var CANCEL = T.CANCEL = { cancel: true };
+  var SKEY = 'gq-tutorial';
+
+  /* ---------- 完成度（使用者附錄的 20 項驗收清單）---------- */
+  T.CHECK = [
+    ['bg', '認識遊戲背景與勢力牌'], ['table', '認識桌面及私人情報'], ['draft', '完成身分牌輪抽'], ['call', '理解叫號與放棄使用'],
+    ['spy', '使用密探'], ['eye', '使用懸眼'], ['assassin', '使用刺客'], ['guard', '使用錦衣衛'],
+    ['reveal', '理解出局與揭示'], ['power', '理解權力牌與最終勝利'], ['mask1', '使用六扇門'], ['mask2', '使用刑部'],
+    ['mask3', '使用內行廠'], ['mask4', '使用東廠'], ['mask5', '使用太師'], ['mask6', '使用死士'],
+    ['master', '使用大內高手'], ['monk', '使用護國法師'], ['empress', '理解皇后的三種勢力結果'], ['final', '完成綜合實戰']
+  ];
+  T.data = function () { try { return JSON.parse(localStorage.getItem(SKEY)) || {}; } catch (e) { return {}; } };
+  T.store = function (d) { try { localStorage.setItem(SKEY, JSON.stringify(d)); } catch (e) {} };
+  T.tick = function (key) {
+    var d = T.data(); d.check = d.check || {};
+    if (d.check[key]) return;
+    d.check[key] = Date.now(); T.store(d);
+    var it = T.CHECK.filter(function (c) { return c[0] === key; })[0];
+    if (it) T.toast('✔ ' + it[1]);
+  };
+  T.chapterDone = function (id) { var d = T.data(); d.done = d.done || {}; d.done[id] = Date.now(); T.store(d); };
+  T.resetCheck = function () { var d = T.data(); d.check = {}; d.done = {}; T.store(d); };
+
+  /* ---------- 畫面：暗幕、金框、箭頭、對話框 ---------- */
+  T.mount = function () {
+    if ($('#tut')) return;
+    var d = document.createElement('div');
+    d.id = 'tut'; d.className = 'hide';
+    d.innerHTML = '<svg id="tutsvg" viewBox="0 0 1920 1080"><defs><marker id="tutarrowhead" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">' +
+      '<path d="M1 1 L11 6 L1 11 z" fill="#f3d58c"/></marker></defs><path class="tdim" fill-rule="evenodd"/><g class="tframes"></g><g class="tarrow"></g></svg>' +
+      '<div id="tutblock"></div><div id="tutbox" class="hide"></div><div id="tutbar"></div><div id="tuttoast"></div>';
+    $('#stage').appendChild(d);
+    $('.tdim', d).addEventListener('click', function () { T.miss(); });
+    $('#tutblock').addEventListener('click', function () { var b = $('#tutbox .tgo'); if (b) b.classList.add('pulse'); setTimeout(function () { if (b) b.classList.remove('pulse'); }, 600); });
+    // 劇本在等你點某個地方（T.click）：在捕捉階段先看點到的是不是那個地方
+    document.addEventListener('click', function (ev) {
+      if (!T.clickWait) return;
+      var w = T.clickWait, el = ev.target.closest && ev.target.closest(w.sel);
+      if (el) { T.clickWait = null; setTimeout(function () { w.res(el); }, 0); }
+    }, true);
+    document.addEventListener('keydown', function (ev) {
+      if ($('#tut').classList.contains('hide') || !$('#dialog').classList.contains('hide')) return;
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        var b = $('#tutbox:not(.hide) .tgo');
+        if (b) { ev.preventDefault(); ev.stopPropagation(); b.click(); }
+      }
+    }, true);
+    setInterval(T.relayout, 120);   // 牌桌重畫時，金框跟著目標移動
+    // 點了玩家之後按鈕列會重畫：也馬上跟上
+    document.addEventListener('click', function () { if (T.cur && T.cur.mode === 'act') setTimeout(T.relayoutNow, 0); });
+  };
+  // 目標可以是選擇器、元素、回傳元素或範圍的函式、{x,y,w,h}
+  function rectOf(t) {
+    if (!t) return null;
+    if (typeof t === 'function') t = t();
+    if (!t) return null;
+    if (typeof t === 'string') { var els = $$(t); if (!els.length) return null; return union(els.map(function (e) { return U.rect(e); }).filter(visible)); }
+    if (t.nodeType) return visible(U.rect(t)) ? U.rect(t) : null;
+    if (t.w != null) return t;
+    return null;
+  }
+  function visible(r) { return r && r.w > 1 && r.h > 1; }
+  function union(rs) {
+    if (!rs.length) return null;
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    rs.forEach(function (r) { x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h); });
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
+  function pad(r, p) { return { x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p }; }
+  function hit(a, b) { return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h; }
+
+  T.cur = null;   // 目前畫面上的說明：{ hl, mode, pos, arrow }
+  T.relayout = function () {
+    var c = T.cur; if (!c || $('#tut').classList.contains('hide')) return;
+    var rs = (c.hl || []).map(rectOf).filter(Boolean).map(function (r) { return pad(r, 8); });
+    var key = JSON.stringify(rs.map(function (r) { return [Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)]; }));
+    if (key === c._key && !c._dirty) return;
+    c._key = key; c._dirty = false;
+    var d = 'M0 0H1920V1080H0Z';
+    rs.forEach(function (r) { d += 'M' + r.x + ' ' + r.y + 'h' + r.w + 'v' + r.h + 'h' + (-r.w) + 'Z'; });
+    var path = $('#tutsvg .tdim');
+    path.setAttribute('d', c.dim === false ? '' : d);
+    $('#tutsvg .tframes').innerHTML = rs.map(function (r) { return '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" rx="12"/>'; }).join('');
+    T.placeBox(rs);
+  };
+  // 對話框放在不擋住金框的地方（使用者附錄：要選玩家時對話框自動移開）
+  T.placeBox = function (rs) {
+    var box = $('#tutbox'), c = T.cur; if (box.classList.contains('hide')) return;
+    var k = U.scale || 1, br = box.getBoundingClientRect(), w = br.width / k, h = br.height / k;
+    var spots = {
+      center: [960 - w / 2, 470 - h / 2], top: [960 - w / 2, 96], upper: [960 - w / 2, 330], bottom: [960 - w / 2, 1080 - h - 300],
+      left: [40, 300], right: [1880 - w, 300], lowleft: [40, 1080 - h - 290], lowright: [1880 - w, 1080 - h - 290]
+    };
+    var order = (c.pos ? [c.pos] : []).concat(['center', 'upper', 'top', 'bottom', 'right', 'left', 'lowright', 'lowleft']);
+    var pick = null;
+    for (var i = 0; i < order.length && !pick; i++) {
+      var p = spots[order[i]]; if (!p) continue;
+      var r = { x: p[0], y: p[1], w: w, h: h };
+      if (!rs.some(function (q) { return hit(pad(q, 14), r); })) pick = r;
+    }
+    if (!pick) { var p0 = spots[c.pos || 'top']; pick = { x: p0[0], y: p0[1], w: w, h: h }; }
+    box.style.left = Math.round(pick.x) + 'px'; box.style.top = Math.round(pick.y) + 'px';
+    // 箭頭：從對話框指到第一個金框
+    var ag = $('#tutsvg .tarrow');
+    if (c.arrow !== false && rs.length && c.mode === 'act') {
+      var t = rs[0], bc = { x: pick.x + pick.w / 2, y: pick.y + pick.h / 2 }, tc = { x: t.x + t.w / 2, y: t.y + t.h / 2 };
+      var dx = tc.x - bc.x, dy = tc.y - bc.y, L = Math.hypot(dx, dy) || 1;
+      // 起點：對話框邊緣；終點：金框邊緣外一點
+      var s = edge(pick, dx / L, dy / L), e = edge(t, -dx / L, -dy / L);
+      if (Math.hypot(e.x - s.x, e.y - s.y) > 40) {
+        ag.innerHTML = '<line x1="' + s.x + '" y1="' + s.y + '" x2="' + (e.x - dx / L * 6) + '" y2="' + (e.y - dy / L * 6) + '" marker-end="url(#tutarrowhead)"/>';
+        return;
+      }
+    }
+    ag.innerHTML = '';
+  };
+  function edge(r, ux, uy) {   // 從方框中心沿 (ux,uy) 走到邊上
+    var cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+    var tx = ux ? (r.w / 2) / Math.abs(ux) : Infinity, ty = uy ? (r.h / 2) / Math.abs(uy) : Infinity, t = Math.min(tx, ty) + 4;
+    return { x: cx + ux * t, y: cy + uy * t };
+  }
+  T.setBar = function (t) { $('#tutbar').innerHTML = t ? '<b>新手教學</b>' + esc(t) : ''; };
+  T.toast = function (t) {
+    var el = $('#tuttoast'); if (!el) return;
+    el.textContent = t; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    clearTimeout(T._toastT); T._toastT = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  };
+  T.miss = function () {
+    var c = T.cur; if (!c) return;
+    var m = $('#tutbox .tmiss');
+    if (m) { m.textContent = c.missText || '請照指示，點金框裡的地方。'; m.classList.remove('on'); void m.offsetWidth; m.classList.add('on'); }
+    $$('#tutsvg .tframes rect').forEach(function (r) { r.classList.remove('flash'); void r.getBoundingClientRect(); r.classList.add('flash'); });
+  };
+  T.hide = function () {
+    T.cur = null;
+    $('#tut').classList.add('hide');
+    $('#tutbox').classList.add('hide');
+    $('#tutblock').classList.remove('on');
+  };
+  // 顯示說明。mode：say（看完按繼續；其他地方點不到）／act（照指示操作；只有金框點得到）
+  function show(o) {
+    var tut = $('#tut'), box = $('#tutbox');
+    tut.classList.remove('hide');
+    T.cur = { hl: o.hl || [], mode: o.mode, pos: o.pos, arrow: o.arrow, dim: o.dim, missText: o.miss };
+    var who = o.who === undefined ? '主持人' : o.who;
+    var face = o.seat != null && T.g ? '<span class="tface">' + GQ.Court.portrait(o.seat) + '</span>' : '<span class="tface host">' + GQ.Court.icon('palace') + '</span>';
+    box.className = 'tbox ' + (o.mode || 'say') + (o.wide ? ' wide' : '') + (o.cls ? ' ' + o.cls : '');
+    box.innerHTML = (who ? '<div class="twho">' + face + '<b>' + esc(who) + '</b>' + (o.sub ? '<span>' + esc(o.sub) + '</span>' : '') + '</div>' : '') +
+      (o.text ? '<div class="ttext">' + o.text + '</div>' : '') + (o.html || '') +
+      '<div class="tmiss"></div>' +
+      (o.btns ? '<div class="tbtns">' + o.btns.map(function (b, i) { return '<button class="btn' + (i === 0 ? ' main tgo' : '') + '" data-i="' + i + '">' + esc(b) + '</button>'; }).join('') + '</div>' : '');
+    box.classList.remove('hide');
+    if (o.onShow) o.onShow(box);
+    $('#tutblock').classList.toggle('on', o.mode !== 'act');
+    if (T.cur) T.cur._dirty = true;
+    T.relayout();
+    return box;
+  }
+  T.show = show;
+
+  /* ---------- 劇本用的步驟 ---------- */
+  function live(tok) { if (tok !== T.tok) throw CANCEL; }
+  // 說一段話（主持人、旁白或角色），按「繼續」才往下。o：who、seat、hl、html、wide、pos、btn
+  T.say = function (text, o) {
+    o = o || {}; var tok = T.tok;
+    if (T.autoMode) { T.log.push('say:' + String(text).replace(/<[^>]+>/g, '').slice(0, 30)); return Promise.resolve(o.autoPick || 0).then(function (i) { live(tok); return i; }); }
+    return new Promise(function (res) {
+      var box = show(Object.assign({}, o, { text: text, mode: 'say', btns: o.btns || [o.btn || '繼續'] }));
+      $$('.tbtns button', box).forEach(function (b) {
+        b.onclick = function () { if (tok !== T.tok) return; b.disabled = true; res(+b.getAttribute('data-i')); };
+      });
+    }).then(function (i) { live(tok); return i; });
+  };
+  // 選擇題：答錯給一句提示，答對才往下
+  T.quiz = function (question, options, right, o) {
+    o = o || {}; var tok = T.tok;
+    if (T.autoMode) { T.log.push('quiz'); return Promise.resolve(right); }
+    return new Promise(function (res) {
+      var box = show(Object.assign({}, o, { text: question, mode: 'say', html: '<div class="tquiz">' + options.map(function (t, i) { return '<button class="btn" data-q="' + i + '">' + esc(t) + '</button>'; }).join('') + '</div>' }));
+      $$('.tquiz button', box).forEach(function (b) {
+        b.onclick = function () {
+          if (tok !== T.tok) return;
+          var i = +b.getAttribute('data-q');
+          if (i === right) {
+            b.classList.add('right'); $$('.tquiz button', box).forEach(function (x) { x.disabled = true; });
+            var m = $('.tmiss', box); m.textContent = o.ok || '答對了！'; m.classList.add('on', 'ok');
+            setTimeout(function () { res(i); }, 900);
+          } else {
+            b.classList.add('wrong'); var m2 = $('.tmiss', box); m2.textContent = (o.hints && o.hints[i]) || o.hint || '再想想看。';
+            m2.classList.remove('on'); void m2.offsetWidth; m2.classList.add('on');
+          }
+        };
+      });
+    }).then(function (i) { live(tok); return i; });
+  };
+  // 等你點某個地方（不是遊戲在問的決定，例如打開紀錄）。點下去的效果照常發生。
+  T.click = function (sel, text, o) {
+    o = o || {}; var tok = T.tok;
+    if (T.autoMode) { T.log.push('click:' + sel); return Promise.resolve(null); }
+    show(Object.assign({}, o, { text: text, mode: 'act', hl: o.hl || [sel] }));
+    return new Promise(function (res) { T.clickWait = { sel: sel, res: res }; }).then(function (el) { live(tok); return el; });
+  };
+
+  // 等你把滑鼠移到某個地方，看到說明框
+  T.hover = function (sel, text, o) {
+    o = o || {}; var tok = T.tok;
+    if (T.autoMode) { T.log.push('hover:' + sel); return Promise.resolve(null); }
+    show(Object.assign({}, o, { text: text, mode: 'act', hl: o.hl || [sel], cls: 'hover' }));
+    return new Promise(function (res) {
+      function on(ev) {
+        var el = ev.target.closest && ev.target.closest(sel);
+        if (!el) return;
+        document.removeEventListener('mouseover', on, true);
+        setTimeout(res, 900);   // 讓說明框停一下再往下
+      }
+      document.addEventListener('mouseover', on, true);
+    }).then(function () { live(tok); });
+  };
+
+  /* ---------- 跟遊戲引擎接起來 ---------- */
+  // 劇本在等什麼：waiter（某個事件或某個要你決定的問題）、expect（你的回答）、free（自由進行）
+  T.waiter = null; T.expect = null; T.free = false; T._kick = [];
+  function scriptWaiting() { return !!(T.waiter || T.expect || T.free); }
+  function kick() { var k = T._kick; T._kick = []; k.forEach(function (f) { f(); }); }
+  function untilScriptWaits() { return scriptWaiting() ? Promise.resolve() : new Promise(function (r) { T._kick.push(r); }); }
+  // 遊戲每一步都先經過這裡：劇本沒在等的時候（正在說話），遊戲就停著
+  async function gate(kind, obj, when) {
+    if (T.ffOn) { var wf = T.waiter; if (wf && wf.kind === kind && wf.when === when && wf.match(obj)) { T.ffOn = false; A.instant = !!T.autoMode; T.waiter = null; U.render(); wf.res(obj); await untilScriptWaits(); } return; }
+    await untilScriptWaits();
+    var w = T.waiter;
+    if (w && w.kind === kind && w.when === when && w.match(obj)) {
+      T.waiter = null;
+      w.res(obj);
+      await untilScriptWaits();
+    }
+  }
+  function wait(kind, match, when, ff) {
+    var tok = T.tok;
+    if (!ff) T.hide();
+    return new Promise(function (res) {
+      T.waiter = { kind: kind, when: when || 'before', match: typeof match === 'function' ? match : function (o) { return o.type === match; }, res: res };
+      if (ff) { T.ffOn = true; A.instant = true; }
+      T.log.push((ff ? 'ff:' : 'wait:') + kind + ':' + when);
+      kick();
+    }).then(function (o) { live(tok); return o; });
+  }
+  // 讓遊戲往下跑，直到某個事件（預設在演出之前停；when 'after'＝演出完才停）
+  T.until = function (match, when) { return wait('ev', match, when); };
+  // 讓遊戲往下跑，直到遊戲問你某個決定（停在問之前）
+  T.untilAsk = function (match) { return wait('ask', mine(match), 'before'); };
+  // 快轉（不演出）到某個事件／某個要你決定的問題；用來從一章的開頭直接接到某一幕
+  T.ffTo = function (match, when) { return wait('ev', match, when, true); };
+  T.ffAsk = function (match) { return wait('ask', mine(match), 'before', true); };
+  function mine(match) { var m = typeof match === 'function' ? match : function (r) { return r.type === match; }; return function (r) { return r.seat === 0 && m(r); }; }
+  // 你要照指示回答：畫面照常問，加上暗幕金框；答錯就再問一次。check 回傳 true 才算對，否則回傳提示文字
+  T.answer = function (expected, text, o) {
+    o = o || {}; var tok = T.tok;
+    var check = typeof expected === 'function' ? expected : matcher(expected);
+    var auto = o.auto || (typeof expected === 'object' ? autoOf(expected) : null);
+    if (!T.autoMode) {
+      show(Object.assign({}, o, { text: text, mode: 'act' }));
+      T.relayoutSoon();
+    }
+    return new Promise(function (res) {
+      T.expect = { check: check, res: res, wrong: o.wrong, auto: auto };
+      kick();
+    }).then(function (a) { live(tok); return a; });
+  };
+  function matcher(ex) {
+    return function (a) {
+      for (var k in ex) {
+        if (k === 'seats') { var x = (a.seats || []).slice().sort().join(), y = ex.seats.slice().sort().join(); if (x !== y) return false; }
+        else if (k === 'index' && ex.index === 'any') { if (a.index == null) return false; }
+        else if (a[k] !== ex[k]) return false;
+      }
+      return true;
+    };
+  }
+  function autoOf(ex) { var a = {}; for (var k in ex) a[k] = k === 'index' && ex.index === 'any' ? 0 : ex[k]; return a; }
+  // 放開讓遊戲自己跑（自由練習、畢業戰）
+  T.release = function () { T.hide(); T.free = true; kick(); };
+
+  // 你的座位：遊戲問的每個決定都先經過劇本
+  T.humanCtrl = {
+    decide: async function (v, req) {
+      await gate('ask', req, 'before');
+      if (T.ffOn) return T.plan(T.humanPlan, v, req, 0);
+      for (;;) {
+        var ans;
+        if (T.autoMode) {
+          if (T.expect) ans = typeof T.expect.auto === 'function' ? T.expect.auto(req) : T.expect.auto;
+          else ans = T.humanAI ? T.humanAI.decide(v, req) : T.plan(T.humanPlan, v, req, 0);
+          T.log.push('ans:' + req.type + ':' + JSON.stringify(ans));
+        } else {
+          var pd = U.human.decide(v, req);   // 按鈕、選牌框這時已經畫好：金框馬上跟上（不然很快點下去會被暗幕擋住）
+          T.relayoutNow();
+          ans = await pd;
+        }
+        var ex = T.expect;
+        if (!ex) return ans;
+        var ok = ex.check(ans, req);
+        if (ok === true) {
+          T.expect = null;
+          T.hide();
+          ex.res(ans);
+          await untilScriptWaits();
+          return ans;
+        }
+        var m = $('#tutbox .tmiss');
+        if (m) { m.textContent = typeof ok === 'string' ? ok : (ex.wrong || '不是這個喔，照說明再試一次。'); m.classList.remove('on'); void m.offsetWidth; m.classList.add('on'); }
+      }
+    }
+  };
+  T.relayoutNow = function () { if (T.cur) { T.cur._dirty = true; T.relayout(); } };
+  T.relayoutSoon = function () { setTimeout(function () { if (T.cur) { T.cur._dirty = true; T.relayout(); } }, 30); setTimeout(function () { if (T.cur) { T.cur._dirty = true; T.relayout(); } }, 400); };
+
+  // 電腦玩家：照劇本出手（plan），劇本沒寫的用最保守的預設（不翻、不殺、不換）
+  var DEF_CHOICE = { counter: 'none', guardKill: 'spare', mask1: 'keep', mask2now: 'keep', mask3: 'hide', mask4what: 'faction', mask4swap: 'no' };
+  T.plan = function (plan, v, req, seat) {
+    plan = plan || {};
+    var pick = function (x) { return typeof x === 'function' ? x(v, req) : x; };
+    switch (req.type) {
+      case 'draft': {
+        var want = pick(plan.draft) || [];
+        var k = req.cards.filter(function (c) { return want.indexOf(c) >= 0; })[0];
+        return { card: k || req.cards[0] };
+      }
+      case 'flip': return { use: !!(plan.flip && pick(plan.flip[req.card])) };
+      case 'target': {
+        var tg = plan.target && pick(plan.target[req.card] || plan.target[req.why]);
+        var max = req.max || 1, seats = (tg || []).filter(function (s) { return req.options.indexOf(s) >= 0; });
+        if (seats.length < max) req.options.forEach(function (s) { if (seats.length < max && seats.indexOf(s) < 0 && s !== seat) seats.push(s); });
+        if (req.optional && tg && !tg.length) seats = [];
+        return { seats: seats.slice(0, max) };
+      }
+      case 'choice': {
+        var ch = plan.choice && pick(plan.choice[req.why]);
+        return { choice: req.options.indexOf(ch) >= 0 ? ch : (req.options.indexOf(DEF_CHOICE[req.why]) >= 0 ? DEF_CHOICE[req.why] : req.options[0]) };
+      }
+      case 'pickcard': { var pc = pick(plan.pick); return { card: req.cards.indexOf(pc) >= 0 ? pc : req.cards[0] }; }
+      case 'index': { var ix = plan.index && pick(plan.index[req.why]); return { index: ix != null && ix < (req.n || (req.values || []).length) ? ix : 0 }; }
+    }
+    return null;
+  };
+  function botCtrl(seat) {
+    return {
+      decide: async function (v, req) {
+        await gate('ask', req, 'before');
+        var a = T.botAI && T.botAI[seat] ? T.botAI[seat].decide(v, req) : T.plan(T.bots[seat], v, req, seat);
+        if (!T.ffOn && req.type !== 'draft' && req.type !== 'flip' && req.why !== 'counter') {
+          U.thinking(seat, true, req);
+          await A.hold(Math.min(A.think || 1300, 1000));
+          U.thinking(seat, false);
+        }
+        return a;
+      }
+    };
+  }
+
+  /* ---------- 一幕牌局 ---------- */
+  T.NAMES = ['你', '沈硯', '柳青', '韓霜', '蘇綰'];
+  // 勢力牌簡寫：L1＝忠臣 1 號、T2＝奸臣 2 號、I＝閑臣
+  T.F = function (code) { return code === 'I' ? { side: 'idle', rank: 0 } : { side: code[0] === 'L' ? 'loyal' : 'traitor', rank: +code.slice(1) }; };
+  // 由每人最後的手牌推回發牌：第 i 人拿到 [自己要留的, 下一位要留的第二張, 下一位要丟的]
+  T.dealFrom = function (hands) {
+    var n = hands.length, deal = [], seen = {};
+    for (var i = 0; i < n; i++) {
+      var nx = hands[(i + 1) % n];
+      deal.push([hands[i][0], nx[1], nx[2]]);
+    }
+    deal.forEach(function (a) { a.forEach(function (id) { if (seen[id]) throw new Error('教學牌局重複的牌：' + id); seen[id] = 1; GQ.card(id); }); });
+    return deal;
+  };
+  // cfg：n、names、rig（照引擎的指定牌局）、bots（每個座位的出手劇本）、human（快轉時你的出手）、power（開局權力牌）
+  T.game = function (cfg) {
+    if (T.g) T.g.abort();
+    T.waiter = null; T.expect = null; T.free = false; T.ffOn = false;
+    A.newGame(); A.instant = !!T.autoMode;
+    var n = cfg.n || 5;
+    T.bots = cfg.bots || {};
+    T.humanPlan = cfg.human || {};
+    T.humanAI = cfg.humanAI || null;
+    // 簡寫：hands、facs、power、discardTop、eyeShow、bagTop 都放進第 1 輪的指定牌局
+    if (cfg.hands) {
+      var r1 = { deal: T.dealFrom(cfg.hands) };
+      if (cfg.facs) r1.factions = cfg.facs.map(T.F);
+      ['power', 'discardTop', 'eyeShow', 'bagTop'].forEach(function (k) { if (cfg[k]) r1[k] = cfg[k]; });
+      cfg.rig = Object.assign({}, cfg.rig || {}, { 1: Object.assign({}, (cfg.rig || {})[1] || {}, r1) });
+      cfg.hands.forEach(function (h, i) {
+        if (i === 0) T.humanPlan = Object.assign({ draft: [h[0], h[1]] }, T.humanPlan);
+        else T.bots[i] = Object.assign({ draft: [h[0], h[1]] }, T.bots[i] || {});
+      });
+    }
+    T.botAI = cfg.botAI || null;
+    var ctrl = [T.humanCtrl];
+    for (var i = 1; i < n; i++) ctrl.push(botCtrl(i));
+    var g = new GQ.Game({
+      n: n, seed: cfg.seed || 20261212, ctrl: ctrl, names: cfg.names || T.NAMES.slice(0, n),
+      rig: cfg.rig || null, maxRounds: cfg.maxRounds || 1, skipEmpty: false,
+      present: function (e, gg) { return T.present(e, gg); }
+    });
+    g.tut = true;
+    T.g = g;
+    U.attach(g, { seat: 0 });
+    U.explainFirst = false;   // 教學自己會說明每張牌
+    U.onGameOver = function () {};
+    g.opts.audit = true;
+    g.run().catch(function (err) { console.error(err); T.err = err.message; U.notice('教學發生錯誤：' + err.message, 'red'); });
+    return g;
+  };
+  T.present = async function (e, g) {
+    if (g !== T.g) return;
+    await gate('ev', e, 'before');
+    if (g !== T.g || g.dead) return;
+    await U.present(e, g);
+    await gate('ev', e, 'after');
+  };
+  T.stopGame = function () {
+    if (T.g) { T.g.abort(); T.g = null; }
+    T.waiter = null; T.expect = null; T.free = false; T.ffOn = false; A.instant = !!T.autoMode;
+    GQ.Voice.stop();
+  };
+
+  /* ---------- 進出教學 ---------- */
+  T.saved = null;
+  T.enter = function () {
+    T.mount();
+    if (!T.saved) T.saved = { explain: U.explainFirst, onMenu: U.onMenu, onGameOver: U.onGameOver };
+    U.onMenu = T.menuInGame;
+    $('#menu').classList.add('hide');
+    var M = GQ.Main;
+    if (M.g) { M.g.abort(); M.g = null; }
+    var q = M.Q, muted = !!(q && (q.get('fast') || q.get('mute') === '1'));
+    GQ.Voice.choose(muted ? 'off' : (M.S.voice === 'random' ? 'm' : M.S.voice), 1);
+    if (GQ.Voice.setRole) GQ.Voice.setRole(!muted && M.S.roleVoice !== false);
+    if (GQ.Voice.setSfx) GQ.Voice.setSfx(!muted);
+    if (!muted && GQ.Voice.preloadRoles) GQ.Voice.preloadRoles();
+  };
+  T.leave = function () {
+    T.tok = null;
+    T.stopGame();
+    T.hide(); T.setBar('');
+    $('#tutcover') && $('#tutcover').remove();
+    if (T.saved) { U.explainFirst = T.saved.explain; U.onMenu = T.saved.onMenu; U.onGameOver = T.saved.onGameOver; T.saved = null; }
+    GQ.Main.Bgm.stop(600);
+    GQ.Main.apply();
+  };
+  // 開始一章（每一章都可以單獨重玩：需要前面的牌局時，劇本自己快轉接上）
+  T.play = async function (id, test) {
+    var ch = T.CHAPTERS.filter(function (c) { return c.id === id; })[0];
+    if (!ch) return;
+    T.err = null;
+    T.enter();
+    T.cover(false);   // 上一章（例：終章完成畫面）留下的封面先收掉
+    var tok = T.tok = {};
+    T.chapter = ch;
+    T.setBar(ch.title);
+    try {
+      await ch.run(T);
+      if (tok !== T.tok) return;
+      T.chapterDone(ch.id);
+      T.lastG = T.g;
+      if (test) { T.stopGame(); return; }
+      var next = T.CHAPTERS[T.CHAPTERS.indexOf(ch) + 1];
+      if (ch.id === 'end') return;   // 終章自己有完成畫面
+      var i = await T.say('<b>「' + esc(ch.title) + '」完成！</b>' + (ch.done ? '<p>' + esc(ch.done) + '</p>' : ''), { who: '', btns: next ? ['下一章：' + next.title, '回到章節列表'] : ['回到章節列表'] });
+      if (next && i === 0) return T.play(next.id);
+      T.leave(); T.menu();
+    } catch (err) {
+      if (err !== CANCEL) { console.error(err); T.err = err.message; if (tok === T.tok) U.notice('教學發生錯誤：' + err.message, 'red'); if (test) throw err; }
+    }
+  };
+  // 教學中按右上角「選單」
+  T.menuInGame = async function () {
+    var d = $('#dialog');
+    if (!d.classList.contains('hide')) return;
+    A.setPaused(true);
+    var i = await U.dialog('<div class="ktitle">新手教學</div><p>' + esc(T.chapter ? T.chapter.title : '') + '　教學已暫停。</p>', ['繼續教學', '重來這一章', '章節列表', '回主選單']);
+    A.setPaused(false);
+    if (i === 1) T.play(T.chapter.id);
+    else if (i === 2) { T.leave(); T.menu(); }
+    else if (i === 3) { T.leave(); GQ.Main.menu(); }
+  };
+
+  /* ---------- 章節列表 ---------- */
+  T.menu = function () {
+    T.mount();
+    var m = $('#menu');
+    m.classList.remove('hide');
+    var d = T.data(), done = d.done || {}, chk = d.check || {};
+    var nchk = T.CHECK.filter(function (c) { return chk[c[0]]; }).length;
+    m.innerHTML = '<div id="tutmenu"><div class="tmhead"><b>新手教學</b><span>宮門初入・暗夜權謀</span></div>' +
+      '<div class="tmbody"><div class="tmlist">' + T.CHAPTERS.map(function (c) {
+        return '<button class="tmch' + (done[c.id] ? ' done' : '') + '" data-ch="' + c.id + '"><span class="tmno">' + esc(c.no) + '</span><b>' + esc(c.name) + '</b><span class="tmdesc">' + esc(c.desc || '') + '</span>' + (done[c.id] ? '<i>✔ 完成</i>' : '') + '</button>';
+      }).join('') + '</div>' +
+      '<div class="tmcheck"><div class="tmct">新手教學驗收清單<b>' + nchk + ' / ' + T.CHECK.length + '</b></div><ul>' +
+      T.CHECK.map(function (c) { return '<li class="' + (chk[c[0]] ? 'ok' : '') + '">' + (chk[c[0]] ? '☑' : '☐') + ' ' + esc(c[1]) + '</li>'; }).join('') + '</ul>' +
+      '<button class="btn" id="tm-reset">重設清單</button></div></div>' +
+      '<div class="tmfoot"><button class="btn" id="tm-back">回主選單</button></div></div>';
+    $$('.tmch', m).forEach(function (b) { b.onclick = function () { T.play(b.getAttribute('data-ch')); }; });
+    $('#tm-back').onclick = function () { GQ.Main.menu(); };
+    $('#tm-reset').onclick = function () {
+      var b = this;
+      if (!b.classList.contains('confirm')) { b.classList.add('confirm'); b.textContent = '再按一次確定重設'; return; }
+      T.resetCheck(); T.menu();
+    };
+  };
+
+  /* ---------- 劇本常用的小工具 ---------- */
+  T.sel = {
+    hand: function (id) { return '#me-hand .card[data-card="' + id + '"]'; },
+    seat: function (s) { return s === 0 ? '#me-fac' : '.seat[data-seat="' + s + '"]'; },
+    btn: function (text) { return function () { var b = $$('#btns button').filter(function (x) { return x.textContent.indexOf(text) >= 0; })[0]; return b || null; }; },
+    picker: '#picker:not(.hide) .pkbox', btns: '#btns', notes: '#me-notes', roster: '#roster', track: '#track', host: '#host',
+    bag: '#bag', pile: '#pile', myfac: '#me-fac', hand0: '#me-hand', meinfo: '#me-info', cplay: '#cplay'
+  };
+  // 牌、勢力牌、權力牌的小圖（用原本的美術）
+  T.card = function (id, cls) { return U.cardHTML(id, { cls: cls || 'pick' }); };
+  T.fac = function (side, rank, cls) { return U.facHTML(side === 'idle' ? { side: 'idle', rank: 0 } : { side: side, rank: rank }, cls || 'pk'); };
+  T.row = function (items) { return '<div class="trow">' + items.join('') + '</div>'; };
+  T.cap = function (html, cap) { return '<div class="tcap">' + html + '<b>' + esc(cap) + '</b></div>'; };
+  T.table = function (head, rows) {
+    return '<table class="ttab"><tr>' + head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>' +
+      rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+  };
+  // 牌桌沒有牌局時（只說明用）：把桌面清乾淨
+  T.blankTable = function () {
+    T.stopGame();
+    U.g = null;
+    $('#seats').innerHTML = ''; $('#me-hand').innerHTML = ''; $('#me-fac').innerHTML = ''; $('#me-info').innerHTML = ''; $('#me-notes').innerHTML = '';
+    $('#roster').innerHTML = ''; $('#track').innerHTML = ''; $('#prompt').textContent = ''; $('#btns').innerHTML = '';
+    U.notice(''); U.hint('');
+  };
+  // 封面（序章用）：使用者給的封面圖
+  T.cover = function (on) {
+    var c = $('#tutcover');
+    if (!on) { if (c) c.remove(); return; }
+    if (!c) { c = document.createElement('div'); c.id = 'tutcover'; $('#stage').insertBefore(c, $('#tut')); }
+    c.style.backgroundImage = 'url("' + GQ.asset('ui/menu_cover.webp') + '")';
+  };
+
+  // 劇本寫的固定結果要真的發生（例：沈硯是奸臣1號）。不對就記下來（自動測試會報錯）
+  T.fact = function (ok, msg) {
+    if (ok) return;
+    console.warn('教學固定結果不符：' + msg);
+    T.err = (T.err ? T.err + '；' : '') + '固定結果不符：' + msg;
+  };
+  // 畫面跟上（劇本停下來說話前）
+  T.refresh = function () { if (U.g) { U.v = U.view(); U.render(); } };
+  T.log = [];
+
+  /* ---------- 自動測試：每一章照正確答案跑完（不用按、不演出）---------- */
+  T.selfTest = async function (ids) {
+    var out = [];
+    T.autoMode = true; U.autoAck = true;
+    var list = ids || T.CHAPTERS.map(function (c) { return c.id; });
+    for (var i = 0; i < list.length; i++) {
+      T.log = [];
+      var t0 = Date.now(), ok = true, err = '';
+      try {
+        await Promise.race([T.play(list[i], true), new Promise(function (_, rej) { setTimeout(function () { rej(new Error('逾時')); }, 60000); })]);
+      } catch (e) { ok = false; err = e && e.message || String(e); }
+      var g = T.lastG;
+      out.push({ id: list[i], ok: ok && !T.err, err: err || T.err || '', ms: Date.now() - t0, steps: T.log.length, illegal: g ? g.illegal : 0, audit: g && g.auditLog ? g.auditLog.length : 0 });
+      T.err = null;
+    }
+    T.autoMode = false; U.autoAck = false; A.instant = false;
+    T.leave();
+    return out;
+  };
+
+  T.CHAPTERS = [];   // 由 tut_lessons.js 填入
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* 宮闕夜變 — 新手教學的各章（使用者的劇本〈宮門初入・暗夜權謀〉，台詞照劇本）。
+   固定五人局：你（1 號座）、沈硯、柳青、韓霜、蘇綰。每一幕都是一局指定牌局；需要接著前面的局面時，用快轉接上，
+   所以每一章都能單獨重玩。登場台詞由遊戲原本的角色語音播放（不另外顯示文字）。 */
+(function (root) {
+  'use strict';
+  var GQ = root.GQ, U = GQ.UI, T = GQ.Tut;
+  var S = T.sel;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- 小工具 ---------- */
+  function ev(type, f) { return function (e) { return e.type === type && (!f || f(e)); }; }
+  function ask(type, f) { return function (r) { return r.type === type && (!f || f(r)); }; }
+  function phase(i) { return ev('phase', function (e) { return e.phase === i; }); }
+  function flipOf(id) { return ask('flip', function (r) { return r.card === id; }); }
+  function tgt(why) { return ask('target', function (r) { return r.why === why; }); }
+  function choice(why) { return ask('choice', function (r) { return r.why === why; }); }
+  // 選牌框裡的某張牌
+  function pkc(id) { return function () { var c = document.querySelector('#picker .pkc .card[data-card="' + id + '"]'); return c ? c.closest('.pkc') : null; }; }
+  // 操作區或選牌框裡寫著某些字的按鈕
+  // 選牌框裡有同一顆按鈕時（例：六扇門的「交換這兩張」），框住選牌框裡那一顆，對話框才會讓開它
+  function btn(t) {
+    return function () {
+      function find(q) { return Array.prototype.slice.call(document.querySelectorAll(q)).filter(function (x) { return x.textContent.indexOf(t) >= 0; })[0] || null; }
+      return find('#picker:not(.hide) .pkbtns button') || find('#btns button');
+    };
+  }
+  function F(c) { return T.F(c); }
+  function facIs(seat, code) { var f = T.g.players[seat].faction, w = F(code); return f.side === w.side && f.rank === w.rank; }
+  function total(seat) { return GQ.sum(T.g.players[seat].power); }
+  function fac(c, cls) { return U.facHTML(F(c), cls || 'pk'); }
+  // 角色卡介紹（卡圖＋名稱＋類型＋能力）
+  function intro(id, title, kind, text) {
+    return '<div class="tintro">' + T.card(id) + '<div><b>' + esc(title) + '</b><span>' + esc(kind) + '</span><p>' + esc(text) + '</p></div></div>';
+  }
+  var NM = T.NAMES;
+  var MAIN_FACS = ['L1', 'T1', 'L2', 'T2', 'I'];
+  // 主線牌局：你拿到密探 2、刺客 3、錦衣衛 4，留密探 2；右手邊（蘇綰）傳來刺客 5、錦衣衛 6，留刺客 5
+  var MAIN_HANDS = [['spy2', 'assassin5', 'guard6'], ['mask4', 'assassin3', 'guard4'], ['guard3', 'spy5', 'eye1'], ['eye2', 'mask1', 'spy6'], ['monk', 'eye4', 'assassin6']];
+  function main(extra) { return Object.assign({ hands: MAIN_HANDS, facs: MAIN_FACS }, extra || {}); }
+
+  /* ---------- 序章：宮闕之夜 ---------- */
+  async function prologue() {
+    T.blankTable();
+    T.cover(true);
+    await T.say('皇城之內，百官林立。<br>有人忠於朝廷，有人圖謀天下，亦有人不問忠奸，只求權勢。', { who: '旁白', pos: 'bottom', dim: false });
+    await T.say('白日之下，眾人俯首稱臣；黑夜之中，卻各懷鬼胎。<br>密探窺視人心，懸眼洞察百官，刺客藏於暗處，錦衣衛執掌生殺。', { who: '旁白', pos: 'bottom', dim: false });
+    await T.say('然而，在這座宮闕之中，忠臣未必可信，奸臣未必可辨。<br>昨日的盟友，亦可能是今夜的仇敵。<br>而你，將踏入這場無聲的權力之爭。', { who: '旁白', pos: 'bottom', dim: false });
+    await T.say('<div class="ttitle">宮 闕 夜 變</div><div class="tsub">人心難測，忠奸難辨，唯有權勢方能定天下。</div>', { who: '', pos: 'center', cls: 'titlecard', dim: false });
+    await T.say('初次踏入宮闕？無妨。在真正的權力之爭開始前，我會教你如何在這場暗夜棋局中生存，並取得最後的勝利。', { btn: '踏入宮闕', pos: 'bottom', dim: false });
+    T.cover(false);
+  }
+
+  /* ---------- 第一章：朝堂百官 ---------- */
+  async function ch1() {
+    T.blankTable();
+    // 第一幕：認識勢力牌
+    var three = T.row([T.cap(fac('L1'), '忠臣'), T.cap(fac('T1'), '奸臣'), T.cap(fac('I'), '閑臣')]);
+    await T.say('每一輪開始時，所有玩家都會獲得一張勢力牌。這張牌決定了你在這一輪所屬的陣營。', { html: three, wide: true });
+    await T.say('請注意，勢力牌與身分牌是完全不同的東西。勢力牌決定你為誰而戰，身分牌則決定你今夜能做什麼。',
+      { html: T.table(['牌', '說明'], [['忠臣', '維護朝廷，擊敗奸臣'], ['奸臣', '擊敗忠臣，奪取權勢'], ['閑臣', '不屬於任何一方，以生存為主']]), wide: true });
+    await T.say('若你是忠臣，你的目標便是幫助忠臣勢力取得本輪勝利。不過，你並不知道其他忠臣究竟是誰。', { html: T.row([T.cap(fac('L1'), '忠臣')]), sub: '忠臣' });
+    await T.say('若你是奸臣，你的目標便是幫助奸臣勢力擊敗忠臣。即使同為奸臣，彼此也不知道對方的真正勢力。', { html: T.row([T.cap(fac('T1'), '奸臣')]), sub: '奸臣' });
+    await T.say('若你是閑臣，你不屬於任何一方。一般情況下，只要活到天亮，便能獲得一張權力牌。<br>至於閑臣如何獨自取得本輪勝利，稍後我們再詳細說明。', { html: T.row([T.cap(fac('I'), '閑臣')]), sub: '閑臣' });
+    // 第二幕：勢力牌的數字
+    var four = T.row([T.cap(fac('L1'), '忠臣 1 號'), T.cap(fac('L2'), '忠臣 2 號'), T.cap(fac('T1'), '奸臣 1 號'), T.cap(fac('T2'), '奸臣 2 號')]);
+    await T.say('你是否注意到，忠臣與奸臣的勢力牌上還有數字？<br>在宮闕夜變中，勢力牌的數字越小，地位就越高。', { html: four, wide: true });
+    await T.say('天亮時，通常會比較忠臣與奸臣仍然存活的最高地位成員。<br>例如忠臣1號仍然存活，而奸臣只剩下2號，那麼忠臣便能取得本輪勝利。<br>因此，保護己方高地位成員，以及找出敵方高地位成員，都是重要的策略。',
+      { html: T.table(['1', '2', '3', '4'], [['最高', '次高', '第三', '第四']]) + '<p class="dim">地位較高　───→　地位較低</p>', wide: true });
+    await T.quiz('忠臣1號與奸臣2號都活到天亮，且沒有特殊效果介入，哪一方獲勝？', ['忠臣', '奸臣'], 0,
+      { ok: '正確！1號的地位高於2號。', hints: { 1: '錯誤！勢力牌的數字越小，地位才越高。' } });
+    // 第三幕：本局有哪些勢力？
+    await T.say('宮闕夜變支援4至8人遊玩。人數將決定場上有哪些勢力牌。<br>你知道本輪有哪些勢力牌，卻不知道它們分別在誰手上。',
+      { html: T.table(['人數', '忠臣', '奸臣', '閑臣'], [['4人', '1～2號', '1～2號', '無'], ['5人', '1～2號', '1～2號', '1人'], ['6人', '1～3號', '1～3號', '無'], ['7人', '1～3號', '1～3號', '1人'], ['8人', '1～4號', '1～4號', '無']]), wide: true });
+    // 第四幕：真正的勝利條件
+    var tokens = T.row([T.cap(U.tokenHTML(2, 'big'), '2 分・14 張'), T.cap(U.tokenHTML(3, 'big'), '3 分・14 張'), T.cap(U.tokenHTML(4, 'big'), '4 分・2 張')]);
+    await T.say('擊敗敵方勢力，並不代表你已經贏得整場遊戲。<br>每一輪結束後，符合條件的玩家將獲得權力牌，權力牌分別具有2分、3分及4分。', { html: tokens, wide: true });
+    await T.say('當任一玩家在一輪結束時累積至少10分，遊戲便會進入最終結算，由權力總分最高的人獲勝。若最高分相同，則共同獲勝。', { html: tokens, wide: true });
+    await T.say('記住，勢力的勝利只是手段，個人的權力才是最終目的。<br>你的勢力會在下一輪重新分配。這一輪的盟友，下一輪未必仍是你的盟友。');
+    T.tick('bg');
+  }
+
+  /* ---------- 第二章：初入棋局 ---------- */
+  async function ch2() {
+    T.game(main());
+    var req = await T.ffAsk(flipOf('spy2'));
+    // 只是把操作區擺出來給你看（介紹時點不到）
+    U.req = req; U.showAsk(req); T.refresh();
+    await T.say('這是五人局的牌桌。我先把流程停下來，帶你一個區域一個區域認識。');
+    var tour = [
+      ['#track', '這裡顯示目前進行的階段，以及接下來將發生的行動。', '① 階段進度'],
+      ['#seats .seat', '你可以看到其他玩家的存活狀態、手牌張數及權力牌張數，但不能直接知道牌面內容。', '其他玩家'],
+      ['#roster', '這裡列出本輪存在的所有勢力牌。隨著情報增加，部分勢力牌會標上持有者的名字。', '② 本局勢力牌'],
+      ['#bag', '所有尚未分配的權力牌皆蓋著。抽牌前，你不知道自己會獲得幾分。', '③ 權力牌堆'],
+      ['#pile', '輪抽時被捨棄的身分牌將放在這裡。一般玩家不能任意查看。', '④ 棄牌堆'],
+      [['#me-fac', '#me-info'], '這是你目前所知道的自身勢力。你的存活狀態及權力總分也會顯示在旁邊。', '⑤ 自身勢力與分數'],
+      ['#me-hand', '這些是你今晚可以使用的身分牌。其他玩家並不知道你的手牌內容。', '⑥ 身分手牌'],
+      ['#me-act', '需要你作出決定時，這裡會出現相應按鈕。', '⑦ 操作按鈕'],
+      ['#me-notes', '你查獲的情報會記錄在這裡，只有你自己看得到。', '⑧ 私人情報筆記'],
+      ['#host', '主持人將依照階段及號碼叫牌，決定每張身分牌的行動時機。', '⑨ 主持人與叫號']
+    ];
+    for (var i = 0; i < tour.length; i++) {
+      var t = tour[i];
+      await T.say(t[1], { hl: [].concat(t[0]), sub: t[2] });
+    }
+    // 第二幕：私人情報與公開情報
+    await T.say('蓋著的牌，代表你尚未掌握它的情報。<br>黑色半透明的牌，代表你已經知道它的內容，但其他玩家未必知道。<br>正常亮度的牌，則代表這張牌已經公開，所有玩家都能看見。',
+      { html: T.row([T.cap(U.facHTML(null, 'pk'), '未知情報'), T.cap(U.facHTML(F('L1'), 'pk veil'), '私人情報'), T.cap(U.facHTML(F('L1'), 'pk'), '公開情報')]) +
+        T.table(['牌面狀態', '說明'], [['未知情報', '不知道牌面'], ['私人情報', '只有自己知道'], ['公開情報', '所有人都知道']]), wide: true });
+    await T.say('千萬別將自己知道的情報，誤認為所有人都知道的情報。');
+    await T.hover('#me-fac .fac', '把滑鼠移到你的勢力牌上，看看它的說明。');
+    await T.hover('#me-hand .card', '再把滑鼠移到你的身分牌上。');
+    await T.hover('#track .tab.on', '最後移到上方亮著的階段欄。');
+    await T.click('#b-log', '接著按右上角的「紀錄」，打開牌局紀錄。', { hl: ['#b-log'] });
+    await T.say('牌局紀錄會寫下每一件公開發生的事；你自己查到的私人情報，也只有你看得到。<br>看紀錄時，分清楚哪些是大家都知道的、哪些只有你知道。', { hl: ['#logbox'], pos: 'left' });
+    await T.click('#b-logx', '按「收起」把紀錄關上。', { hl: ['#b-logx'] });
+    U.req = null;
+    T.tick('table');
+  }
+
+  /* ---------- 第三章：暗夜籌謀 ---------- */
+  async function ch3() {
+    T.game(main());
+    await T.until(ev('roundStart'), 'after');   // 發勢力牌（你按「知道了」）
+    T.refresh();
+    await T.say('看來你這一輪身居高位，是忠臣之首。', { hl: ['#me-fac'] });
+    await T.say('接下來，你將從身分牌中選擇今晚可以使用的能力。');
+    await T.untilAsk(ask('draft', function (r) { return r.step === 1; }));
+    await T.answer({ card: 'spy2' }, '每位玩家一開始會拿到三張身分牌，但不能全部留下。<br>請先選擇一張你想保留的牌，其餘兩張將蓋著傳給左手邊的玩家。<br><b>請選擇密探 2 號，再按下「留下這張」。</b>',
+      { hl: [pkc('spy2'), btn('留下這張')], wrong: '請選擇密探 2 號。', pos: 'top' });
+    await T.until(ev('pass'), 'after');
+    T.refresh();
+    await T.say('很好。與此同時，你右手邊的玩家也會傳來兩張身分牌。', { hl: [S.seat(4)] });
+    await T.untilAsk(ask('draft', function (r) { return r.step === 2; }));
+    await T.answer({ card: 'assassin5' }, '你收到了刺客 5 號與錦衣衛 6 號。這一次，你同樣只能保留一張。剩下的那一張將蓋著放入桌面的棄牌堆。<br><b>請選擇刺客 5 號，再按下「留下這張」。</b>',
+      { hl: [pkc('assassin5'), btn('留下這張')], wrong: '請選擇刺客 5 號。', pos: 'top' });
+    await T.until(ev('draftDone'), 'after');
+    T.refresh();
+    await T.say('這就是輪抽。一般情況下，每位玩家在輪抽結束後都會擁有兩張身分牌。', { hl: ['#me-hand'] });
+    await T.say('留意自己傳出去的牌，也是一種重要的情報。你雖然不知道對方最後留下哪張，但至少可以縮小推測範圍。', { hl: [S.seat(1)] });
+    await T.say('沒有發出的身分牌不會進入棄牌堆，因此也不代表每張身分牌都一定會在本輪出現。', { hl: ['#pile'] });
+    T.tick('draft');
+    // 第二幕：夜晚行動順序
+    var order = [['輪抽', '選擇今晚的身分牌'], ['密探', '探查勢力'], ['懸眼', '探查勢力與手牌'], ['千面', '特殊權謀能力'], ['刺客', '直接擊殺'], ['錦衣衛', '查明勢力後決定擊殺'], ['揭示', '公開勢力並判定勝負']];
+    await T.say('宮闕之夜，並非由玩家依照座位輪流行動，而是由主持人依身分牌的種類及號碼依序叫號。',
+      { html: '<ol class="torder">' + order.map(function (o, i) { return '<li><i>' + (i + 1) + '</i><b>' + o[0] + '</b>' + o[1] + '</li>'; }).join('') + '</ol>', hl: ['#track'], wide: true });
+    await T.say('在每一個夜晚階段中，主持人都會從1號依序叫到6號。<br>當主持人叫到你持有的身分牌時，你必須立即決定是否翻開。', { hl: ['#host'] });
+    await T.say('翻開之後，能力會立即結算；若選擇不翻，便視同裝作沒有那張牌。本輪不能再使用它。<br>數字較小的身分牌比較早行動，但身分牌的數字與勢力牌的地位無關。');
+    await T.say('接下來，我們先從最基本的密探開始學習。');
+  }
+
+  /* ---------- 第四章：暗中窺探——密探 ---------- */
+  async function ch4() {
+    T.game(main());
+    await T.ffTo(phase(0));
+    T.refresh();
+    await T.say('', { html: intro('spy2', '密探', '情報型身分・1～6號', '查看一位其他玩家的勢力牌，獲取只有自己知道的情報。'), wide: true });
+    await T.until(ev('call', function (e) { return e.num === 1; }), 'after');   // 「密探階段，開始。」「請1號密探現身。」
+    await T.say('請 1 號密探現身……沒有人翻開，主持人繼續叫號。', { hl: ['#host'] });
+    await T.untilAsk(flipOf('spy2'));
+    await T.answer({ use: true }, '現在輪到你的密探2號行動。請按下「翻開」，使用這張身分牌。', { hl: [S.hand('spy2'), btn('翻開')], wrong: '請按「翻開」。' });
+    await T.untilAsk(tgt('spy'));
+    await T.answer({ seats: [1] }, '使用密探時，你可以查看任意一位其他玩家的勢力牌。<br><b>請選擇沈硯，再按下確定。</b>', { hl: [S.seat(1), S.btns], wrong: '請點沈硯（左邊那一位），再按「確定」。' });
+    await T.until(ev('look'), 'after');   // 沈硯的勢力牌翻開；你按「知道了」
+    T.refresh();
+    T.fact(facIs(1, 'T1'), '第四章 沈硯應該是奸臣1號');
+    await T.say('原來沈硯是奸臣1號！', { hl: [S.seat(1)] });
+    await T.say('這是一條非常重要的情報。若你能讓他出局，將有助於忠臣取得本輪勝利。', { hl: [S.notes] });
+    await T.say('不過，其他玩家只知道你使用了密探調查沈硯，並不知道你究竟查到了什麼。', { hl: [S.seat(1), S.notes] });
+    T.tick('spy');
+    // 第二幕：不使用也是一種策略（獨立演練：再給你一張密探）
+    T.game({ hands: [['spy4', 'assassin6', 'guard1'], ['eye5', 'mask2', 'spy1'], ['guard3', 'spy5', 'eye1'], ['eye2', 'mask1', 'spy6'], ['monk', 'eye4', 'assassin2']], facs: MAIN_FACS });
+    await T.ffAsk(flipOf('spy4'));
+    T.refresh();
+    await T.say('並不是每一張身分牌都必須使用。有時候，隱藏自己的能力，也能避免引起別人的注意。', { sub: '獨立演練' });
+    await T.answer({ use: false }, '這一次，請按下「不翻（裝作沒有）」。', { hl: [S.hand('spy4'), btn('不翻')], wrong: '請按「不翻（裝作沒有）」。' });
+    await T.until(ev('call', function (e) { return e.num === 5; }));
+    T.refresh();
+    await T.say('這張牌仍然在你的手上，但已經失去本輪使用的機會。請不要以為之後還能重新翻開。', { hl: [S.hand('spy4')] });
+    T.tick('call');
+    T.stopGame();
+  }
+
+  /* ---------- 第五章：洞察人心——懸眼 ---------- */
+  async function ch5() {
+    T.game({ hands: [['eye3', 'assassin4', 'spy6'], ['mask2', 'spy4', 'eye5'], ['guard3', 'spy5', 'mask4'], ['eye2', 'assassin1', 'guard6'], ['mask5', 'eye6', 'spy1']], facs: MAIN_FACS, eyeShow: 'guard3' });
+    await T.ffTo(phase(1));
+    T.refresh();
+    await T.say('', { html: intro('eye3', '懸眼', '進階情報型身分・1～6號', '查看一位其他玩家的勢力牌，並選擇查看其一張尚未翻開的身分牌。'), wide: true });
+    await T.say('密探只能讓你知道別人的勢力，而懸眼能讓你更進一步，掌握對方今晚可能使用的能力。', { hl: [S.hand('eye3')] });
+    await T.untilAsk(flipOf('eye3'));
+    await T.answer({ use: true }, '請3號懸眼現身。按下「翻開」。', { hl: [S.hand('eye3'), btn('翻開')] });
+    await T.untilAsk(tgt('eye'));
+    await T.answer({ seats: [2] }, '<b>請選擇柳青，再按下確定。</b>', { hl: [S.seat(2), S.btns], wrong: '請點柳青（上方左邊那一位），再按「確定」。' });
+    await T.untilAsk(ask('index', function (r) { return r.why === 'eye'; }));
+    await T.answer({ index: 'any' }, '柳青目前還有兩張蓋著的身分牌。請從中任選一張查看。', { hl: ['#picker .pkcards'], pos: 'top' });
+    var lk = await T.until(ev('look'), 'after');
+    T.refresh();
+    T.fact(facIs(2, 'L2') && lk.secret && lk.secret[0] && lk.secret[0].card === 'guard3', '第五章 懸眼應該查到忠臣2號與錦衣衛3號');
+    await T.say('你現在知道柳青與你同屬忠臣，而且他持有一張錦衣衛。', { hl: [S.seat(2)] });
+    await T.say('這代表他稍後可能使用錦衣衛查明其他玩家的勢力，甚至擊殺對手。<br>懸眼所查到的兩種情報，都只有你自己知道。', { hl: [S.seat(2)] });
+    await T.say('若目標已經沒有蓋著的身分牌，你仍然能查看他的勢力牌，但沒有額外的手牌可以查看。');
+    await T.say('隨著對方使用身分牌，你所記錄的未公開手牌情報也會更新。', { hl: [S.notes] });
+    await T.quiz('密探與懸眼最大的差別是什麼？', ['懸眼可以擊殺目標', '懸眼除了查看勢力牌，還能額外查看一張蓋著的身分牌', '懸眼查到的情報會公開給所有人', '懸眼一定比密探先行動'], 1,
+      { ok: '答對了！懸眼除了查看勢力牌，還能額外查看一張蓋著的身分牌。', hint: '再想想：懸眼和密探一樣能看勢力牌，還多了什麼？' });
+    T.tick('eye');
+    T.stopGame();
+  }
+
+  /* ---------- 第六章：夜半殺機——刺客 ---------- */
+  async function ch6() {
+    // 回到密探演練後的局面：你已經用密探查到沈硯是奸臣1號，手上有刺客 5 號
+    T.game(main({ human: { flip: { spy2: true }, target: { spy2: [1] } } }));
+    await T.ffTo(phase(3));
+    T.refresh();
+    await T.say('', { html: intro('assassin5', '刺客', '擊殺型身分・1～6號', '選擇一位其他存活的玩家，對其發動擊殺。'), wide: true });
+    await T.say('回到密探演練後的局面：你是忠臣1號，已確認沈硯為奸臣1號，手中持有刺客5號。<br>知道敵人是誰，只是第一步。接下來，你將學會如何將敵人逐出這場權力之爭。', { hl: [S.seat(1), S.hand('assassin5')] });
+    await T.untilAsk(flipOf('assassin5'));
+    await T.answer({ use: true }, '「刺客階段，開始。」「請5號刺客現身。」<br>按下「翻開」。', { hl: [S.hand('assassin5'), btn('翻開')] });
+    await T.untilAsk(tgt('assassin'));
+    await T.answer({ seats: [1] }, '刺客可以直接擊殺一位其他存活的玩家，但不會在擊殺前額外提供對方的勢力情報。<br>幸好，你先前已經用密探確認了沈硯的勢力。<br><b>請選擇沈硯，對他發動擊殺。</b>',
+      { hl: [S.seat(1), S.btns], wrong: '請點沈硯，再按「確定」。' });
+    await T.until(ev('kill'), 'after');
+    T.refresh();
+    T.fact(!T.g.players[1].alive && T.g.players[0].alive, '第六章 沈硯應該出局');
+    await T.say('竟然……敗在此處……', { who: '沈硯', seat: 1, hl: [S.seat(1)] });
+    await T.say('沈硯已經出局。接下來，即使主持人叫到他持有的身分牌，他也無法再行動。<br>請注意，他的勢力牌並不會因為出局而自動公開。', { hl: [S.seat(1)] });
+    await T.say('出局也不代表失去整場遊戲的資格。他先前累積的權力牌仍然保留，這一輪甚至還有可能獲得權力牌。');
+    T.tick('assassin');
+    // 第二幕：行動先後的重要性（電腦示範：韓霜拿刺客 1 號、蘇綰拿刺客 6 號）
+    T.game({ hands: [['spy3', 'eye5', 'mask3'], ['eye1', 'guard2', 'spy6'], ['guard4', 'spy5', 'mask6'], ['assassin1', 'mask2', 'eye2'], ['assassin6', 'eye4', 'spy1']], facs: MAIN_FACS,
+      bots: { 3: { flip: { assassin1: true }, target: { assassin1: [4] } }, 4: { flip: { assassin6: true } } } });
+    await T.ffTo(phase(3));
+    T.refresh();
+    await T.say('假設一名玩家持有刺客1號，另一名玩家持有刺客6號。<br>這一幕由韓霜（刺客1號）與蘇綰（刺客6號）示範，你只要看。', { hl: [S.seat(3), S.seat(4)], sub: '獨立演練' });
+    await T.until(ev('kill'), 'after');
+    T.refresh();
+    T.fact(!T.g.players[4].alive, '第六章 蘇綰（刺客6號）應該出局');
+    await T.say('若刺客1號先將刺客6號擊殺，後者便失去了行動機會。',
+      { html: '<div class="tdiag"><span>1　刺客1號<br><small>先行動</small></span><span class="tdx">─ 擊殺 →</span><span class="tdead">6　刺客6號</span><span><small>出局，無法行動</small></span></div>', hl: [S.seat(4)] });
+    await T.until(ev('call', function (e) { return e.num === 6; }), 'after');
+    await T.say('主持人叫到 6 號，但蘇綰已經出局，無法翻開。<br>這也是為何輪抽時，較早行動的身分牌往往具有先手優勢。', { hl: [S.seat(4), '#host'] });
+    T.stopGame();
+  }
+
+  /* ---------- 第七章：明辨忠奸——錦衣衛 ---------- */
+  async function ch7() {
+    T.game({ hands: [['guard2', 'spy4', 'eye6'], ['mask3', 'assassin2', 'spy1'], ['eye3', 'guard5', 'mask1'], ['spy2', 'eye4', 'assassin5'], ['mask6', 'spy6', 'eye1']], facs: MAIN_FACS });
+    await T.ffTo(phase(4));
+    T.refresh();
+    await T.say('', { html: intro('guard2', '錦衣衛', '情報兼擊殺型身分・1～6號', '查看目標的勢力牌，再決定是否擊殺對方。'), wide: true });
+    await T.say('刺客出手前並不知道對方真正的勢力，而錦衣衛則不同。<br>錦衣衛有權先確認目標的勢力，再決定對方是否應該出局。', { hl: [S.hand('guard2')] });
+    await T.untilAsk(flipOf('guard2'));
+    await T.answer({ use: true }, '你是忠臣1號，持有錦衣衛2號。按下「翻開」。', { hl: [S.hand('guard2'), btn('翻開')] });
+    await T.untilAsk(tgt('guard'));
+    await T.answer({ seats: [2] }, '<b>請選擇柳青，再按下確定。</b>', { hl: [S.seat(2), S.btns], wrong: '請點柳青，再按「確定」。' });
+    await T.untilAsk(choice('guardKill'));
+    T.refresh();
+    await T.answer({ choice: 'spare' }, '柳青為忠臣2號。<br>柳青是忠臣，與你屬於同一方。若你擊殺他，反而可能削弱己方的實力。<br><b>請選擇「放過他」。</b>', { hl: [btn('放過他')], wrong: '請按「放過他」。' });
+    await T.until(ev('spare'), 'after');
+    T.fact(T.g.players[2].alive && facIs(2, 'L2'), '第七章 柳青應該是忠臣2號且存活');
+    await T.say('多謝大人明察。', { who: '柳青', seat: 2, hl: [S.seat(2)] });
+    await T.say('很好，錦衣衛不一定要擊殺任何人。即使放過目標，你仍然成功掌握了他的勢力情報。', { hl: [S.notes] });
+    // 第二幕：擊殺敵人（獨立演練：韓霜是奸臣1號）
+    T.game({ hands: [['guard4', 'spy3', 'eye5'], ['mask2', 'spy5', 'eye1'], ['eye2', 'assassin3', 'mask4'], ['spy1', 'mask5', 'assassin6'], ['eye6', 'spy6', 'guard1']], facs: ['L1', 'T2', 'L2', 'T1', 'I'] });
+    await T.ffAsk(flipOf('guard4'));
+    T.refresh();
+    await T.answer({ use: true }, '獨立演練：這次你拿到錦衣衛4號。按下「翻開」。', { hl: [S.hand('guard4'), btn('翻開')], sub: '獨立演練' });
+    await T.untilAsk(tgt('guard'));
+    await T.answer({ seats: [3] }, '<b>請選擇韓霜，再按下確定。</b>', { hl: [S.seat(3), S.btns], wrong: '請點韓霜，再按「確定」。' });
+    await T.untilAsk(choice('guardKill'));
+    T.refresh();
+    await T.say('韓霜為奸臣1號。<br>此人乃是奸臣，而且是敵方地位最高的成員。', { hl: [S.seat(3)] });
+    await T.answer({ choice: 'kill' }, '現在，你可以決定是否擊殺他。<b>請選擇「擊殺」。</b>', { hl: [btn('擊殺')], wrong: '請按「擊殺」。' });
+    await T.until(ev('kill'), 'after');
+    T.fact(!T.g.players[3].alive && facIs(3, 'T1'), '第七章 韓霜（奸臣1號）應該出局');
+    await T.say('韓霜出局。', { hl: [S.seat(3)] });
+    // 第三幕：查驗自己的勢力
+    await T.say('錦衣衛還有一個十分特殊的用途。<br>與密探、懸眼不同，錦衣衛可以選擇自己，也可以查看已出局玩家的勢力牌。', { hl: ['#me-fac'] });
+    await T.say('選擇自己或已出局的玩家時，只會查看勢力，不會發動擊殺。<br>至於為什麼有時候連自己的勢力都需要重新確認？等你學會千面的能力，便會明白。');
+    T.tick('guard');
+    T.stopGame();
+  }
+
+  /* ---------- 第八章：天光初現 ---------- */
+  var EX = [
+    { L: [1, 2], T: [2], v: '忠臣獲勝', why: '忠臣1號比奸臣2號地位更高。' },
+    { L: [2], T: [1, 2], v: '奸臣獲勝', why: '奸臣1號比忠臣2號地位更高。' },
+    { L: [1], T: [1, 2], v: '奸臣獲勝', why: '雙方都有1號，地位一樣；再比下一位：忠臣已經沒有人可比，奸臣還有2號，所以奸臣獲勝。' },
+    { L: [2], T: [], v: '忠臣獲勝', why: '奸臣已經沒有人存活，忠臣直接獲勝。' },
+    { L: [1, 2], T: [1, 2], v: '雙方打平', why: '每一位都一樣，打平：所有存活的玩家各抽一張權力牌。' }
+  ];
+  function exHTML(k) {
+    var e = EX[k];
+    function side(list, c) { return list.length ? T.row(list.map(function (r) { return U.facHTML(F(c + r), 'tsm'); })) : '<p class="dim">沒有人存活</p>'; }
+    return '<div class="tex"><div class="ttabs">' + EX.map(function (x, i) { return '<button class="btn' + (i === k ? ' main' : '') + '" data-ex="' + i + '">例' + '一二三四五'[i] + '</button>'; }).join('') + '</div>' +
+      '<div class="tsides"><div class="tside"><span>忠臣存活成員</span>' + side(e.L, 'L') + '</div><div class="tside"><span>奸臣存活成員</span>' + side(e.T, 'T') + '</div></div>' +
+      '<div class="tverdict"><b>' + e.v + '</b><br>' + e.why + '</div></div>';
+  }
+  function bindEx(box) {
+    Array.prototype.forEach.call(box.querySelectorAll('[data-ex]'), function (b) {
+      b.onclick = function () { var w = box.querySelector('.tex'); w.outerHTML = exHTML(+b.getAttribute('data-ex')); bindEx(box); };
+    });
+  }
+  async function ch8() {
+    // 固定結果：你（忠1）存活、柳青（忠2）出局、沈硯（奸1）出局、韓霜（奸2）存活、蘇綰（閑）存活
+    T.game({ hands: [['spy2', 'assassin5', 'guard6'], ['mask4', 'assassin3', 'guard4'], ['guard3', 'spy5', 'eye1'], ['assassin2', 'mask1', 'spy6'], ['monk', 'eye4', 'assassin6']], facs: MAIN_FACS,
+      human: { flip: { spy2: true, assassin5: true }, target: { spy2: [1], assassin5: [1] } },
+      bots: { 3: { flip: { assassin2: true }, target: { assassin2: [2] } } }, bagTop: [3, 2, 2] });
+    await T.ffTo(ev('reveal'));
+    T.refresh();
+    await T.say('長夜已盡，諸位，請揭示你們的真正勢力。');
+    await T.until(ev('reveal'), 'after');
+    T.refresh();
+    await T.say('若沒有特殊身分牌改變本輪結果，便比較忠臣與奸臣仍然存活的成員。<br>先比較雙方存活的最小號碼；若相同，便比較下一位成員，直到分出勝負。',
+      { html: exHTML(0), onShow: bindEx, wide: true, sub: '勢力勝負判定演練（可以點例一～例五）' });
+    await T.say('切記，不是單純比較人數，也不是將勢力牌的數字全部加起來。');
+    T.tick('reveal');
+    // 第二幕：分配權力牌
+    await T.say('本輪由忠臣取得勝利，因此所有忠臣都能抽取一張權力牌。<br>即使柳青已經出局，只要他仍然屬於獲勝的勢力，就能取得獎勵。<br>蘇綰雖然是閑臣，但因為成功活到天亮，所以也能抽取一張權力牌。',
+      { html: T.table(['玩家', '勢力', '狀態', '是否抽權力牌'], [['你', '忠臣1號', '存活', '是'], ['柳青', '忠臣2號', '出局', '是'], ['沈硯', '奸臣1號', '出局', '否'], ['韓霜', '奸臣2號', '存活', '否'], ['蘇綰', '閑臣', '存活', '是']]), wide: true });
+    await T.say('若雙方打平，則所有存活的玩家各抽一張，出局者不能獲得平局獎勵。');
+    var sc = await T.until(ev('score'), 'after');
+    T.refresh();
+    T.fact(sc.seats.join() === '0,2,4' && total(0) === 3 && T.g.players.map(function (p) { return p.alive; }).join() === 'true,false,false,true,true', '第八章 應該是你、柳青、蘇綰抽牌，你抽到 3 分');
+    await T.say('你獲得了3點權力。目前距離最終勝利，還差7點。', { hl: ['#me-info'] });
+    await T.say('權力牌的分數是私人情報，其他玩家只能看見你持有幾張，並不知道確切的總分。<br>權力牌堆抽完後，將補充一整組30張的新權力牌。', { hl: ['#bag'] });
+    // 第三幕：進入下一輪
+    await T.say('當這一輪結束後，所有出局的玩家將在下一輪恢復存活，重新獲得勢力牌，並再次進行身分牌輪抽。<br>只有已累積的權力牌會保留。');
+    await T.say('所以，即使你先前一直是忠臣，下一輪也有可能成為奸臣或閑臣。<br>這不是一場永遠忠於某個陣營的戰爭，而是一場不斷變化的個人權力競逐。');
+    T.tick('power');
+    T.stopGame();
+  }
+
+  /* ---------- 第九章：千面權謀 ---------- */
+  async function ch9() {
+    T.blankTable();
+    await T.say('你已經掌握了情報、擊殺與基本勝負判定。<br>然而，真正的宮廷權謀，不只是分辨忠奸，更能改變忠奸。<br>接下來，你將認識六種完全不同的千面能力。',
+      { html: T.row([1, 2, 3, 4, 5, 6].map(function (k) { return T.cap(T.card('mask' + k, 'tsm'), k + '・' + GQ.card('mask' + k).short); })), wide: true });
+    await T.say('其他普通身分牌的1至6號主要決定行動順序，但千面的六個號碼，各自代表一種不同的能力。');
+
+    // 第一幕：千面1號・六扇門
+    T.game({ hands: [['mask1', 'spy4', 'eye6'], ['spy2', 'eye1', 'guard5'], ['eye3', 'assassin2', 'spy5'], ['guard2', 'mask4', 'assassin5'], ['spy1', 'eye2', 'mask6']], facs: MAIN_FACS });
+    await T.ffTo(phase(2));
+    T.refresh();
+    await T.say('', { html: intro('mask1', '千面1號・六扇門', '能力', '查看兩位其他玩家的勢力牌，可以秘密交換兩張勢力牌。'), wide: true, sub: '第一幕' });
+    await T.say('六扇門可以查看兩位其他玩家的勢力牌，甚至悄悄交換他們的勢力。<br>這一局：沈硯為奸臣1號，柳青為忠臣2號。', { hl: [S.hand('mask1')] });
+    await T.untilAsk(flipOf('mask1'));
+    await T.answer({ use: true }, '主持人叫到你的六扇門。按下「翻開」。', { hl: [S.hand('mask1'), btn('翻開')] });
+    await T.untilAsk(tgt('mask1'));
+    await T.answer({ seats: [1, 2] }, '<b>請依序選擇沈硯與柳青，再按下確定。</b>', { hl: [S.seat(1), S.seat(2), S.btns], wrong: '請點沈硯和柳青兩位，再按「確定」。' });
+    await T.untilAsk(choice('mask1'));
+    await T.answer({ choice: 'swap' }, '兩張勢力牌移到桌心，只有你看得到牌面。<br>你可以選擇交換這兩張，也可以維持原狀。<b>請選擇「交換這兩張」。</b>', { hl: [btn('交換這兩張')], wrong: '請按「交換這兩張」。', pos: 'bottom' });
+    await T.until(ev('swapDone'), 'after');
+    T.refresh();
+    T.fact(facIs(1, 'L2') && facIs(2, 'T1'), '第九章 六扇門交換後沈硯應該是忠臣2號、柳青奸臣1號');
+    await T.say('原本的奸臣成為了忠臣，原本的忠臣則變成了奸臣。<br>但是，除了你之外，沒有人知道這兩張勢力牌是否真的交換過。',
+      { html: T.table(['', '沈硯', '柳青'], [['交換前', '奸臣1號', '忠臣2號'], ['交換後（僅六扇門知道）', '忠臣2號', '奸臣1號']]), wide: true });
+    await T.say('即使你選擇不交換，被選中的兩人同樣會陷入勢力不明的狀態。<br>六扇門只會交換勢力牌，不會交換手牌、權力牌或存活狀態。', { hl: [S.seat(1), S.seat(2)] });
+    // 第二段演練：你成為六扇門的目標（韓霜拿六扇門，選你和蘇綰）
+    T.game({ hands: [['guard3', 'spy5', 'eye2'], ['spy1', 'eye4', 'assassin6'], ['eye1', 'assassin3', 'guard6'], ['mask1', 'spy2', 'eye5'], ['mask3', 'assassin1', 'spy6']], facs: ['L1', 'T1', 'L2', 'I', 'T2'],
+      bots: { 3: { flip: { mask1: true }, target: { mask1: [0, 4] }, choice: { mask1: 'swap' } } } });
+    await T.ffTo(phase(2));
+    T.refresh();
+    await T.say('第二段演練：玩家成為六扇門的目標。<br>這一次，另一位玩家會使用六扇門。看看會發生什麼事。', { sub: '第二段演練' });
+    await T.until(ev('swapDone'), 'after');
+    T.refresh();
+    await T.say('另一位玩家使用六扇門，選擇了你及蘇綰。<br>你的勢力可能已經發生變化，也可能沒有。', { hl: ['#me-fac'] });
+    await T.say('你不能直接翻開自己的勢力牌確認。<br>私人情報筆記裡，曾經查到的其他玩家勢力，也會在遭到六扇門選中後標記為可能被換過。', { hl: ['#me-fac', S.notes] });
+    // 第三段演練：重新確認自身勢力（你手上有錦衣衛 3 號）
+    await T.ffTo(phase(4));
+    T.refresh();
+    await T.say('第三段演練：重新確認自身勢力。你手上有錦衣衛3號。', { hl: [S.hand('guard3')], sub: '第三段演練' });
+    await T.untilAsk(flipOf('guard3'));
+    await T.answer({ use: true }, '按下「翻開」。', { hl: [S.hand('guard3'), btn('翻開')] });
+    await T.untilAsk(tgt('guard'));
+    await T.answer({ seats: [0] }, '現在，請使用錦衣衛，並選擇自己的勢力牌。<b>點你自己的勢力牌，再按確定。</b>', { hl: ['#me-fac', S.btns], wrong: '請點左下角你自己的勢力牌，再按「確定」。' });
+    await T.until(ev('look'), 'after');
+    T.refresh();
+    T.fact(facIs(0, 'T2'), '第九章 被交換後你應該是奸臣2號');
+    await T.say('原來如此，你已經成為奸臣了。', { hl: ['#me-fac'] });
+    await T.say('從此刻開始，你應該重新評估自己的目標。先前的敵人可能已經成為你的盟友。');
+    T.tick('mask1');
+
+    // 第二幕：千面2號・刑部（固定棄牌：密探3號、刺客2號）
+    var MASK2 = { hands: [['mask2', 'eye4', 'spy6'], ['spy1', 'eye5', 'spy3'], ['eye1', 'guard2', 'assassin2'], ['guard5', 'mask5', 'eye6'], ['spy4', 'eye2', 'assassin6']], facs: MAIN_FACS, discardTop: ['spy3', 'assassin2'] };
+    T.game(MASK2);
+    await T.ffTo(phase(2));
+    T.refresh();
+    await T.say('', { html: intro('mask2', '千面2號・刑部', '能力', '查看棄牌堆最上面的兩張身分牌，選擇其中一張拿走。'), wide: true, sub: '第二幕' });
+    await T.say('先前輪抽時，所有玩家捨棄的身分牌都在這裡。<br>刑部可以從棄牌堆中取回一張身分牌，為自己增加一次行動或其他特殊能力。', { hl: ['#pile'] });
+    await T.untilAsk(flipOf('mask2'));
+    await T.answer({ use: true }, '按下「翻開」。', { hl: [S.hand('mask2'), btn('翻開')] });
+    await T.untilAsk(ask('pickcard'));
+    await T.answer({ card: 'assassin2' }, '桌心展示兩張可選擇的牌：密探3號、刺客2號。<br>情況一：拿取尚未叫到的身分牌。<b>請選擇刺客2號，按下「拿這張」。</b>', { hl: [pkc('assassin2'), btn('拿這張')], wrong: '請選刺客2號。', pos: 'top' });
+    await T.untilAsk(choice('mask2now'));
+    await T.answer({ choice: 'keep' }, '現在仍然是千面階段，刺客階段還沒有開始。<br>你可以立即使用這張刺客，也可以先留在手上，等主持人正式叫到刺客2號時再使用。<b>請選擇「先留著」。</b>', { hl: [btn('先留著')], wrong: '請按「先留著」。' });
+    await T.until(ev('call'));
+    T.refresh();
+    T.fact(T.g.players[0].hand.indexOf('assassin2') >= 0 && T.g.players[0].acquired.assassin2, '第九章 刑部應該拿到刺客2號');
+    await T.say('刺客2號移入手牌，標記為「刑部拿到」。', { hl: [S.hand('assassin2')] });
+    // 情況二：拿取已經叫過的身分牌（獨立演練）
+    T.game(Object.assign({}, MASK2, { human: { flip: { mask2: true } } }));
+    await T.ffAsk(ask('pickcard'));
+    T.refresh();
+    await T.answer({ card: 'spy3' }, '情況二（獨立演練）：拿取已經叫過的身分牌。<b>請選擇密探3號，按下「拿這張」。</b>', { hl: [pkc('spy3'), btn('拿這張')], wrong: '請選密探3號。', pos: 'top', sub: '獨立演練' });
+    await T.untilAsk(choice('mask2now'));
+    await T.answer({ choice: 'use' }, '密探階段已經結束。這張密探3號不會再次獲得正常叫號機會。<br>因此，如果你想發動它的能力，就必須選擇現在使用。<b>請選擇「現在使用」。</b>', { hl: [btn('現在使用')], wrong: '請按「現在使用」。' });
+    await T.untilAsk(tgt('spy'));
+    await T.answer({ seats: [1] }, '立即執行密探的查看效果。<b>請選擇沈硯，再按下確定。</b>', { hl: [S.seat(1), S.btns], wrong: '請點沈硯，再按「確定」。' });
+    await T.until(ev('look'), 'after');
+    // 情況三：拿取特殊牌
+    await T.say('若刑部取得的是反制牌或皇后，則應保留在手上，等待各自符合的使用時機，而不是立即發動。<br>刑部取得的牌不需要重新輪抽，因此你的手牌可以發生變化，不必始終維持兩張。', { sub: '情況三' });
+    T.tick('mask2');
+
+    // 第三幕：千面3號・內行廠
+    T.game({ hands: [['mask3', 'spy5', 'eye1'], ['spy2', 'eye3', 'guard4'], ['eye6', 'assassin4', 'spy1'], ['guard1', 'mask6', 'assassin3'], ['eye2', 'spy6', 'mask4']], facs: MAIN_FACS });
+    await T.ffTo(phase(2));
+    T.refresh();
+    await T.say('', { html: intro('mask3', '千面3號・內行廠', '能力', '查看一位其他玩家的勢力牌，並決定是否公開。'), wide: true, sub: '第三幕' });
+    await T.untilAsk(flipOf('mask3'));
+    await T.answer({ use: true }, '按下「翻開」。', { hl: [S.hand('mask3'), btn('翻開')] });
+    await T.untilAsk(tgt('mask3'));
+    await T.answer({ seats: [1] }, '<b>請選擇沈硯，再按下確定。</b>', { hl: [S.seat(1), S.btns], wrong: '請點沈硯，再按「確定」。' });
+    await T.untilAsk(choice('mask3'));
+    T.refresh();
+    await T.answer({ choice: 'reveal' }, '沈硯為奸臣1號。<br>內行廠與密探相似，但你可以進一步將這份情報公開給所有人。<b>請選擇「公開給所有人」。</b>', { hl: [btn('公開給所有人')], wrong: '請按「公開給所有人」。' });
+    await T.until(ev('factionShown'), 'after');
+    T.refresh();
+    T.fact(!!T.g.pubFaction[1], '第九章 沈硯的勢力應該公開');
+    await T.say('可惡……竟被識破了！', { who: '沈硯', seat: 1, hl: [S.seat(1)] });
+    await T.say('沈硯的勢力牌正式公開，所有玩家都知道沈硯為奸臣1號。<br>現在，其他玩家也能利用這條情報進行判斷。', { hl: [S.seat(1), '#roster'] });
+    await T.say('公開敵人的勢力，可能讓己方更容易集中攻擊；公開盟友的勢力，卻也可能讓他成為敵方目標。<br>你同樣可以選擇不公開，將情報保留給自己。');
+    T.tick('mask3');
+
+    // 第四幕：千面4號・東廠（你 2、2；柳青 4、3）
+    T.game({ hands: [['mask4', 'spy3', 'eye6'], ['spy1', 'eye2', 'guard5'], ['eye4', 'assassin1', 'spy6'], ['guard3', 'mask2', 'assassin4'], ['eye5', 'spy2', 'mask5']], facs: MAIN_FACS, power: [[2, 2], null, [4, 3], null, null] });
+    await T.ffTo(phase(2));
+    T.refresh();
+    await T.say('', { html: intro('mask4', '千面4號・東廠', '能力', '查看一位其他玩家的勢力牌或權力牌，並可交換一張權力牌。'), wide: true, sub: '第四幕' });
+    await T.say('模擬已經進行數輪的牌局：你持有2分、2分權力牌，共4分；柳青持有4分、3分權力牌，共7分。<br>東廠不但可以調查勢力，還能直接影響其他玩家累積的權力。', { hl: ['#me-info', S.seat(2)] });
+    await T.untilAsk(flipOf('mask4'));
+    await T.answer({ use: true }, '按下「翻開」。', { hl: [S.hand('mask4'), btn('翻開')] });
+    await T.untilAsk(tgt('mask4'));
+    await T.answer({ seats: [2] }, '<b>請選擇柳青，再按下確定。</b>', { hl: [S.seat(2), S.btns], wrong: '請點柳青，再按「確定」。' });
+    await T.untilAsk(choice('mask4what'));
+    await T.answer({ choice: 'power' }, '兩種情報只能選擇一種查看。這一次，<b>請選擇看權力牌。</b>', { hl: [btn('看權力牌')], wrong: '請按「看權力牌」。' });
+    await T.until(ev('look'), 'after');
+    await T.untilAsk(choice('mask4swap'));
+    await T.answer({ choice: 'swap' }, '你發現對方持有4分及3分。現在，你可以選擇與對方交換一張權力牌。<b>請選擇「交換1張權力牌」。</b>', { hl: [btn('交換 1 張權力牌')], wrong: '請按「交換 1 張權力牌」。' });
+    await T.untilAsk(ask('index', function (r) { return r.why === 'mask4give'; }));
+    await T.answer({ index: 'any' }, '先交出自己的一張2分牌。', { hl: ['#picker .pkcards'], pos: 'top' });
+    await T.untilAsk(ask('index', function (r) { return r.why === 'mask4take'; }));
+    await T.answer(function (a, req) { return req.values[a.index] === 4 ? true : '請拿柳青的 4 分牌。'; }, '再選擇對方的4分牌。', { hl: ['#picker .pkcards'], pos: 'top', auto: function (req) { return { index: req.values.indexOf(4) }; } });
+    await T.until(ev('powerSwap'), 'after');
+    T.refresh();
+    T.fact(total(0) === 6 && total(2) === 5, '第九章 東廠交換後你應該 6 分、柳青 5 分');
+    await T.say('你成功提高自己的權力，同時降低了對方的權力。',
+      { html: T.table(['', '你', '柳青'], [['原本', '2＋2＝4 分', '4＋3＝7 分'], ['以 2 分交換 4 分之後', '<b>6 分（增加2分）</b>', '5 分（減少2分）']]), wide: true, hl: ['#me-info'] });
+    await T.say('若一開始選擇查看勢力牌，你仍然可以進行權力交換，但拿到的對方權力牌將是隨機的。<br>若雙方任何一人沒有權力牌，就無法進行交換。<br>東廠也可以選擇不交換，單純獲取情報。');
+    T.tick('mask4');
+
+    // 第五幕：千面5號・太師
+    T.game({ hands: [['mask5', 'spy2', 'eye3'], ['spy4', 'eye1', 'guard6'], ['eye5', 'assassin2', 'spy3'], ['guard1', 'mask1', 'assassin5'], ['eye6', 'spy5', 'mask6']], facs: MAIN_FACS, power: [[4, 4], [2, 2, 2], [3, 4], [3], null] });
+    await T.ffTo(phase(2));
+    T.refresh();
+    await T.say('', { html: intro('mask5', '千面5號・太師', '能力', '公開自己的勢力牌，並可從權力牌張數比自己多的玩家身上，隨機拿走一張權力牌。'), wide: true, sub: '第五幕' });
+    await T.say('固定場景：',
+      { html: T.table(['玩家', '權力牌', '張數', '是否符合條件'], [['你', '4、4', '2', '—'], ['沈硯', '2、2、2', '3', '可以'], ['柳青', '3、4', '2', '不可以'], ['韓霜', '3', '1', '不可以']]), wide: true });
+    await T.untilAsk(flipOf('mask5'));
+    await T.answer({ use: true }, '按下「翻開」。', { hl: [S.hand('mask5'), btn('翻開')] });
+    await T.until(ev('factionShown'), 'after');
+    T.refresh();
+    await T.say('使用太師，首先必須公開自己的勢力。這是無法避免的。<br>接著，你可以從權力牌張數比你多的玩家身上，隨機拿走一張權力牌。', { hl: ['#me-fac'] });
+    await T.say('請注意，這裡比較的是權力牌的張數，而不是總分。<br>沈硯雖然只有6分，但他有三張權力牌，而你只有兩張，因此他是合法的目標。', { hl: [S.seat(1)] });
+    await T.untilAsk(tgt('mask5'));
+    await T.answer({ seats: [1] }, '<b>請選擇沈硯，再按下確定。</b>', { hl: [S.seat(1), S.btns], wrong: '請點沈硯，再按「確定」。' });
+    await T.until(ev('steal'), 'after');
+    T.refresh();
+    T.fact(total(0) === 10, '第九章 太師之後你應該 10 分');
+    await T.say('你隨機取得一張2分權力牌，總分達到10分。<br>你已經達到10分了，但遊戲還不會立即結束。', { hl: ['#me-info'] });
+    await T.say('必須等到本輪所有行動及權力分配結算完畢，才能確認整場遊戲的勝利者。<br>若沒有人持有比你更多的權力牌，太師仍會公開自己的勢力，只是無法取得權力牌。');
+    T.tick('mask5');
+
+    // 第六幕：千面6號・死士
+    T.game({ hands: [['mask6', 'spy1', 'eye4'], ['spy3', 'eye2', 'guard1'], ['eye5', 'assassin3', 'spy6'], ['guard4', 'mask2', 'assassin6'], ['eye1', 'spy5', 'mask3']], facs: MAIN_FACS });
+    await T.ffTo(phase(2));
+    T.refresh();
+    await T.say('', { html: intro('mask6', '千面6號・死士', '能力', '公開自己的勢力牌，擊殺一位其他存活玩家，且無法被一般反制牌阻止。'), wide: true, sub: '第六幕' });
+    await T.say('死士是千面之中最直接的擊殺能力。<br>使用死士時，你必須公開自己的勢力牌，隨後選擇一位其他存活的玩家進行擊殺。', { hl: [S.hand('mask6')] });
+    await T.untilAsk(flipOf('mask6'));
+    await T.answer({ use: true }, '按下「翻開」。', { hl: [S.hand('mask6'), btn('翻開')] });
+    await T.untilAsk(tgt('mask6'));
+    await T.answer({ seats: [1] }, '假設你先前已經查到沈硯是奸臣1號。<b>請選擇沈硯，再按下確定。</b>', { hl: [S.seat(1), S.btns], wrong: '請點沈硯，再按「確定」。' });
+    await T.until(ev('kill'), 'after');
+    T.refresh();
+    T.fact(!T.g.players[1].alive, '第九章 死士應該讓沈硯出局');
+    await T.say('敵方玩家出局。<br>死士與刺客最大的差異，在於它可以無視大內高手與護國法師的反制能力。', { hl: [S.seat(1)] });
+    await T.say('而且，千面階段早於刺客與錦衣衛。因此，正常叫號時，死士可以在他們行動之前發動擊殺。<br>接下來，我們便來認識這兩張反制牌。',
+      { html: T.table(['號碼', '名稱', '核心能力', '是否公開勢力'], [['1', '六扇門', '秘密交換勢力', '否'], ['2', '刑部', '從棄牌堆取牌', '否'], ['3', '內行廠', '查看並公開情報', '可選擇公開目標'], ['4', '東廠', '查看情報、交換權力', '否'], ['5', '太師', '隨機奪取權力牌', '公開自己'], ['6', '死士', '無法反制的擊殺', '公開自己']]), wide: true, sub: '千面六種能力總覽' });
+    T.tick('mask6');
+    T.stopGame();
+  }
+
+  /* ---------- 第十章：生死一瞬——反制牌 ---------- */
+  async function ch10() {
+    T.blankTable();
+    await T.say('並非所有身分牌都需要等待主持人叫號。<br>具有反制標記的身分牌，只有在你遭到特定攻擊時，才能選擇翻開。<br>如果整個夜晚都沒有人對你發動符合條件的擊殺，這些牌便沒有使用機會。',
+      { html: T.row([T.cap(T.card('master'), '大內高手'), T.cap(T.card('monk'), '護國法師')]), wide: true });
+    // 第一幕：大內高手（韓霜翻開刺客，選你為目標）
+    T.game({ hands: [['master', 'spy4', 'eye1'], ['spy2', 'eye5', 'guard3'], ['eye2', 'mask1', 'spy6'], ['assassin2', 'mask4', 'guard6'], ['eye4', 'spy5', 'mask5']], facs: MAIN_FACS,
+      bots: { 3: { flip: { assassin2: true }, target: { assassin2: [0] } } } });
+    await T.ffTo(phase(3));
+    T.refresh();
+    await T.say('', { html: intro('master', '大內高手', '反制', '遭到刺客或錦衣衛擊殺時，可以反殺出手者，自己繼續存活。'), wide: true, sub: '第一幕' });
+    await T.until(ev('attack'));
+    await T.say('受死吧！', { who: '韓霜', seat: 3, hl: [S.seat(3)] });
+    await T.untilAsk(choice('counter'));
+    await T.answer({ choice: 'master' }, '你即將遭到刺客擊殺。不過，你手上持有大內高手。<br>現在，你可以選擇翻開它，改變這次擊殺的結果。<b>請選擇「亮出【大內高手】反殺」。</b>', { hl: [S.hand('master'), btn('大內高手')], wrong: '請按「亮出【大內高手】反殺」。' });
+    await T.until(ev('kill'), 'after');
+    T.refresh();
+    T.fact(T.g.players[0].alive && !T.g.players[3].alive, '第十章 大內高手應該反殺韓霜');
+    await T.say('成功！原本應該被擊殺的你反而存活，而發動攻擊的人出局了。',
+      { html: T.table(['刺客', '', '大內高手'], [['', '→ 原本攻擊 →', ''], ['出局', '← 反殺 ←', '存活']]), wide: true, hl: [S.seat(3)] });
+    await T.say('這次反殺不會再引發另一輪反制。<br>大內高手無法反制死士，也不能在沒有遭受攻擊時主動使用。');
+    T.tick('master');
+    // 第二幕：護國法師（沈硯用錦衣衛擊殺你）
+    T.game({ hands: [['monk', 'spy3', 'eye6'], ['guard2', 'eye1', 'spy5'], ['eye3', 'mask2', 'assassin4'], ['spy1', 'assassin6', 'mask3'], ['eye5', 'spy2', 'guard4']], facs: MAIN_FACS, bagTop: [3],
+      bots: { 1: { flip: { guard2: true }, target: { guard2: [0] }, choice: { guardKill: 'kill' } } } });
+    await T.ffTo(phase(4));
+    T.refresh();
+    await T.say('', { html: intro('monk', '護國法師', '反制', '遭到刺客或錦衣衛擊殺時，仍然出局，但可以額外抽取一張權力牌。'), wide: true, sub: '第二幕' });
+    await T.untilAsk(choice('counter'));
+    await T.answer({ choice: 'monk' }, '這一次，你手上的護國法師並不能讓你免於出局。<br>但是，它能讓你在出局時獲得一張權力牌。<b>請選擇「亮出【護國法師】抽 1 張權力牌」。</b>', { hl: [S.hand('monk'), btn('護國法師')], wrong: '請按「亮出【護國法師】…」。' });
+    await T.until(ev('monkPower'), 'after');
+    T.refresh();
+    T.fact(!T.g.players[0].alive && total(0) === 3, '第十章 護國法師應該出局並拿到 3 分');
+    await T.say('你出局了，同時取得一張3分權力牌。<br>護國法師無法阻止擊殺，但可以將自己的出局轉化為權力收益。', { hl: ['#me-info'] });
+    await T.say('若你本輪所屬的勢力最後取得勝利，你還能依照正常的勝利規則，再獲得一張權力牌。<br>這也代表，同一輪之中，你有可能取得不只一張權力牌。');
+    T.tick('monk');
+    // 第三幕：無法反制的死士（你有大內高手與護國法師，沈硯用死士）
+    T.game({ hands: [['master', 'monk', 'spy2'], ['mask6', 'eye3', 'guard1'], ['eye5', 'spy4', 'assassin1'], ['spy6', 'guard3', 'mask2'], ['eye2', 'assassin5', 'spy1']], facs: MAIN_FACS,
+      bots: { 1: { flip: { mask6: true }, target: { mask6: [0] } } } });
+    await T.ffTo(phase(2));
+    T.refresh();
+    await T.say('固定事件：你持有大內高手與護國法師，敵方使用死士。', { hl: [S.hand('master'), S.hand('monk')], sub: '第三幕' });
+    await T.until(ev('kill'), 'after');
+    T.refresh();
+    T.fact(!T.g.players[0].alive && T.g.players[0].hand.indexOf('master') >= 0, '第十章 死士擊殺不能反制');
+    await T.say('你直接出局，沒有出現反制選項。<br>你雖然持有反制牌，但死士的擊殺不屬於可以反制的範圍。<br>因此，無法使用大內高手反殺，也無法使用護國法師取得額外的權力牌。', { hl: ['#me-fac'] });
+    await T.say('若同時持有兩張反制牌，遭受一次符合條件的攻擊時，只能選擇其中一種反制，也可以選擇不亮出。',
+      { html: T.table(['受到的攻擊', '大內高手', '護國法師'], [['刺客', '可以', '可以'], ['錦衣衛', '可以', '可以'], ['死士', '不可以', '不可以'], ['大內高手反殺', '不可以', '不可以']]), wide: true });
+    T.stopGame();
+  }
+
+  /* ---------- 第十一章：鳳命天下——皇后 ---------- */
+  var EMP_HANDS = [['empress', 'spy4', 'eye2'], ['spy1', 'eye5', 'guard3'], ['eye1', 'mask3', 'spy6'], ['assassin2', 'mask5', 'guard6'], ['eye4', 'spy5', 'mask1']];
+  async function ch11() {
+    T.blankTable();
+    await T.say('在宮闕之中，有一張足以推翻原本勝負判定的身分牌。<br>那便是皇后。',
+      { html: intro('empress', '皇后', '揭示', '若持有者活到天亮，則改變本輪的勢力勝利判定。'), wide: true });
+    await T.say('皇后不會在夜晚被主持人叫到，也不需要主動翻開。只要持有皇后的人成功活到天亮，便會在揭示階段發動效果。');
+    // 第一幕：忠臣持有皇后（你忠2、忠1 柳青出局、奸1 沈硯存活）
+    T.game({ hands: EMP_HANDS, facs: ['L2', 'T1', 'L1', 'T2', 'I'], bots: { 3: { flip: { assassin2: true }, target: { assassin2: [2] } } } });
+    await T.ffTo(ev('reveal'));
+    T.refresh();
+    await T.say('固定場景：你是忠臣2號，持有皇后。忠臣1號已經出局，奸臣1號仍然存活。', { hl: [S.hand('empress'), S.seat(2)], sub: '第一幕' });
+    await T.say('若依照正常規則，奸臣1號的地位高於忠臣2號，奸臣應該取得勝利。<br>但是，你持有皇后，而且成功活到天亮。');
+    await T.until(ev('reveal'), 'after');
+    T.refresh();
+    var rv1 = T.g.events.filter(function (e) { return e.type === 'reveal'; }).pop();
+    T.fact(rv1 && rv1.verdict.kind === 'empress' && rv1.verdict.side === 'loyal', '第十一章 皇后應該讓忠臣獲勝');
+    await T.say('忠臣取得本輪勝利。<br>皇后的效果優先於原本的勢力地位判定。');
+    await T.say('所有忠臣，包括已出局的忠臣，都能獲得一張權力牌。存活的閑臣也能正常獲得權力牌。<br>若持有皇后的是奸臣，效果同樣適用於奸臣勢力。');
+    // 第二幕：閑臣持有皇后
+    T.game({ hands: EMP_HANDS, facs: ['I', 'T1', 'L1', 'T2', 'L2'] });
+    await T.ffTo(ev('reveal'));
+    T.refresh();
+    await T.say('固定場景：你是閑臣，持有皇后並成功存活。<br>閑臣原本不屬於任何勢力，但若閑臣持有皇后並活到天亮，結果將截然不同。', { hl: ['#me-fac', S.hand('empress')], sub: '第二幕' });
+    await T.until(ev('reveal'), 'after');
+    T.refresh();
+    var rv2 = T.g.events.filter(function (e) { return e.type === 'reveal'; }).pop();
+    T.fact(rv2 && rv2.verdict.kind === 'idleEmpress', '第十一章 閑臣持皇后應該獨勝');
+    await T.say('此時，忠臣與奸臣都無法取得本輪勝利。<br>只有你一個人獲得權力牌。<br>這就是閑臣持有皇后時的獨勝條件。',
+      { html: T.row([T.cap(fac('I'), '閑臣'), '<span class="tdx">＋</span>', T.cap(T.card('empress'), '皇后')]) + '<div class="tverdict"><b>閑臣獨勝</b>　只有持有皇后的閑臣抽取權力牌。</div>', wide: true });
+    // 第三幕：皇后持有者出局
+    T.game({ hands: EMP_HANDS, facs: MAIN_FACS, bots: { 3: { flip: { assassin2: true }, target: { assassin2: [0] } } } });
+    await T.ffTo(phase(3));
+    T.refresh();
+    await T.say('固定場景：你持有皇后，但在刺客階段遭到擊殺。', { hl: [S.hand('empress')], sub: '第三幕' });
+    await T.until(ev('kill'), 'after');
+    T.refresh();
+    await T.say('皇后的效果有一個必要條件：持有者必須活到揭示階段。<br>如果持有皇后的人已經出局，皇后就不會發動，遊戲將按照一般規則判定勝負。', { hl: ['#me-fac'] });
+    var rv3 = await T.until(ev('reveal'), 'after');
+    T.fact(rv3.verdict.kind === 'rank' && rv3.empress < 0, '第十一章 皇后持有者出局後應該照一般規則');
+    // 第四幕：皇后與六扇門
+    await T.say('若持有皇后的玩家曾經被六扇門交換勢力，皇后將以天亮揭示時的真正勢力決定勝方，而不是原先的勢力。<br>你原本可能是忠臣，但經過交換後成為奸臣。只要活到天亮，皇后便會使奸臣獲勝。', { sub: '第四幕' });
+    await T.say('因此，即使持有皇后，也不能完全忽略自己的勢力是否已經改變。');
+    T.tick('empress');
+    T.stopGame();
+  }
+
+  /* ---------- 終章：權傾天下 ---------- */
+  async function finale() {
+    T.blankTable();
+    await T.say('現在，你已經掌握宮闕之中的所有身分能力。<br>接下來，我將不再替你選擇目標。請運用你所學到的知識，自行完成最後的權謀演習。');
+    await T.say('最後的實戰是兩輪固定牌局：第一輪著重情報與勢力判斷，第二輪著重千面、反制及皇后的綜合運用。<br>你可以自由決定，不必每一步都按照主持人的指示行動。');
+    var R1 = [['spy3', 'guard2', 'eye6'], ['assassin4', 'spy5', 'mask2'], ['eye1', 'guard5', 'spy1'], ['mask3', 'assassin1', 'eye4'], ['master', 'spy6', 'mask5']];
+    var R2 = [['mask1', 'master', 'spy4'], ['eye2', 'assassin3', 'guard1'], ['empress', 'spy2', 'mask6'], ['assassin5', 'eye3', 'guard4'], ['monk', 'mask4', 'eye5']];
+    var seed = 20261213, bots = {};
+    for (var i = 1; i < 5; i++) bots[i] = GQ.AI.make('normal', GQ.mix(seed, i, 77));
+    T.game({ hands: R1, facs: MAIN_FACS, maxRounds: 2, seed: seed, botAI: bots,
+      humanAI: T.autoMode ? GQ.AI.make('normal', 9) : null,
+      rig: { 2: { deal: T.dealFrom(R2), factions: ['T1', 'L1', 'L2', 'I', 'T2'].map(F) } } });
+    T.setBar('終章・自由實戰（兩輪）');
+    await T.until(ev('gameOver'), 'after');
+    T.setBar(T.chapter ? T.chapter.title : '');
+    // 第二幕：最終勝利判定（示範）
+    await T.say('已有玩家的權力總分達到10分，這場權力之爭即將落幕。',
+      { html: T.table(['玩家', '權力牌', '總分'], [['<b>你・勝利者</b>', '4＋3＋2＋2', '<b>11 分</b>'], ['沈硯', '4＋3＋3', '10 分'], ['柳青', '3＋3＋2', '8 分'], ['韓霜', '3＋2', '5 分'], ['蘇綰', '2＋2', '4 分']]) +
+        '<p>沈硯雖然也達到10分，但你的權力總分更高，因此由你獲得最終勝利。</p>', wide: true, sub: '最終結算示範' });
+    await T.say('即使多名玩家在同一輪達到10分，也不會依照抽牌先後決定勝負。<br>一輪結束後，總分最高者才是真正的勝利者。若最高分相同，則共同獲勝。');
+    T.stopGame();
+    T.blankTable(); T.cover(true);
+    // 最終旁白（最後一句用使用者後來定的結語）
+    await T.say('長夜已盡，朝堂重開。<br>忠奸之辨，終歸塵土。<br>昨日之敵，或為今日之友；<br>昨日之友，亦可成明日之敵。<br>忠也罷，奸也罷，唯有勝者，方能執掌天下。', { who: '旁白', pos: 'center', dim: false });
+    T.tick('final');
+    T.chapterDone('end');
+    var i2 = await T.say('<div class="ttitle small">教學完成</div>你已掌握宮闕夜變的全部核心機制。', { who: '', pos: 'center', cls: 'titlecard', dim: false, btns: ['開始正式遊戲', '重新選擇教學章節', '返回主選單'] });
+    if (T.autoMode) return;
+    T.leave();
+    if (i2 === 0) GQ.Main.newGame();
+    else if (i2 === 1) T.menu();
+    else GQ.Main.menu();
+  }
+
+  T.CHAPTERS = [
+    { id: 'pro', no: '序章', name: '宮闕之夜', title: '序章・宮闕之夜', desc: '遊戲背景、核心理念', run: prologue },
+    { id: 'c1', no: '第一章', name: '朝堂百官', title: '第一章・朝堂百官', desc: '勢力牌、敵我關係、勝利條件', done: '已認識勢力牌、地位與權力牌。', run: ch1 },
+    { id: 'c2', no: '第二章', name: '初入棋局', title: '第二章・初入棋局', desc: '桌面介面、權力牌、私人情報', done: '已認識牌桌與私人情報。', run: ch2 },
+    { id: 'c3', no: '第三章', name: '暗夜籌謀', title: '第三章・暗夜籌謀', desc: '輪抽機制、手牌與叫號', done: '已學會輪抽與夜晚的叫號順序。', run: ch3 },
+    { id: 'c4', no: '第四章', name: '暗中窺探', title: '第四章・暗中窺探', desc: '密探', done: '已學會密探、叫號、翻牌與放棄行動。', run: ch4 },
+    { id: 'c5', no: '第五章', name: '洞察人心', title: '第五章・洞察人心', desc: '懸眼', done: '已學會進階情報蒐集。', run: ch5 },
+    { id: 'c6', no: '第六章', name: '夜半殺機', title: '第六章・夜半殺機', desc: '刺客', done: '已學會擊殺、出局及行動優先順序。', run: ch6 },
+    { id: 'c7', no: '第七章', name: '明辨忠奸', title: '第七章・明辨忠奸', desc: '錦衣衛', done: '已學會錦衣衛的查驗、擊殺與放行機制。', run: ch7 },
+    { id: 'c8', no: '第八章', name: '天光初現', title: '第八章・天光初現', desc: '揭示、權力分配、整局勝負', done: '已學會揭示、權力分配與整局勝負。', run: ch8 },
+    { id: 'c9', no: '第九章', name: '千面權謀', title: '第九章・千面權謀', desc: '千面六種特殊能力', done: '已學會千面六種能力。', run: ch9 },
+    { id: 'c10', no: '第十章', name: '生死一瞬', title: '第十章・生死一瞬', desc: '大內高手、護國法師', done: '已學會兩張反制牌。', run: ch10 },
+    { id: 'c11', no: '第十一章', name: '鳳命天下', title: '第十一章・鳳命天下', desc: '皇后與特殊勝利', done: '已學會皇后的三種勢力結果。', run: ch11 },
+    { id: 'end', no: '終章', name: '權傾天下', title: '終章・權傾天下', desc: '綜合實戰考驗', run: finale }
+  ];
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -3621,12 +5782,12 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     m.style.backgroundImage = 'url("' + GQ.asset('ui/menu_cover.webp') + '")';   // 使用者給的封面圖（標題已在圖上）
     var opt = M.segBtn;
     var nb = ''; for (var n = GQ.MIN_PLAYERS; n <= GQ.MAX_PLAYERS; n++) nb += opt('n', n, n + ' 人');
-    m.innerHTML = '<div class="mbox">' + GQ.Court.crest() + '<div class="msub">暗夜五更・忠奸難辨</div>' +
+    m.innerHTML = '<div class="mbox">' + GQ.Court.crest() + '<div class="msub">宮闕夜變．忠奸難辨</div>' +
       '<div class="mrow"><span>人數</span><div class="segs">' + nb + '</div></div>' +
-      '<div class="mrow"><span>電腦</span><div class="segs">' + opt('level', 'easy', '簡單') + opt('level', 'normal', '普通') + '<button class="seg" disabled title="之後的版本">困難</button><button class="seg" disabled title="之後的版本">專家</button></div></div>' +
+      '<div class="mrow"><span>電腦</span><div class="segs">' + opt('level', 'easy', '簡單') + opt('level', 'normal', '普通') + opt('level', 'hard', '困難') + opt('level', 'expert', '專家') + '</div></div>' +
       '<div class="mbtns"><button class="btn main" id="m-new">開始新局</button>' +
       (s && !s.old ? '<button class="btn" id="m-cont">繼續上一局（' + s.cfg.n + ' 人）</button>' : '') +
-      '<button class="btn" id="m-set">遊戲設定</button><button class="btn" id="m-rules">規則說明</button></div>' +
+      '<button class="btn" id="m-tut">新手教學</button><button class="btn" id="m-guide">角色圖鑑</button><button class="btn" id="m-set">遊戲設定</button><button class="btn" id="m-rules">規則說明</button></div>' +
       (s && s.old ? '<div class="mnote">上一局是 v' + s.v + ' 的存檔，規則可能不同，不能接著玩。</div>' : '') +
       (M.saveError ? '<div class="mnote red">瀏覽器不允許存檔（' + M.saveError + '），中途離開後無法接著玩。</div>' : '') +
       '<div class="mver">單機版　v' + GQ.VERSION + '</div></div>';
@@ -3635,6 +5796,8 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     if ($('#m-cont')) $('#m-cont').onclick = M.resume;
     $('#m-set').onclick = M.settings;
     $('#m-rules').onclick = M.rules;
+    $('#m-guide').onclick = function () { GQ.Guide.open(); };
+    $('#m-tut').onclick = function () { GQ.Tut.menu(); };
   };
   M.segBtn = function (key, val, label) { return '<button class="seg' + (M.S[key] === val ? ' on' : '') + '" data-k="' + key + '" data-v="' + val + '">' + label + '</button>'; };
   function voiceRow() {
