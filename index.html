@@ -665,6 +665,25 @@ html.mobile-landscape #chat:not(.mbig) .ch-quick .qlab, html.mobile-landscape #c
 .llmdlg .mrow { margin: 5px 0; }
 .llmdlg .llmst { white-space: nowrap; }
 
+/* v0.4.7：錄影小播放器（宮闕聊天上方的空位） */
+#recbar { position: absolute; left: 1410px; top: -78px; width: 426px; box-sizing: border-box; padding: 7px 10px 6px; border-radius: 10px; z-index: 5;
+  background: linear-gradient(#1d1828f4, #0f0d18f7); border: 1.5px solid var(--gold2); box-shadow: 0 6px 18px rgba(0,0,0,.55); display: flex; flex-direction: column; gap: 5px; }
+#recbar .rrow { display: flex; align-items: center; gap: 6px; }
+#recbar button { height: 36px; min-width: 44px; padding: 0 9px; border-radius: 7px; border: 1px solid #8a6a3a; background: linear-gradient(#3a3324, #221d14); color: #f1e2bd; font-size: 19px; line-height: 1; cursor: pointer; font-family: inherit; }
+#recbar button:hover:not(:disabled) { border-color: var(--gold); }
+#recbar button:disabled { opacity: .4; cursor: default; }
+#recbar button.on { background: linear-gradient(#f3d690, #c9993f); color: #2a1a05; border-color: #f3d690; font-weight: 700; }
+#recbar [data-rb="play"] { min-width: 56px; font-size: 21px; }
+#recbar .rsp { display: flex; gap: 3px; margin: 0 6px; padding: 0 6px; border-left: 1px solid #5c4a30; border-right: 1px solid #5c4a30; }
+#recbar [data-rb="again"] { margin-left: auto; }
+#recbar .rprog { flex: 1; height: 6px; border-radius: 3px; background: #2a2533; overflow: hidden; }
+#recbar .rprog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #b8893f, #f0d28a); transition: width .3s; }
+#recbar .rlab { font-size: 15px; color: #cbbba0; white-space: nowrap; min-width: 150px; text-align: right; }
+html.mobile-landscape #recbar { top: -92px; padding: 6px 10px; gap: 4px; }
+html.mobile-landscape #recbar button { height: 50px; min-width: 56px; font-size: 26px; }
+html.mobile-landscape #recbar [data-rb="play"] { min-width: 70px; font-size: 28px; }
+html.mobile-landscape #recbar .rlab { font-size: 19px; }
+
 </style>
 <style>
 /* 宮闕夜變 · 宮城夜宴。保留 table.css 的舞台座標、牌區及動畫層。 */
@@ -1274,7 +1293,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
 (function (root) {
   'use strict';
   var GQ = root.GQ = root.GQ || {};
-  GQ.VERSION = '0.4.6';
+  GQ.VERSION = '0.4.9';
   /* 聊天表情（使用者 2026-12-13 指定 12 張；頓悟一度不納入，之後使用者另給新版大圖，納入）。圖檔放 assets/emotes/<id>.webp，沒有圖時用文字牌。
      表情只是含蓄表態：電腦只當很弱的證據。 */
   GQ.EMOTES = {
@@ -1301,7 +1320,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     liar:     ['giggle', 'knew'],            // 發現他人說謊
     surprise: ['shock', 'doubt']             // 發現意料之外的情報
   };
-  GQ.SAVE_COMPAT = ['0.2.4', '0.2.5', '0.2.6', '0.2.7', '0.2.8', '0.2.9', '0.3.0', '0.3.1', '0.3.2', '0.3.3', '0.3.4', '0.3.5', '0.3.6', '0.3.7', '0.3.8', '0.3.9', '0.3.10', '0.3.11', '0.3.12', '0.3.13', '0.4.0', '0.4.1', '0.4.2', '0.4.3', '0.4.4', '0.4.5'];
+  GQ.SAVE_COMPAT = ['0.2.4', '0.2.5', '0.2.6', '0.2.7', '0.2.8', '0.2.9', '0.3.0', '0.3.1', '0.3.2', '0.3.3', '0.3.4', '0.3.5', '0.3.6', '0.3.7', '0.3.8', '0.3.9', '0.3.10', '0.3.11', '0.3.12', '0.3.13', '0.4.0', '0.4.1', '0.4.2', '0.4.3', '0.4.4', '0.4.5', '0.4.6', '0.4.7', '0.4.8'];
   GQ.NAME = '宮闕夜變';
 
   /* ---------- 亂數（Mulberry32；洗牌用 Fisher-Yates） ---------- */
@@ -5595,6 +5614,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     U.explained = {}; U.logLines = []; U.req = null; U.sel = []; U.ackRound = 1e9; U._think = null; U._eyeHold = null; U.eyeSlots = {};
     $('#logbody').innerHTML = ''; $('#fx').innerHTML = ''; $('#lines').innerHTML = '';
     $('#picker').classList.add('hide'); $('#picker').classList.remove('result', 'hold', 'busy'); $('#picker').innerHTML = ''; U._holdPicker = false; U._eyePick = null;
+    $('#hint').textContent = ''; $('#btns').innerHTML = ''; $('#prompt').textContent = ''; U._res = null;   // 上一局停在選牌時留下的提示與按鈕
     $('#dialog').classList.add('hide'); $('#banner').classList.add('hide'); U.hideVerdict();
     U.render();
   };
@@ -5777,7 +5797,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       rows[f.side].push('<div class="' + cls + '" data-tip="roster" style="--rank-art:var(--art-' + GQ.factionImg(f) + ')"><b>' + (f.side === 'idle' ? '閑' : GQ.SIDE_SHORT[f.side] + ' ' + f.rank) + '</b><span>' + esc(who) + '</span></div>');
     });
     box.innerHTML = '<div class="rh">本局勢力牌</div>' + ['loyal', 'traitor', 'idle'].filter(function (k) { return rows[k].length; }).map(function (k) { return '<div class="rr">' + rows[k].join('') + '</div>'; }).join('') +
-      (U.chatOn && U.mode === 'play' && U.notes && Object.keys(U.notes).length ? '<button class="notereset">重置本輪筆記</button>' : '');
+      (U.notesOn && U.notesOn() && U.notes && Object.keys(U.notes).length ? '<button class="notereset" title="清掉你標的忠／奸／閑；輪抽候選不受影響">重置勢力筆記</button>' : '');
   };
   U.renderMe = function (v) {
     var me = v.me;
@@ -6938,7 +6958,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
 /* 宮闕夜變 — 聊天與筆記的畫面（v0.3.0）。
    聊天欄（下方面板右邊，取代原本的私人情報筆記）、說話氣泡、便捷發言、查看後停一下讓你說話、被點名時的便捷回應、
    玩家欄右上角的私人筆記（筆記／忠／奸／閑）。
-   筆記只存在這個畫面（U.notes），不在遊戲物件裡、不存檔、不給任何電腦或語言模型。 */
+   筆記只存在這個畫面（勢力筆記 U.notes、輪抽候選 U.roleNotes，兩者分開），不在遊戲物件裡、不存檔、不給任何電腦或語言模型。 */
 (function (root) {
   'use strict';
   var GQ = root.GQ, U = GQ.UI, A = GQ.Anim, Court = GQ.Court, C = GQ.Chat;
@@ -6991,7 +7011,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       var nb = ev.target.closest && ev.target.closest('.notebtn');
       if (nb) { ev.stopPropagation(); ev.preventDefault(); U.openNote(+nb.getAttribute('data-note'), nb); return; }
       var nr = ev.target.closest && ev.target.closest('.notereset');
-      if (nr) { ev.stopPropagation(); ev.preventDefault(); U.notes = {}; U.closeNote(); U.render(); return; }
+      if (nr) { ev.stopPropagation(); ev.preventDefault(); U.notes = {}; U.closeNote(); U.render(); return; }   // 只清勢力筆記；輪抽候選在 U.roleNotes，不受影響
       var m = $('#notemenu');
       if (m && !m.classList.contains('hide') && !m.contains(ev.target)) U.closeNote();
       var q = $('#chat .ch-quick');
@@ -7002,7 +7022,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     clearTimeout(U._replyT);
     var stickers = $('#stickers');
     if (stickers) { stickers.remove(); A.pauseFor('stickers', false); }
-    U.notes = {}; U._q = null; U._pauseRes = null; U._chatN = 0; U._lastSay = null; U.closeNote(); U.hideQuick();
+    U.notes = {}; U.roleNotes = {}; U._q = null; U._pauseRes = null; U._chatN = 0; U._lastSay = null; U.closeNote(); U.hideQuick();
     $('#chat .ch-text').value = '';
     $('#chat').classList.remove('mbig');
     $('#bubbles') && ($('#bubbles').innerHTML = '');
@@ -7093,7 +7113,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
   };
   /* 氣泡的位置：座位上方 → 右邊 → 左邊 → 下方；不蓋到其他座位、氣泡、選牌視窗、判定圖、下方面板 */
   U.bubbleSpot = function (r, W, Hh, me, self) {
-    var block = $$('.seat, #roster, #top, #track, .bubble, #picker:not(.hide) .pkbox, #vboard:not(.hide), .scorebadge, .revfac').filter(function (el) { return el !== self; }).map(U.rect);
+    var block = $$('.seat, #roster, #top, #track, .bubble, #picker:not(.hide) .pkbox, #vboard:not(.hide), .scorebadge, .revfac, #recbar').filter(function (el) { return el !== self; }).map(U.rect);
     if (!me) block.push(U.rect($('#me')));
     var cand = me ? [{ x: r.x + 4, y: r.y - Hh - 14, side: 'up' }, { x: r.x + r.w + 10, y: r.y - Hh - 14, side: 'up' }] :
       [{ x: r.x + 14, y: r.y - Hh - 12, side: 'up' }, { x: r.x + r.w + 12, y: r.y + 6, side: 'left' }, { x: r.x - W - 12, y: r.y + 6, side: 'right' }, { x: r.x + 14, y: r.y + r.h + 40, side: 'down' }];
@@ -7447,12 +7467,15 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
   };
 
   /* ================= 私人筆記 ================= */
-  U.notes = {};
+  U.notes = {};       // 勢力筆記：座位 → { side, rank, conf, stale }
+  U.roleNotes = {};   // 輪抽候選：座位 → { ids, hide }。和勢力筆記分開，清除勢力筆記不會動到它
+  /* 筆記在一般對局和播放錄影時都能用（使用者：看錄影時玩家仍可以像筆記互動；輪抽筆記也要存在）。只存在這次的畫面，不寫進錄影 */
+  U.notesOn = function () { return !!(U.chatOn && (U.mode === 'play' || U.mode === 'replay')); };
   var NOTE_IMG = { blank: 'note_blank', loyal: 'note_loyal', traitor: 'note_traitor', idle: 'note_idle' };
   var CONF = { guess: '猜測', strong: '高度懷疑', sure: '自認確定' };
   U.noteHTML = function (s) {
-    if (!U.chatOn || U.mode !== 'play') return '';
-    var n = U.notes[s], side = n && n.side ? n.side : 'blank', roles = n && Array.isArray(n.roleIds) ? n.roleIds : [];
+    if (!U.notesOn()) return '';
+    var n = U.notes[s], side = n && n.side ? n.side : 'blank', rn = U.roleNotes[s], roles = rn && Array.isArray(rn.ids) ? rn.ids : [];
     var tip = n && n.side ? SIDE[n.side] + (n.rank ? ' ' + n.rank + ' 號' : '') + (n.conf ? '・' + CONF[n.conf] : '') + (n.stale ? '・被六扇門選過，可能已失效' : '') : '點這裡記下你猜他是哪一邊（只有你看得到）';
     if (roles.length) tip += (n && n.side ? '；' : '') + '輪抽候選：' + roles.map(function (id) { return GQ.card(id).label; }).join('／') + '（可取消）';
     return '<button class="notebtn' + (n && n.side ? ' set ' + n.side : '') + (n && n.conf ? ' c-' + n.conf : '') + (n && n.stale ? ' stale' : '') + '" data-note="' + s + '" title="' + esc(tip) + '">' +
@@ -7462,58 +7485,55 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
   /* 輪抽候選提示（使用者 2026-12-13：放在名字旁的空白處，不擋權力牌；獨立一顆，點一下收起、再點一下顯示）。
      收起只是不顯示圖，候選還在；要清掉候選請開筆記選「取消候選」。 */
   U.roleHintHTML = function (s) {
-    if (!U.chatOn || U.mode !== 'play') return '';
-    var n = U.notes[s], roles = n && Array.isArray(n.roleIds) ? n.roleIds : [];
+    if (!U.notesOn()) return '';
+    var n = U.roleNotes[s], roles = n && Array.isArray(n.ids) ? n.ids : [];
     if (!roles.length) return '';
     var names = roles.map(function (id) { return GQ.card(id).label; });
-    if (n.roleHide) return '<button class="rolehint off" data-rolehint="' + s + '" title="輪抽候選已收起：點一下再顯示" aria-label="顯示輪抽候選角色">輪抽</button>';
+    if (n.hide) return '<button class="rolehint off" data-rolehint="' + s + '" title="輪抽候選已收起：點一下再顯示" aria-label="顯示輪抽候選角色">輪抽</button>';
     return '<button class="rolehint" data-rolehint="' + s + '" title="輪抽候選：' + esc(names.join('／')) + '（下家可能留了其中一張）。點一下收起" aria-label="輪抽候選角色：' + esc(names.join('、')) + '，點一下收起">' +
       roles.map(function (id) { var c = GQ.card(id); return '<img src="' + img('roles/' + c.img + '.png') + '" alt="' + esc(c.label) + '" draggable="false">'; }).join('') + '<b>?</b></button>';
   };
   U.toggleRoleHint = function (s, el) {
-    var n = U.notes[s]; if (!n || !n.roleIds) return;
-    n.roleHide = !n.roleHide;
+    var n = U.roleNotes[s]; if (!n || !n.ids) return;
+    n.hide = !n.hide;
     if (el && el.parentNode) el.outerHTML = U.roleHintHTML(s); else U.render();
   };
-  U.resetNotes = function () { U.notes = {}; U.closeNote(); };
+  U.resetNotes = function () { U.notes = {}; U.roleNotes = {}; U.closeNote(); };   // 新的一輪：兩種筆記都重來
   U.staleNotes = function (targets) { targets.forEach(function (t) { if (U.notes[t] && U.notes[t].side) U.notes[t].stale = true; }); };
   /* 第一輪選牌後，自己傳給下家的兩張是唯一可確定的候選範圍；只記在自己的畫面，不進引擎、不給 AI。 */
   U.autoDraftNote = function (v) {
-    if (!U.chatOn || U.mode !== 'play' || !v) return;
+    if (!U.notesOn() || !v) return;
     var ids = null;
     for (var i = v.events.length - 1; i >= 0; i--) {
       var e = v.events[i];
       if (e.round === v.round && e.type === 'draftPick' && e.seat === U.seat && e.step === 1 && e.mine && Array.isArray(e.mine.aside)) { ids = e.mine.aside.slice(); break; }
     }
     if (!ids || !ids.length) return;
-    var target = (U.seat + 1) % v.n, old = U.notes[target] || {};
+    var target = (U.seat + 1) % v.n, old = U.roleNotes[target];
     var fresh = ids.filter(function (id, j) { return ids.indexOf(id) === j; });
-    if (!old.roleIds || old.roleIds.join() !== fresh.join()) old.roleHide = false;
-    old.roleIds = fresh;
-    old.roleAuto = true;
-    U.notes[target] = old;
+    if (old && old.ids && old.ids.join() === fresh.join()) return;   // 同一組候選：保留收起／顯示的狀態
+    U.roleNotes[target] = { ids: fresh, hide: false };
   };
-  /* 下家公開使用候選牌後，只撤掉角色候選；原本的勢力筆記仍保留。 */
+  /* 輪抽候選一直留著，直到下家用掉（翻開、反制或揭示）兩張之中的一張才自動消失；勢力筆記不受影響。 */
   U.syncRoleNotes = function (v) {
-    if (!U.notes || !v || !v.players) return;
-    Object.keys(U.notes).forEach(function (s) {
-      var n = U.notes[s], p = v.players[+s];
-      if (!n || !n.roleIds || !p) return;
+    if (!U.roleNotes || !v || !v.players) return;
+    Object.keys(U.roleNotes).forEach(function (s) {
+      var n = U.roleNotes[s], p = v.players[+s];
+      if (!n || !n.ids || !p) return;
       var used = p.played || [];
-      if (!n.roleIds.some(function (id) { return used.indexOf(id) >= 0; })) return;
-      delete n.roleIds; n.roleAuto = false;
-      if (!n.side && !n.rank && !n.conf) delete U.notes[s];
+      if (n.ids.some(function (id) { return used.indexOf(id) >= 0; })) delete U.roleNotes[s];
     });
   };
   U.openNote = function (s, btn) {
     var m = $('#notemenu'), v = U.view(); if (!m || !v) return;
     var n = U.notes[s] || null, k = Math.floor(v.n / 2);
+    function rn() { return U.roleNotes[s] || null; }
     function draw() {
       var h = '<div class="nmh">' + esc(v.players[s].name) + '<small>只有你看得到・不會給任何人</small></div><div class="nmrow">';
       ['loyal', 'traitor'].concat(v.n % 2 ? ['idle'] : []).forEach(function (sd) {
         h += '<button class="nmb' + (n && n.side === sd ? ' on' : '') + '" data-side="' + sd + '"><img src="' + img('ui/' + NOTE_IMG[sd] + '.webp') + '" alt=""><span>' + SIDE[sd] + '</span></button>';
       });
-      h += '<button class="nmb clr" data-side="clear"><img src="' + img('ui/note_blank.webp') + '" alt=""><span>清除</span></button></div>';
+      h += '<button class="nmb clr" data-side="clear"><img src="' + img('ui/note_blank.webp') + '" alt=""><span>清除勢力</span></button></div>';
       if (n && n.side && n.side !== 'idle') {
         h += '<div class="nmrow small"><span>號碼</span><button class="nms' + (!n.rank ? ' on' : '') + '" data-rank="0">不確定</button>';
         for (var r = 1; r <= k; r++) h += '<button class="nms' + (n.rank === r ? ' on' : '') + '" data-rank="' + r + '">' + r + ' 號</button>';
@@ -7525,23 +7545,28 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
         h += '</div>';
         if (n.stale) h += '<div class="nmwarn">被六扇門選過：這個猜測可能已經不對了。重新選一次就會取消提醒。</div>';
       }
-      if (n && n.roleIds && n.roleIds.length) {
-        h += '<div class="nmrolehead">輪抽後的候選角色（下家可能留了其中一張）</div><div class="nmroles">' + n.roleIds.map(function (id) { var c = GQ.card(id); return '<div class="nmrole"><img src="' + img('roles/' + c.img + '.png') + '" alt="' + esc(c.label) + '"><span>' + esc(c.label) + '</span></div>'; }).join('') + '</div>' +
+      var rr = rn();
+      if (rr && rr.ids && rr.ids.length) {
+        h += '<div class="nmrolehead">輪抽後的候選角色（下家可能留了其中一張；他用掉其中一張就自動消失）</div><div class="nmroles">' + rr.ids.map(function (id) { var c = GQ.card(id); return '<div class="nmrole"><img src="' + img('roles/' + c.img + '.png') + '" alt="' + esc(c.label) + '"><span>' + esc(c.label) + '</span></div>'; }).join('') + '</div>' +
           '<button class="roleclear" data-roleclear="1">取消這個輪抽提示</button>';
       }
       m.innerHTML = h;
       $$('[data-side]', m).forEach(function (b) {
         b.onclick = function () {
           var sd = b.getAttribute('data-side');
-          if (sd === 'clear') { delete U.notes[s]; n = null; U.closeNote(); U.render(); return; }
-          n = { side: sd, rank: n && n.side === sd ? n.rank : 0, conf: n && n.side ? n.conf : null, stale: false, roleIds: n && n.roleIds ? n.roleIds : null, roleAuto: !!(n && n.roleAuto), roleHide: !!(n && n.roleHide) };
+          if (sd === 'clear') {   // 只清勢力筆記；輪抽候選留著
+            delete U.notes[s]; n = null; U.render();
+            if (rn()) { draw(); place(); } else U.closeNote();
+            return;
+          }
+          n = { side: sd, rank: n && n.side === sd ? n.rank : 0, conf: n && n.side ? n.conf : null, stale: false };
           U.notes[s] = n; U.render(); draw(); place();
         };
       });
       $$('[data-rank]', m).forEach(function (b) { b.onclick = function () { n.rank = +b.getAttribute('data-rank'); n.stale = false; U.render(); draw(); }; });
       $$('[data-conf]', m).forEach(function (b) { b.onclick = function () { var c = b.getAttribute('data-conf'); n.conf = n.conf === c ? null : c; n.stale = false; U.render(); draw(); }; });
       var clrRole = $('[data-roleclear]', m);
-      if (clrRole) clrRole.onclick = function () { delete n.roleIds; n.roleAuto = false; if (!n.side && !n.rank && !n.conf) { delete U.notes[s]; U.closeNote(); U.render(); } else { U.render(); draw(); place(); } };
+      if (clrRole) clrRole.onclick = function () { delete U.roleNotes[s]; U.render(); if (n && n.side) { draw(); place(); } else U.closeNote(); };   // 只取消輪抽候選；勢力筆記留著
     }
     function place() {
       var F = U.isMobile && U.isMobile() ? 1.45 : 1;   // 手機版放大（css：html.mobile-landscape #notemenu）
@@ -9115,7 +9140,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
   var $ = function (q) { return document.querySelector(q); };
   var SKEY = 'gq-settings', AKEY = 'gq-autosave';
   var DEF = { n: 5, level: 'normal', speed: 'normal', think: 1300, explain: true, skipEmpty: false, bgm: 'mid', voice: 'random', voiceV2: true, roleVoice: true,
-    chat: true, chatFreq: 'mid', llm: null };   // llm：本機語言模型設定（null＝用 GQ.LLM.DEF）
+    chat: true, chatFreq: 'mid', llm: null, bubble: 3, recSpeed: 1 };   // bubble：聊天泡泡秒數（2～7）；recSpeed：錄影播放倍速   // llm：本機語言模型設定（null＝用 GQ.LLM.DEF）
   M.S = Object.assign({}, DEF);
   M.g = null;
 
@@ -9141,6 +9166,8 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
   M.apply = function () {
     A.speed = A.SPEEDS[M.S.speed] || 1;
     A.think = M.S.think;
+    U.BUBBLE_MIN = Math.round(Math.max(2, Math.min(7, +M.S.bubble || 3)) * 1000);   // 使用者：聊天泡泡秒數，預設 3、最少 2、最多 7
+    if (U.mode === 'replay' && M._rec) { var rk = M.S.recSpeed || 1; A.speed *= rk; A.think = M.S.think / rk; }   // 錄影 1x／2x／3x
     U.explainFirst = !!M.S.explain;
     applyVoice();
     M.Bgm.volume();
@@ -9266,7 +9293,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
   M.start = function (cfg, save) {
     if (M.g) M.g.abort();
     A.newGame();
-    M._rec = null; U.autoAck = false; U.replayRound = 0;
+    M._rec = null; U.autoAck = false; U.replayRound = 0; M.recBarOff();
     $('#menu').classList.add('hide');
     $('#dialog').classList.add('hide');
     var n = cfg.n, seed = cfg.seed;
@@ -9353,7 +9380,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     if (GQ.LLM) GQ.LLM.cancelAll();
     M.Bgm.stop(800);
     A.newGame();
-    M._rec = null; U.autoAck = false; U.replayRound = 0;
+    M._rec = null; U.autoAck = false; U.replayRound = 0; M.recBarOff(); M.apply();
     $('#dialog').classList.add('hide');
     var s = M.readSave();
     var m = $('#menu');
@@ -9409,12 +9436,14 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       '<div class="mrow"><span>背景音樂</span>' + ['off', 'low', 'mid', 'high'].map(function (k) { return opt('bgm', k, M.BGM_NAME[k]); }).join('') + '</div>' +
       '<div class="mrow"><span>電腦聊天</span>' + opt('chat', true, '開') + opt('chat', false, '關') + '</div>' +
       '<div class="mrow"><span>聊天頻率</span>' + opt('chatFreq', 'low', '低') + opt('chatFreq', 'mid', '中') + opt('chatFreq', 'high', '高') + '</div>' +
+      '<div class="mrow"><span>聊天泡泡</span><input type="range" id="m-bubble" min="2" max="7" step="0.5" value="' + (M.S.bubble || 3) + '"><b id="m-bubblev">' + (+M.S.bubble || 3).toFixed(1) + ' 秒</b><span class="mhint2">每句話在座位旁停留多久</span></div>' +
       '<div class="mrow"><span>本機語言模型</span><button class="btn" id="m-llm">設定 llama.cpp…</button><span class="llmst">' + M.llmStatus() + '</span></div>' +
       '<p class="mhint">自動跳過：沒有活著的人拿著的號碼很快帶過、整段沒有就整段略過；大家都會因此知道那張牌不在活著的人手上（實體遊戲主持人每號都會叫）。</p></div>';
     var p = U.dialog(h, ['完成'], 'setdlg');
     var d = $('#dialog');
     M.bindSegs(d, null);
     $('#m-think', d).oninput = function () { M.S.think = +this.value; $('#m-thinkv', d).textContent = (M.S.think / 1000).toFixed(1) + ' 秒'; M.saveSettings(); };
+    $('#m-bubble', d).oninput = function () { M.S.bubble = +this.value; $('#m-bubblev', d).textContent = M.S.bubble.toFixed(1) + ' 秒'; M.saveSettings(); };
     $('#m-llm', d).onclick = function () { U._dlgDone(0); setTimeout(M.llmSettings, 0); };
     return p.then(function () { M.apply(); });
   };
@@ -9534,8 +9563,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
   };
   M.replayMenu = async function (d) {
     var rec = M._rec;
-    var choice = U.dialog('<div class="ktitle">錄影播放</div><p>第 ' + rec.round + ' 輪・已暫停。</p><div class="mrow"><span>演出速度</span>' +
-      ['cinema', 'normal', 'fast', 'turbo'].map(function (k) { return '<button class="seg' + (M.S.speed === k ? ' on' : '') + '" data-sp="' + k + '">' + A.SPEED_NAMES[k] + '</button>'; }).join('') + '</div>' +
+    var choice = U.dialog('<div class="ktitle">錄影播放</div><p>第 ' + rec.round + ' 輪・已暫停。播放速度在聊天欄上方的播放器切換（1x／2x／3x）。</p>' +
       voiceRow() +
       '<div class="mrow"><span>背景音樂</span>' + ['off', 'low', 'mid', 'high'].map(function (k) { return '<button class="seg' + (M.S.bgm === k ? ' on' : '') + '" data-bgm="' + k + '">' + M.BGM_NAME[k] + '</button>'; }).join('') + '</div>',
       ['繼續觀看', '跳過目前演出', '重新播放', '讀取其他錄影', '回主選單']);
@@ -9604,11 +9632,13 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
   };
   function stamp(d) {
     function z(x) { return (x < 10 ? '0' : '') + x; }
-    return d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes());
+    return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + '_' + z(d.getHours()) + '-' + z(d.getMinutes()) + '-' + z(d.getSeconds());   // 24 小時制
   }
   M.saveRecording = function (g, N) {
     var rec = M.makeRecording(g, N); if (!rec) return null;
-    var name = '宮闕夜變_錄影_第' + N + '輪_' + stamp(new Date()) + '.json';
+    var h = null; (g.history || []).forEach(function (x) { if (x.round === N) h = x; });
+    var who = h && h.factions[0] ? GQ.factionName(h.factions[0]).replace(/\s+/g, '') : '';   // 你這一輪天亮時的身分（被六扇門換過就是換過的）
+    var name = '宮闕夜變_第' + N + '輪_' + (who ? who + '_' : '') + stamp(new Date()) + '.json';
     try {
       var blob = new Blob([JSON.stringify(rec)], { type: 'application/json' });
       var a = document.createElement('a');
@@ -9642,7 +9672,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
   M.checkRecording = function (rec) {
     if (!rec || rec.format !== M.REC_FORMAT) return '這不是宮闕夜變的錄影檔。';
     if (rec.fmt > 1) return '這個錄影是較新版本做的，請用較新版本播放。';
-    if (rec.v !== GQ.VERSION && GQ.SAVE_COMPAT.indexOf(rec.v) < 0) return '這是 v' + rec.v + ' 的錄影，規則可能不同，這個版本無法播放。';
+    // 使用者：舊版錄影要能帶入新版。錄影存的是每個決定（含電腦的），電腦改版不影響；只有規則改過時可能播到一半對不上，那時會停下說明。
     var c = rec.cfg;
     if (!c || !(c.n >= GQ.MIN_PLAYERS && c.n <= GQ.MAX_PLAYERS) || !(c.seed > 0) || !Array.isArray(c.names)) return '錄影資料不完整（開局設定）。';
     if (!Array.isArray(rec.decisions) || !(rec.round >= 1) || !(rec.start >= 0) || !(rec.end >= rec.start) || rec.end > rec.decisions.length) return '錄影資料不完整（決定紀錄）。';
@@ -9675,7 +9705,8 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     var i = await U.dialog('<div class="ktitle">單輪錄影</div>' +
       '<div class="recinfo"><p><b>第 ' + rec.round + ' 輪</b>　' + c.n + ' 人' + (lv ? '・電腦' + lv : '') + '</p>' +
       '<p class="dim">' + (d && !isNaN(d) ? '保存於 ' + d.toLocaleString() + '　' : '') + 'v' + escH(rec.v) + (file ? '　' + escH(file) : '') + '</p>' +
-      '<p>從輪抽播到天亮公開，畫面是你當時看到的樣子。播放中可以按「選單」調整速度或離開。</p></div>',
+      (rec.v !== GQ.VERSION && GQ.SAVE_COMPAT.indexOf(rec.v) < 0 ? '<p class="red">這是 v' + escH(rec.v) + ' 的錄影。照樣播放；如果之後改過規則，可能播到一半對不上，會停下說明。</p>' : '') +
+      '<p>從輪抽播到天亮公開，畫面是你當時看到的樣子。聊天欄上方有播放器：暫停／播放、1x／2x／3x、跳過目前演出、重新播放。</p></div>',
       ['開始播放', '取消'], 'know');
     if (i === 0) M.playRecording(rec);
   };
@@ -9688,6 +9719,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     $('#dialog').classList.add('hide');
     M._rec = rec;
     var N = rec.round, c = rec.cfg, k = 0, done = false, g = null;
+    M._recProg = function () { return { k: k, total: q.length, done: done }; };
     var q = rec.decisions.slice(rec.start, rec.end), qs = rec.seats ? rec.seats.slice(rec.start, rec.end) : null;
     var posts = (rec.posts || []).filter(function (p) { return (p.round || 1) <= N; });
     function never() { return new Promise(function () {}); }
@@ -9703,6 +9735,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
         var ans = GQ.clone(q[k]);
         if ((qs && qs[k] !== req.seat) || !GQ.Rules.validate(req, ans)) { stop(false, '錄影和這個版本的流程對不上，播到這裡停止。'); return never(); }
         k++;
+        M.recUpdate();
         if (req.type === 'draft') await A.hold(req.seat === 0 ? Math.min(1100, A.think) : req.seat === 1 ? Math.min(900, A.think) : 0);
         else if ($('#picker').classList.contains('hold')) { await A.hold(Math.max(1200, A.think)); U.closeHold(); }
         else if (req.type !== 'flip' && req.why !== 'counter') {
@@ -9724,6 +9757,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
         if (e.type === 'gameStart' || e.round < N) return;          // 前面幾輪不演出
         if (e.round > N || e.type === 'gameOver') { stop(true); return never(); }
         await U.present(e, gg);
+        M.recUpdate();
         if (e.type === 'roundEnd') { stop(true); return never(); }
       },
       onSay: function (e, gg) { if (gg === M.g && !done && e.round >= N) U.onSay(e, gg); }
@@ -9733,24 +9767,61 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     U.autoAck = true; U.replayRound = N;
     applyVoice();
     U.attach(g, { seat: 0, chat: true, mode: 'replay' });
+    M.apply();   // 套用錄影倍速
     M.recBar(rec);
     g.run().catch(function (err) { console.error(err); U.notice('發生錯誤：' + err.message, 'red'); });
     M.Bgm.start();
   };
+  /* 錄影小播放器（使用者：重播包含快進 1x、2x、3x 以及暫停與播放；在宮闕聊天上方的空位，像小播放程式） */
   M.recBar = function (rec) {
-    var paused = false;
     U.prompt('<span class="recbadge">▶ 錄影播放</span>第 ' + rec.round + ' 輪・' + rec.cfg.n + ' 人');
-    function draw() {
-      $('#btns').innerHTML = '<button class="btn" id="rec-pause">' + (paused ? '繼續播放' : '暫停') + '</button><button class="btn" id="rec-menu">選單</button>';
-      $('#rec-pause').onclick = function () { paused = !paused; A.pauseFor('replay', paused); draw(); };
-      $('#rec-menu').onclick = function () { M.ingameMenu(); };
-    }
-    draw();
+    $('#btns').innerHTML = '';
+    var bar = $('#recbar');
+    if (!bar) { bar = document.createElement('div'); bar.id = 'recbar'; $('#me').appendChild(bar); }
+    bar.className = '';
+    bar.innerHTML = '<div class="rrow"><button data-rb="play" title="暫停／播放（空白鍵）"></button><button data-rb="skip" title="跳過目前演出">⏭</button>' +
+      '<span class="rsp">' + [1, 2, 3].map(function (x) { return '<button data-rs="' + x + '" title="' + x + ' 倍速（數字鍵 ' + x + '）">' + x + 'x</button>'; }).join('') + '</span>' +
+      '<button data-rb="again" title="從頭重播">⟲</button><button data-rb="menu" title="選單">☰</button></div>' +
+      '<div class="rrow"><div class="rprog"><i></i></div><span class="rlab"></span></div>';
+    bar.onclick = function (ev) {
+      var b = ev.target.closest('button'); if (!b || b.disabled) return;
+      var a = b.getAttribute('data-rb'), sp = b.getAttribute('data-rs');
+      if (sp) { M.S.recSpeed = +sp; M.saveSettings(); M.recUpdate(); return; }
+      if (a === 'play') M.recToggle();
+      else if (a === 'skip') A.skip();
+      else if (a === 'again') M.playRecording(rec);
+      else if (a === 'menu') M.ingameMenu();
+    };
+    M.recUpdate();
   };
+  M.recPaused = function () { return !!(A._why && A._why.replay); };
+  M.recToggle = function () { if (!M._rec || U.mode !== 'replay') return; A.pauseFor('replay', !M.recPaused()); M.recUpdate(); };
+  M.recUpdate = function () {
+    var bar = $('#recbar'); if (!bar || !M._rec) return;
+    var pr = M._recProg ? M._recProg() : { k: 0, total: 0 }, v = U.v || U.view();
+    var ended = !!pr.done;
+    var pb = $('[data-rb="play"]', bar); pb.textContent = M.recPaused() ? '▶' : '⏸'; pb.disabled = ended; $('[data-rb="skip"]', bar).disabled = ended;
+    Array.prototype.forEach.call(bar.querySelectorAll('[data-rs]'), function (x) { x.classList.toggle('on', +x.getAttribute('data-rs') === (M.S.recSpeed || 1)); });
+    var pct = ended ? 100 : pr.total ? Math.round(pr.k / pr.total * 100) : 0;
+    $('.rprog i', bar).style.width = pct + '%';
+    var st = v ? ({ deal: '發牌', draft: '輪抽', night: '夜晚', reveal: '天亮揭示', score: '發權力牌' }[v.state] || '') : '';
+    if (v && v.state === 'night' && v.phase >= 0) st = GQ.PHASE_NAME[GQ.PHASES[v.phase]] + '階段';
+    $('.rlab', bar).textContent = (ended ? '播放完畢' : (M.recPaused() ? '暫停・' : '') + st) + '　' + Math.min(pr.k, pr.total) + '／' + pr.total;
+    var rk = M.S.recSpeed || 1; A.speed = (A.SPEEDS[M.S.speed] || 1) * rk; A.think = M.S.think / rk;   // 只改速度
+  };
+  M.recBarOff = function () { var bar = $('#recbar'); if (bar) bar.remove(); if (A._why && A._why.replay) A.pauseFor('replay', false); };
+  // 鍵盤：空白鍵＝暫停／播放、1／2／3＝倍速（只在播放錄影時）
+  document.addEventListener('keydown', function (ev) {
+    if (U.mode !== 'replay' || !M._rec || !$('#recbar') || /INPUT|TEXTAREA/.test((ev.target && ev.target.tagName) || '')) return;
+    if (!$('#dialog').classList.contains('hide')) return;
+    if (ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); M.recToggle(); }
+    else if (ev.key === '1' || ev.key === '2' || ev.key === '3') { ev.preventDefault(); ev.stopPropagation(); M.S.recSpeed = +ev.key; M.saveSettings(); M.recUpdate(); }
+  }, true);
   M.recEnd = async function (rec, g, ok, msg) {
     M.Bgm.stop(1500);
     A.pauseFor('replay', false);
     $('#btns').innerHTML = '';
+    M.recUpdate();
     var html = ok ? U.roundTable(rec.round) : '<div class="ktitle">無法繼續播放</div><p>' + escH(msg || '') + '</p>';
     var i = await U.dialog('<div class="recend">' + (ok ? '錄影播放完畢' : '') + '</div>' + html, ['重新播放', '讀取其他錄影', '回主選單'], ok ? 'round-report' : 'know');
     if (M.g !== g) return;
