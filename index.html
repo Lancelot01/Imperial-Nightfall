@@ -1194,7 +1194,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
 (function (root) {
   'use strict';
   var GQ = root.GQ = root.GQ || {};
-  GQ.VERSION = '0.4.3';
+  GQ.VERSION = '0.4.5';
   /* 聊天表情（使用者 2026-12-13 指定 12 張；頓悟一度不納入，之後使用者另給新版大圖，納入）。圖檔放 assets/emotes/<id>.webp，沒有圖時用文字牌。
      表情只是含蓄表態：電腦只當很弱的證據。 */
   GQ.EMOTES = {
@@ -1221,7 +1221,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     liar:     ['giggle', 'knew'],            // 發現他人說謊
     surprise: ['shock', 'doubt']             // 發現意料之外的情報
   };
-  GQ.SAVE_COMPAT = ['0.2.4', '0.2.5', '0.2.6', '0.2.7', '0.2.8', '0.2.9', '0.3.0', '0.3.1', '0.3.2', '0.3.3', '0.3.4', '0.3.5', '0.3.6', '0.3.7', '0.3.8', '0.3.9', '0.3.10', '0.3.11', '0.3.12', '0.3.13', '0.4.0', '0.4.1', '0.4.2'];
+  GQ.SAVE_COMPAT = ['0.2.4', '0.2.5', '0.2.6', '0.2.7', '0.2.8', '0.2.9', '0.3.0', '0.3.1', '0.3.2', '0.3.3', '0.3.4', '0.3.5', '0.3.6', '0.3.7', '0.3.8', '0.3.9', '0.3.10', '0.3.11', '0.3.12', '0.3.13', '0.4.0', '0.4.1', '0.4.2', '0.4.3', '0.4.4'];
   GQ.NAME = '宮闕夜變';
 
   /* ---------- 亂數（Mulberry32；洗牌用 Fisher-Yates） ---------- */
@@ -1256,7 +1256,11 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     }
     return h || 1;
   };
-  GQ.clone = function (o) { return o == null ? o : JSON.parse(JSON.stringify(o)); };
+  // 每次請玩家決定都會逐欄建立公開紀錄。純量不可變，只有物件和陣列需要深拷貝。
+  GQ.clone = function (o) {
+    if (o == null || typeof o === 'string' || typeof o === 'boolean' || Number.isFinite(o)) return o;
+    return JSON.parse(JSON.stringify(o));
+  };
 
   /* ---------- 身分牌 ----------
      夜晚五個階段的牌各有 1～6 號；千面 1～6 號各是不同的牌。
@@ -2238,6 +2242,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     for (k = n - 1; k >= 0; k--) {
       var bk = bw[k], bn = bw[k + 1], c2 = cand[k];
       for (m = 0; m < S; m++) {
+        if (!fw[k][m]) continue;  // 前 k 位不可能形成的配牌，抽樣與邊際機率都不會用到。
         var free2 = c2 & ~m, sum = 0;
         while (free2) { var b2 = free2 & -free2; free2 ^= b2; sum += W(k, 31 - Math.clz32(b2)) * bn[m | b2]; }
         bk[m] = sum;
@@ -2470,22 +2475,13 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     return out;
   };
 
-  /* 角色活性：沒有身分牌就沒有後續技能威脅；仍有牌的人要優先處理。
-     手牌數是公開資訊，不能推斷牌名，只代表「還有可能出手」。 */
-  AI.roleActivity = function (v, s) {
-    var h = v.players[s] ? (v.players[s].handCount || 0) : 0;
-    return h > 0 ? 0.9 + Math.min(2, h) * 0.7 : -0.8;
-  };
+  // 已查明閑臣且親眼見過皇后，天亮會由他獨勝。喊話與輪抽猜測都不算目擊。
+  function idleEmpress(kb, s) {
+    if (kb.L < 2 || !kb.enemy || !kb.v.players[s].handCount) return false;
+    var f = AI.known(kb, s);
+    return !!(f && f.side === 'idle' && kb.spotted[s] && kb.spotted[s].includes('empress'));
+  }
 
-  /* 困難：手上沒牌的扣分，依「他是敵方 1 號」的機率減少。天亮比號碼先比 1 號，敵方 1 號手上有沒有牌都要先處理
-     （分岔分析：困難常放過空手的敵方 1 號；空手的 2、3 號確實比較不值得殺，所以只對 1 號放寬）。 */
-  AI.activityFor = function (kb, v, s) {
-    var act = AI.roleActivity(v, s);
-    if (act >= 0 || !kb.enemy) return act;
-    var top = 0;
-    AI.dist(kb, s).forEach(function (it) { if (it.f.side === kb.enemy && it.f.rank === 1) top += it.p; });
-    return act * (1 - Math.min(1, top));
-  };
   /* 還沒叫到的擊殺牌（可能拿來殺我的）：之後的號碼 */
   function laterKills(v) {
     var ph = v.phase, num = v.call ? v.call.num : 0, list = [];
@@ -2553,7 +2549,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     var finish = need <= 2 ? 1 : need === 3 ? 16 / 30 : need === 4 ? 2 / 30 : 0;
     return draw * (1 + finish * 0.45) - lead * (1 - draw * finish) * (kb.style === 'selfish' ? 0.54 : kb.style === 'team' ? 0.12 : 0.32);
   }
-  /* 專家：每個選項（殺某人／不出手／公開自己被殺的風險）抽樣比較，回傳 {選項: 期望} */
+  /* 專家為每個選項抽樣，估計擊殺、查驗後出手及公開身分的收益。 */
   /* 之後的階段還可能死人：用還沒叫到的擊殺牌估一個「每個活人之後被殺」的機率（每個選項用同一組隨機，比較才公平） */
   function attrition(kb, v) {
     var lam = 0, alive = 0;
@@ -2574,7 +2570,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       options.forEach(function (o) {
         var dead = {}, val;
         for (var f in fut) dead[f] = 1;
-        if (o.kill != null) {
+        if (o.kill != null && (!o.inspect || wd.fac[o.kill].side === kb.enemy || idleEmpress(kb, o.kill))) {
           if (o.counterable && wd.master === o.kill) dead[kb.me] = 1;   // 大內高手反殺
           else dead[o.kill] = 1;
         }
@@ -2591,8 +2587,6 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
   /* ---------- 查看的價值（困難以上）----------
      確認可以出手的對象有多少（敵人照號碼加權）；查看某人＝把他每一種可能都試一次，看確認的對象平均多了多少。 */
   AI.TUNE = { look: 1, base: { spy: 1.4, eye: 1.6 } };
-  /* v0.4.3 困難／專家強化的開關（簡單、普通不看這些）。測試時可以關掉個別項目做對照。 */
-  AI.X = AI.X || {};
   AI.confirmScore = function (kb, v) {
     var sc = 0;
     v.players.forEach(function (p) {
@@ -2623,7 +2617,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     v.players.forEach(function (p) {
       var s = p.seat;
       if (s === kb.me || !p.alive) return;
-      if (!(AI.isEnemy(kb, s) || (kb.L >= 1 && AI.notTeammate(kb, s))) || AI.sideP(kb, s).idle > 0.85) return;
+      if (!(AI.isEnemy(kb, s) || (kb.L >= 1 && AI.notTeammate(kb, s))) || (AI.sideP(kb, s).idle > 0.85 && !idleEmpress(kb, s))) return;
       var val = 0;
       AI.dist(kb, s).forEach(function (it) { val += it.p * (it.f.side === kb.enemy ? w(it.f.rank) : 0.15); });
       var talkRole = AI.roleTalkProfile(kb, s);
@@ -2631,9 +2625,10 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
         val += talkRole.active * 0.28 + talkRole.empress * 0.65;
         if (!unblockable) val -= talkRole.counter * 0.32;
       }
-      if (kb.L >= 2) val += (kb.L === 2 && AI.X.hk2 != null ? AI.X.hk2 : 1) * (kb.L === 2 && AI.X.hk1 ? AI.activityFor(kb, v, s) : AI.roleActivity(v, s));
       if (kb.L >= 2) {
-        val += (AI.cardLoc(kb, v, 'empress')[s] || 0) * 4;
+        // 只計還能出手的威脅。已經過號的牌不能再行動，反制和皇后另計。
+        var row = AI.Tactics.read(kb).rows[s];
+        val += row.action * 1.3 + row.soon * 1.1 + row.empress * 4;
         if (!unblockable) {
           var ms = AI.cardLoc(kb, v, 'master')[s] || 0;
           var mn = AI.cardLoc(kb, v, 'monk')[s] || 0;
@@ -2708,6 +2703,46 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       if (L >= 2 && (c.key === 'empress' && (other.key === 'mask5' || other.key === 'mask6') || other.key === 'empress' && (c.key === 'mask5' || c.key === 'mask6'))) return -1.2;
       return 0;
     }
+    // 專家先看手上的第一張牌。能取得權力牌的收益，和只在特定搭配才有效的行動，分開衡量。
+    function expertDraft(c, held, val) {
+      var power = v.me.power, side = my.side;
+      if (c.key === 'mask5') {
+        if (richer()) return 7.6;
+        // 太師若傳給有資格發動的下家，領先人數越少，自己被取走一張的機會越高。
+        if (req.step === 1 && v.players[(me + 1) % v.n].powerCount < power.length) {
+          var leaders = 1 + v.players.filter(function (p) { return p.seat !== me && p.powerCount === power.length; }).length;
+          // 同為三張以上時，保留能在這一輪拿分的行動，避免為了防守錯過達標。
+          if (leaders === 1) return 6.5;
+          if (leaders === 2 && power.length < 3) return 5.1;
+        }
+      }
+      if (c.key === 'mask4' && power.includes(2) && v.players.some(function (p) {
+        return p.seat !== me && p.powerCount > 0;
+      })) val = Math.max(val, GQ.sum(power) >= 6 ? 5.8 : 4.75);
+      if (c.key === 'empress') val += 1.25;
+      if (c.key === 'monk') val = side === 'idle' ? val + 0.8 : 6.2;
+      if (c.key === 'master') val = Math.max(val + (side === 'idle' ? 1.15 : 0.35), my.rank === 1 ? 5.15 : 4.2);
+      if (c.key === 'mask1') val += 1.16;
+      if (c.key === 'mask2') val -= 0.14;
+      if (c.key === 'mask3') val -= 0.6;
+      if (c.type === 'guard') val += 0.2;
+      var early = c.type === 'spy' || c.type === 'eye';
+      if (early) val += 0.5;
+      if (!held) return val;
+
+      // 兩張反制只能選一張回應。皇后需要活到天亮，適合搭配先行動的情報牌。
+      if (held.tag === 'counter' && c.tag === 'counter') return val - 3;
+      if (held.key === 'empress') {
+        if (early || c.key === 'mask1') val += 2.4;
+        if (strike(c)) val -= 1.1;
+      }
+      // 錦衣衛排在刺客和死士之後，查到的勢力無法回頭接前面的技能。
+      if (held.type === 'guard' && strike(c) || c.type === 'guard' && strike(held)) val -= 2.1;
+      if (held.type === 'guard' && early) val += 1.15;
+      if (c.type === 'guard' && (held.type === 'eye' || held.type === 'spy')) val += 1.55;
+      if (held.key === 'monk' && strike(c)) val += 0.65;
+      return val;
+    }
     /* 想不想找人查：越不確定、越可能是敵方高號碼的越想查 */
     function lookValue(s, why) {
       if (s === me) return -9;
@@ -2761,28 +2796,21 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
         cs.forEach(function (id) {
           var c = GQ.card(id);
           var val = AI.cardValue(id, my, L) + synergy(c, held);
-          if (c.key === 'mask5') val += richer() ? (L === 3 ? 4.4 : L === 2 && AI.X.h5d ? AI.X.h5d : 1.9) : -2;
-          if (L === 3) {
-            var points = GQ.sum(v.me.power || []);
-            if (c.key === 'empress') val += 1.25;
-            if (c.key === 'monk') val += my.side === 'idle' ? 0.8 : 1.65;
-            if (c.key === 'master') val += my.side === 'idle' ? 1.15 : 0.35;
-            if (c.key === 'mask4' && (v.me.power || []).includes(2) && v.players.some(function (p) { return p.seat !== me && p.powerCount >= 2; })) val += points >= 6 ? 1.9 : 1.15;
-            if (c.key === 'mask2') val += 0.58;
-            if (c.key === 'mask1') val += 0.36;
-            if (c.key === 'guard') val += 0.2;
+          if (c.key === 'mask5') val += richer() ? (L >= 2 ? 4.4 : 1.9) : -2;
+          if (c.key === 'mask4' && v.me.power.includes(2)) {
+            val += .6;
+            if (L >= 2 && v.players.some(function (p) { return p.seat !== me && p.powerCount >= 2; })) {
+              val += GQ.sum(v.me.power) >= 6 ? 1.9 : 1.15;
+            }
           }
-          if (L === 2 && AI.X.h4 && c.key === 'mask4' && (v.me.power || []).includes(2) && v.players.some(function (p) { return p.seat !== me && p.powerCount >= 2; })) val += GQ.sum(v.me.power || []) >= 6 ? 1.9 : 1.15;
-          // 護國法師：被殺時多抽一張權力牌（分岔分析：忠奸沒留它時，留了平均多 0.5～0.9 分）。X.monkd＝困難以上的總加分
-          if (L >= 2 && AI.X.monkd != null && c.key === 'monk' && my.side !== 'idle') val += AI.X.monkd - (L === 3 ? 1.65 : 0);
-          if (L === 2 && AI.X.hmaster != null && c.key === 'master' && my.side !== 'idle') val += AI.X.hmaster;
-          if (L === 2 && AI.X.hmonkd != null && c.key === 'monk' && my.side !== 'idle') val += AI.X.hmonkd;
-          if (c.key === 'mask4' && v.me.power.length && Math.min.apply(null, v.me.power) === 2) val += .6;
           if (my.side === 'idle' && strike(c)) val -= 1.3;
           if (req.type === 'pickcard') {
             if (c.type === 'guard') val += .6;
             if (strike(c) && killPlan(c.key === 'mask6', c.key === 'mask6')) val += 1.2;
           }
+          // 高地位成員生還對陣營更重要。其餘忠奸可以更積極地換取法師的補牌機會。
+          if (L === 2 && c.key === 'monk' && my.side !== 'idle') val += my.rank === 1 ? 2 : 2.4;
+          if (L === 3) val = expertDraft(c, held, val);
           val = noise(val);
           if (val > bv) { bv = val; bc = id; }
         });
@@ -2790,18 +2818,17 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       }
       case 'flip': {
         var c = GQ.card(req.card);
+        // 只有反制、沒有後續行動時，可以保留兩張暗牌誘敵。閑臣優先生還，東廠能換分時照用。
+        if (L === 3 && kb.enemy && (kb.hand.includes('monk') || kb.hand.includes('master')) &&
+            (c.type === 'spy' || c.type === 'eye' || c.key === 'mask4' && !v.me.power.includes(2))) return { use: false };
         if (c.type === 'spy' || c.type === 'eye' || c.type === 'guard' || c.key === 'mask1' || c.key === 'mask2' || c.key === 'mask3' || c.key === 'mask4') return { use: easy ? r.next() < 0.9 : true };
         if (c.key === 'mask5') {
           if (!richer()) return { use: !kb.mineSure && L >= 1 };   // 沒人比你多：只有想確認自己勢力時才翻
-          if (L < 2) return { use: true };
+          // 專家持皇后時額外評估公開身分的代價，其他情況優先取走一張權力牌。
+          if (L < 3 || !holdEmpress) return { use: true };
           var risk = AI.exposeRisk(kb, v);
-          if (L >= 3) {
-            var ex = AI.simulate(kb, v, r, [{ key: 'no' }, { key: 'yes', risk: risk, bonus: 1 }], 120);
-            return { use: ex.yes > ex.no };
-          }
-          if (AI.X.h5) return { use: true };
-          var cost = risk * ((kb.myRank ? w(kb.myRank) : 1.5) * 0.45 + (holdEmpress ? 3 : 0));
-          return { use: cost < 0.9 };
+          var ex = AI.simulate(kb, v, r, [{ key: 'no' }, { key: 'yes', risk: risk, bonus: 1 }], 120);
+          return { use: ex.yes > ex.no };
         }
         if (c.key === 'mask6') return { use: !!killPlan(true, true) };
         if (c.type === 'assassin') return { use: !!killPlan(false, false) };
@@ -2831,10 +2858,15 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
         }
         if (why === 'guard') {
           // 自己這一邊不確定（被六扇門選過）→ 先看自己
-          if ((L >= 3 || L === 2 && AI.X.hguard) && !kb.mySide && kb.hand.some(function (id) { return /^guard/.test(id) && (!v.call || GQ.card(id).num > v.call.num); })) return { seats: [me] };
-          if ((L >= 3 || L === 2 && AI.X.hguard) && !kb.mySide && opts.indexOf(me) >= 0 && opts.some(function (s) { return s !== me && alive(s) && !AI.known(kb, s); })) {
-            // 已是最後一次行動，自查無法接第二刀。查別人有機會透過排除法釐清自己。
-            return { seats: [pickBest(opts.filter(function (s) { return s !== me && alive(s); }), function (s) { return lookValue(s, why); }).seat] };
+          if (L >= 2 && !kb.mySide && opts.includes(me)) {
+            // 還有下一張錦衣衛，先確認自己。最後一張則查六扇門的另一人，
+            // 若他沒拿到我的原勢力牌，就能推回自己的勢力，再判斷是否出手。
+            if (AI.Tactics.read(kb).own.length) return { seats: [me] };
+            var original = 1 << idx(kb.F, kb.start);
+            var linked = opts.filter(function (s) {
+              return s !== me && alive(s) && (kb.feas[s] & original) && !AI.known(kb, s);
+            });
+            if (linked.length) return { seats: [pickBest(linked, function (s) { return lookValue(s, why); }).seat] };
           }
           if (!kb.mySide && opts.indexOf(me) >= 0 && (!easy || r.next() < 0.6)) return { seats: [me] };
           if (kb.mySide === 'idle') {
@@ -2844,17 +2876,26 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
           var al = opts.filter(function (s) { return s !== me && alive(s) && !AI.isTeammate(kb, s); });
           if (!al.length) al = opts.filter(function (s) { return s !== me && alive(s); });
           if (!al.length) return { seats: [opts.indexOf(me) >= 0 ? me : opts[0]] };
+          var table = L >= 2 ? AI.Tactics.read(kb) : null, impact;
+          if (L === 3 && al.length > 1) {
+            // 用同一批可能的局面比較每個查驗目標。假設查到敵方才出手，結果只供選人用。
+            var actions = [{ key: 'none' }].concat(al.map(function (s) {
+              return { key: s, kill: s, inspect: true, counterable: true };
+            }));
+            impact = AI.simulate(kb, v, GQ.rng(GQ.mix(kb.round, me, req.no, 339)), actions, 80);
+          }
           return { seats: [pickBest(al, function (s) {
             var sp = AI.sideP(kb, s), val = 0;
             AI.dist(kb, s).forEach(function (it) { if (it.f.side === kb.enemy) val += it.p * w(it.f.rank); });
             if (L >= 2) {
-              if (L >= 3) val += AI.Tactics.inspect(kb, s, true);
-              // 錦衣衛殺人的價值主要在揭示比號碼，跟他手上有沒有牌關係不大（分岔分析：困難常放過空手的敵方 1 號）
-              else val += (AI.X.hg2 != null ? AI.X.hg2 : 0.7) * (AI.X.hk1 ? AI.activityFor(kb, v, s) : AI.roleActivity(v, s));
-              val -= (AI.cardLoc(kb, v, 'master')[s] || 0) * 2.5;
-              val -= (AI.cardLoc(kb, v, 'monk')[s] || 0) * 0.45;
-              val += (AI.cardLoc(kb, v, 'empress')[s] || 0) * 2;
-              return val + 0.5 * AI.infoGain(kb, v, s) * AI.TUNE.look + 0.15 * entropy(sp);
+              var a = table.rows[s];
+              if (a.master >= 0.999) return -10;
+              // 有後手才需要多查一條線索。最後一張錦衣衛應該以改變揭示結果為主。
+              val += a.enemy * (1.4 * a.action + 0.9 * a.soon) + (a.enemy + a.idle) * 3.8 * a.empress;
+              val -= a.master * (2.5 + (holdEmpress ? 3 : 0)) + a.monk * 0.55;
+              if (table.own.length) val += 0.5 * AI.infoGain(kb, v, s) * AI.TUNE.look + 0.15 * entropy(sp);
+              if (impact) val += (impact[s] - impact.none) * 4;
+              return val;
             }
             var talkRole = AI.roleTalkProfile(kb, s);
             return val + talkRole.active * 0.18 + talkRole.empress * 0.4 - talkRole.counter * 0.18 + 0.3 * entropy(sp) ;
@@ -2863,7 +2904,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
         if (why === 'mask1') {
           var pref = opts.filter(alive);
           if (pref.length < 2) pref = opts.slice();
-          if (L >= 3) return { seats: AI.Tactics.pair(kb, pref) };
+          if (L >= 3) return { seats: AI.Tactics.pair(kb, r.shuffle(pref)) };
           var sc = pref.map(function (s) {
             var k = entropy(AI.sideP(kb, s)) + (AI.known(kb, s) ? 0 : .6);
             if (L >= 2) {
@@ -2883,14 +2924,9 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
         return { seats: [pickBest(live, function (s) {
           var value = lookValue(s, why);
           if (why === 'mask3') { value += alive(s) ? 0.4 : -1.5; if (kb.enemy) value += 0.6 * (AI.sideP(kb, s)[kb.enemy] || 0); }
-          // 內行廠的用處是把確認的敵人公開，讓隊友之後敢出手：已確認、還沒公開、活著的敵人最值得選（不是要再查一次）
-          if (why === 'mask3' && L >= 2 && AI.X.m3 && kb.enemy && alive(s) && !v.players[s].pubFaction && AI.isEnemy(kb, s)) {
-            var kf = AI.known(kb, s);
-            value += 1.5 + AI.X.m3 * (kf && kf.rank ? w(kf.rank) / 3 : 0.7);
-          }
           if (why === 'eye') value += v.players[s].handCount ? .25 : -.45;
           if (why === 'mask4' && v.me.power.length) {
-            value += Math.min(3, v.players[s].powerCount) * ((L === 3 || L === 2 && AI.X.h4) && v.me.power.includes(2) ? 1.05 : 0.25);
+            value += Math.min(3, v.players[s].powerCount) * (L >= 2 && v.me.power.includes(2) ? 1.05 : 0.25);
           }
           return value;
         }).seat] };
@@ -2910,12 +2946,16 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
         var o = req.options;
         switch (req.why) {
           case 'counter':
-            if ((L === 3 || L === 2 && AI.X.hmonk) && o.includes('monk') && GQ.sum(v.me.power) >= 8 && kb.mySide !== 'idle') return { choice: 'monk' };
+            if (L >= 2 && o.includes('monk') && GQ.sum(v.me.power) >= 8 && kb.mySide !== 'idle') return { choice: 'monk' };
             return { choice: o.indexOf('master') >= 0 ? 'master' : o.indexOf('monk') >= 0 ? 'monk' : 'none' };
           case 'guardKill': {
-            // 錦衣衛剛看完：只殺確認的敵人（自己這一邊不確定時不殺）
+            // 查驗之後才決定，不以推測的勢力出手。
             var t = req.target;
-            if (!AI.isEnemy(kb, t)) return { choice: 'spare' };
+            if (!AI.isEnemy(kb, t) && !idleEmpress(kb, t)) return { choice: 'spare' };
+            // 自己帶皇后且其他人已無後手，收手就能穩定勝出，避免大內反制或送法師分數。
+            if (L >= 2 && holdEmpress && !AI.Tactics.read(kb).rows.some(function (a) {
+              return a.seat !== me && a.action > 0;
+            })) return { choice: 'spare' };
             if (L >= 3) {
               return { choice: AI.Tactics.plan(kb, false, false, [t], false) ? 'kill' : 'spare' };
             }
@@ -2943,6 +2983,9 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
           }
           case 'mask4what': {
             var tp = v.players[req.target];
+            // 東廠可查分後精確換牌。接近達標或已有可靠目標時，保留換高分的機會。
+            if (L >= 2 && tp.powerCount && v.me.power.includes(2) && (GQ.sum(v.me.power) >= 6 ||
+                v.players.some(function (p) { return p.alive && AI.isEnemy(kb, p.seat); }))) return { choice: 'power' };
             if (v.me.hand.some(function (h) { return strike(GQ.card(h.id)); }) && !AI.known(kb, req.target)) return { choice: 'faction' };
             if (tp.powerCount && v.me.power.length && Math.min.apply(null, v.me.power) < 4) return { choice: 'power' };
             return { choice: 'faction' };
@@ -3421,6 +3464,18 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     });
     function bias(id, s) {
       var c = cards[id], hint = (k.roleTalk[c.type] || {})[s] || 0;
+      if (k.L === 3) {
+        // 每人先從三張留一、再從兩張留一。高價牌留在手上的機會較高。
+        // 已叫過而沒翻的牌仍有可能在場；刺客等需要目標，放棄出手較常見。
+        var prior = { master: 3.1, empress: 4.4, monk: 4, guard: 2.8, assassin: 1.2, spy: 0.55, eye: 0.8,
+          mask1: 1.6, mask2: 1.25, mask3: 1, mask4: 1.8, mask5: 2.5, mask6: 1.05 }[c.key] || 1;
+        if (c.phase >= 0 && !future(v, id) && v.players[s].alive) {
+          if (G.isKillCard(id) && c.type !== 'guard') prior *= 0.63;
+          else if (id === 'mask5') prior *= 0.36;
+          else prior *= 0.05;
+        }
+        return prior * Math.exp(Math.min(1.4, hint * 1.35));
+      }
       var pref = { master: 1.36, empress: 1.6, guard: 1.22, monk: 0.94, assassin: 1.03 }[c.type] || 1;
       return pref * Math.exp(Math.min(1.4, hint * 1.35));
     }
@@ -3448,6 +3503,27 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       return played[id] == null && seen[id] == null && !grave[id] && k.passed.indexOf(id) < 0;
     });
     var outside = Math.max(0, unknown.length - G.sum(slots));
+    if (k.L === 3 && unknown.length) {
+      // 校正同一人多張牌的機率總和，讓它接近扣除已知牌後的空位數。
+      // 沒發出及棄掉的牌也佔位置，不能把所有反制牌都算到場上。
+      var room = slots.slice(), weights = unknown.map(function (id) {
+        return slots.map(function (n, s) { return !n || skipped[id] && v.players[s].alive ? 0 : bias(id, s); });
+      });
+      for (var pass = 0; pass < 5; pass++) {
+        var used = slots.map(function () { return 0; });
+        unknown.forEach(function (id, i) {
+          var sum = outside, w = weights[i], row = loc[id];
+          for (var s = 0; s < k.n; s++) sum += room[s] * w[s];
+          if (!sum) return;
+          for (var t = 0; t < k.n; t++) if (w[t]) {
+            row[t] = room[t] * w[t] / sum;
+            used[t] += row[t];
+          }
+        });
+        room.forEach(function (n, s) { if (used[s]) room[s] = n * slots[s] / used[s]; });
+      }
+      return loc;
+    }
     unknown.forEach(function (id) {
       var total = outside, o = loc[id];
       slots.forEach(function (n, s) {
@@ -3598,7 +3674,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
     k.v.players.forEach(function (p) {
       if (p.seat !== k.me) leader = Math.max(leader, T.finishChance(p.powerCount) * (A.sideP(k, p.seat)[k.mySide] || 0));
     });
-    return leader * cap((9 - score) / 5) * (A.X && A.X.econf != null ? A.X.econf : 1);
+    return leader * cap((9 - score) / 5);
   };
   T.style = function (k) {
     var style = k.style || 'rational';
@@ -3622,8 +3698,7 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       var tempo = danger * (0.27 * p.rush + a.hostile * 0.10 + a.soon * 0.19) + a.threatToMe * (0.055 + 0.07 * p.revenge) * a.action;
       var denial = covert * (0.07 + 0.15 * relay + 0.08 * a.action);
       var priority = a.enemy * (tempo + denial + 0.06 * f.coordination / 100 + (piercing ? 0.26 * a.risk : 0))
-        + 0.16 * a.empress - 0.12 * relay * a.visible * (1 - danger) - 0.19 * a.idle * (1 - a.empress)
-        + (A.X && A.X.e1 ? A.X.e1 * f.strategic / 100 : 0);   // v0.4.3 實驗：號碼越小（越決定天亮勝負）越優先
+        + 0.16 * a.empress - 0.12 * relay * a.visible * (1 - danger) - 0.19 * a.idle * (1 - a.empress);
       return { seat: a.seat, val: priority, row: a };
     });
   }
@@ -3650,6 +3725,11 @@ window.GQ = window.GQ || {}; GQ.ASSETS = {"audio/bgm.mp3":"data:audio/mpeg;base6
       t.gain = delta;
       t.score = benefit + urgency * t.val * (1 - pm) + 0.035 * a.enemy + 0.03 * a.threat.power / 100
         - cost - monk - loss - 0.04 * a.bluff * pm - conflict * (0.06 + 0.11 * p.selfish);
+      // 賭徒願為局勢翻盤多承擔一點反制風險。仍須確認敵我、有正收益，且在自己的容忍範圍內。
+      if (k.style === 'gambler' && delta > 0 && pm > 0 && pm < p.limit && !me.empress) {
+        var stake = a.known && a.known.rank === 1 ? 1 : a.empress;
+        t.score += 0.4 * pm * stake;
+      }
       if (pm >= 0.999) t.score = -2;
       if (!best || best.score < t.score) best = t;
     });
